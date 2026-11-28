@@ -1,0 +1,207 @@
+// Tấm Cám (conte populaire vietnamien)
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'tam-cam',
+    groupe: 'viet',
+    emoji: '🐟',
+    couleur: '#c9572b',
+    titre: T('Tấm et Cám', 'Tấm and Cám', 'Tấm Cám'),
+    resume: T(
+      'Une orpheline courageuse, un petit poisson magique, un génie bienveillant et un fruit doré qui cache un secret.',
+      'A brave orphan girl, a little magic fish, a kindly spirit and a golden fruit that hides a secret.',
+      'Cô Tấm mồ côi chăm chỉ, chú cá bống thần, ông Bụt hiền từ và quả thị thơm ẩn chứa điều bí mật.',
+    ),
+    source: T('D’après le conte populaire vietnamien « Tấm Cám ».', 'Adapted from the Vietnamese folk tale “Tấm Cám”.', 'Phỏng theo truyện cổ tích Việt Nam.'),
+    morale: T(
+      'Tấm est douce, travailleuse et patiente. Même quand on lui prend tout, sa bonté finit par revenir à la lumière, comme le parfum du fruit doré. « Ở hiền gặp lành » : qui fait le bien rencontre le bien.',
+      'Tấm is gentle, hard-working and patient. Even when everything is taken from her, her goodness comes back to the light, like the scent of the golden fruit. “Ở hiền gặp lành”: those who do good meet with good.',
+      'Tấm hiền lành, chăm chỉ và nhẫn nại. Dù bị cướp đi tất cả, lòng tốt của cô vẫn tỏa sáng trở lại như hương thơm của quả thị. Ở hiền gặp lành.',
+    ),
+    persos: {
+      tam: { t: 'perso', robe: true, habit: '#7a5a3a', robe2: '#5b4630', coiffure: 'chignon', cheveux: '#1a1414', chapeau: 'khan', khan: '#3d2a1a' },
+      tamFete: { t: 'perso', robe: true, habit: '#d8344f', robe2: '#f2c230', coiffure: 'chignon', cheveux: '#1a1414', chapeau: 'nonla' },
+      tamReine: { t: 'perso', robe: true, habit: '#e8b93b', robe2: '#c0392b', coiffure: 'chignon', cheveux: '#1a1414', chapeau: 'tiare' },
+      cam: { t: 'perso', robe: true, habit: '#d86aa8', robe2: '#9b3a6b', coiffure: 'chignon', cheveux: '#1a1414', chapeau: 'fleur' },
+      di: { t: 'perso', robe: true, habit: '#4a3a5b', robe2: '#2b2236', coiffure: 'chignon', cheveux: '#555555', chapeau: 'khan', khan: '#2b2236' },
+      but: { t: 'perso', robe: true, habit: '#f6f0e0', robe2: '#ffffff', coiffure: 'chauve', barbe: '#ffffff', peau: '#f6d9bf', tient: 'canne' },
+      vua: { t: 'perso', robe: true, habit: '#e8b93b', robe2: '#c9a227', coiffure: 'court', cheveux: '#1a1414', chapeau: 'mu-vua' },
+      bong: { t: 'poisson', c: '#c9a26a' },
+    },
+    scenes: [
+      {
+        id: 'bat-tep',
+        lieu: T('L’étang du village', 'The village pond', 'Ao làng'),
+        titre: T('La pêche aux crevettes', 'Catching shrimp', 'Đi bắt tép'),
+        texte: T(
+          'Tấm remplit son panier ; Cám le lui vole par ruse. Tấm pleure… et le génie Bụt apparaît.',
+          'Tấm fills her basket; Cám tricks her and steals it. Tấm cries… and the kindly spirit Bụt appears.',
+          'Tấm bắt đầy giỏ tép, Cám lừa trút hết sang giỏ mình. Tấm ngồi khóc… thì ông Bụt hiện lên.',
+        ),
+        recit: T(
+          'Il était une fois deux demi-sœurs, Tấm et Cám. Tấm, orpheline, devait faire tout le travail, tandis que Cám, la fille de la marâtre, était paresseuse. Un jour, la marâtre leur donna un panier chacune : « Celle qui rapportera le plus de crevettes aura un foulard rouge. » Tấm pêcha sans relâche, mais Cám lui dit : « Va te laver les cheveux, ils sont pleins de boue ! » Pendant que Tấm se lavait, Cám vida le panier dans le sien. Tấm se mit à pleurer, et le bon génie Bụt apparut : « Pourquoi pleures-tu ? »',
+          'Once upon a time there were two half-sisters, Tấm and Cám. Tấm, an orphan, had to do all the work, while Cám, the stepmother’s daughter, was lazy. One day the stepmother gave each of them a basket: “Whoever brings back the most shrimp will get a red scarf.” Tấm fished tirelessly, but Cám told her: “Go and wash your hair, it’s full of mud!” While Tấm was washing, Cám emptied her basket into her own. Tấm began to cry, and the good spirit Bụt appeared: “Why are you crying?”',
+          'Ngày xưa có hai chị em cùng cha khác mẹ là Tấm và Cám. Tấm mồ côi mẹ phải làm lụng vất vả, còn Cám là con dì ghẻ thì lười biếng. Một hôm, dì ghẻ đưa mỗi đứa một cái giỏ: “Đứa nào bắt được nhiều tép thì được thưởng yếm đỏ.” Tấm chăm chỉ bắt đầy giỏ, còn Cám bảo: “Chị Tấm ơi, đầu chị lấm, chị hụp cho sâu kẻo về mẹ mắng.” Trong lúc Tấm gội đầu, Cám trút hết tép sang giỏ mình. Tấm òa khóc, và ông Bụt hiện lên: “Làm sao con khóc?”',
+        ),
+        pistes: T(
+          ['Comment Cám vole-t-elle les crevettes de Tấm ?', 'Qui vient consoler Tấm ?'],
+          ['How does Cám steal Tấm’s shrimp?', 'Who comes to comfort Tấm?'],
+          ['Cám đã lừa lấy giỏ tép của Tấm thế nào?', 'Ai hiện lên an ủi Tấm?'],
+        ),
+        action: {
+          label: T('Appeler le génie Bụt', 'Call the kindly spirit Bụt', 'Gọi ông Bụt'),
+          aide: T('Touche Tấm qui pleure.', 'Touch Tấm, who is crying.', 'Chạm vào cô Tấm đang khóc.'),
+        },
+        decor: { ciel: 'jour', fond: ['bambous', 'rizieres'], sol: 'riviere' },
+        elements: [
+          { t: 'arbre', k: 'bambou', x: 140, y: 384, s: 0.9 },
+          { p: 'cam', x: 250, y: 396, s: 0.95, tient: 'panier', f: 1 },
+          { t: 'panier', x: 460, y: 404, s: 0.9 },
+          { p: 'tam', x: 400, y: 404, s: 1, bouche: 'triste', yeuxFermes: true },
+          { t: 'halo', x: 560, y: 400, s: 1.1, fx: 'apparait' },
+          { p: 'but', x: 560, y: 400, s: 1, f: 1, fx: 'apparait', d: 0.3 },
+          { t: 'etincelles', x: 560, y: 320, s: 1.6, fx: 'apparait', d: 0.4 },
+          { t: 'lua', x: 650, y: 412, s: 0.8, z: 'avant' },
+        ],
+      },
+      {
+        id: 'ca-bong',
+        lieu: T('Le puits derrière la maison', 'The well behind the house', 'Giếng nước sau nhà'),
+        titre: T('Le petit poisson bống', 'The little goby fish', 'Cá bống'),
+        texte: T(
+          'Bụt lui dit d’élever le dernier poisson du panier. Chaque jour, Tấm l’appelle et le nourrit de son riz.',
+          'Bụt tells her to raise the last little fish left in the basket. Every day Tấm calls it and feeds it some of her rice.',
+          'Bụt bảo Tấm nuôi con cá bống còn sót trong giỏ. Ngày nào Tấm cũng gọi bống lên và cho ăn phần cơm của mình.',
+        ),
+        recit: T(
+          '« Regarde dans ton panier, dit Bụt : il reste un poisson bống. Mets-le dans le puits et nourris-le avec ton riz. » Chaque jour, Tấm gardait un peu de son repas et chantait au bord du puits : « Bống bống bang bang, monte manger le riz d’or, ne mange pas le riz des autres ! » Le petit poisson montait aussitôt. Mais un jour, Cám et la marâtre entendirent la chanson. Elles envoyèrent Tấm garder les buffles très loin, appelèrent le poisson et le mangèrent. Bụt consola Tấm : « Ramasse ses arêtes et mets-les dans quatre pots, sous les pieds de ton lit. »',
+          '“Look in your basket,” said Bụt, “there is one goby fish left. Put it in the well and feed it with your rice.” Every day Tấm saved a little of her meal and sang at the edge of the well: “Goby, goby, come up and eat the golden rice, don’t eat other people’s rice!” The little fish came up at once. But one day Cám and the stepmother heard the song. They sent Tấm far away to herd the buffaloes, called the fish and ate it. Bụt comforted Tấm: “Gather its bones and put them in four jars under the legs of your bed.”',
+          '“Con nhìn vào giỏ xem”, Bụt bảo, “còn một con cá bống. Con đem về thả xuống giếng, mỗi bữa ăn để dành lại một bát cơm cho bống.” Ngày nào Tấm cũng để phần cơm rồi ra bờ giếng gọi: “Bống bống bang bang, lên ăn cơm vàng cơm bạc nhà ta, chớ ăn cơm hẩm cháo hoa nhà người.” Bống liền ngoi lên. Nhưng một hôm, dì ghẻ và Cám nghe được. Chúng sai Tấm đi chăn trâu đồng xa, rồi gọi bống lên bắt ăn thịt. Bụt an ủi Tấm: “Con nhặt xương bống bỏ vào bốn cái lọ, chôn dưới bốn chân giường.”',
+        ),
+        pistes: T(
+          ['Que chante Tấm pour appeler le poisson ?', 'Que conseille Bụt après la disparition du poisson ?'],
+          ['What does Tấm sing to call the fish?', 'What does Bụt advise after the fish is gone?'],
+          ['Tấm gọi bống lên bằng câu gì?', 'Khi bống bị ăn thịt, Bụt khuyên Tấm làm gì?'],
+        ),
+        action: {
+          label: T('« Bống bống bang bang ! »', '“Goby, goby, come up!”', '“Bống bống bang bang!”'),
+          aide: T('Touche le puits pour appeler le poisson.', 'Touch the well to call the fish.', 'Chạm vào giếng để gọi bống.'),
+        },
+        decor: { ciel: 'aube', fond: ['bambous'], sol: 'herbe' },
+        elements: [
+          { t: 'maisonviet', x: 590, y: 352, s: 0.7 },
+          { t: 'rocher', x: 400, y: 410, s: 1.5, l: 46, h: 30, c: '#9a9488' },
+          { t: 'tache', x: 400, y: 384, s: 1.3, l: 34, c: '#4ea0d9' },
+          { p: 'bong', x: 400, y: 370, s: 1.3, fx: 'saute', d: 0.3 },
+          { p: 'tam', x: 300, y: 406, s: 1, bras: 'tendu' },
+          { t: 'bulle', x: 300, y: 260, txt: T('Bống bống bang bang !', 'Goby, goby!', 'Bống bống bang bang!'), fx: 'apparait' },
+          { p: 'cam', x: 660, y: 400, s: 0.85, f: 1, fx: 'apparait', d: 1.4 },
+        ],
+      },
+      {
+        id: 'nhat-thoc',
+        lieu: T('La cour de la maison', 'The courtyard', 'Sân nhà'),
+        titre: T('Trier le riz et le paddy', 'Sorting rice from husks', 'Nhặt thóc'),
+        texte: T(
+          'Pour l’empêcher d’aller à la fête du village, la marâtre mélange riz et paddy. Les moineaux viennent l’aider.',
+          'To stop her going to the village festival, the stepmother mixes rice with unhusked grain. Sparrows come to help her.',
+          'Để Tấm không đi xem hội, dì ghẻ trộn thóc với gạo bắt nhặt. Đàn chim sẻ bay xuống giúp Tấm.',
+        ),
+        recit: T(
+          'Le roi organisa une grande fête au village. La marâtre et Cám s’habillèrent de leurs plus beaux habits, mais elles mélangèrent un panier de riz et un panier de paddy : « Trie tout, et tu pourras venir. » Tấm pleura encore, et Bụt envoya une nuée de moineaux. En un instant, ils séparèrent chaque grain. Puis Bụt lui dit de déterrer les quatre pots : elle y trouva une belle robe, un chapeau conique, un cheval et une paire de petits souliers brodés.',
+          'The king held a great festival in the village. The stepmother and Cám put on their finest clothes, but they mixed a basket of rice with a basket of unhusked grain: “Sort it all, then you can come.” Tấm cried again, and Bụt sent a flock of sparrows. In an instant they separated every grain. Then Bụt told her to dig up the four jars: inside she found a lovely dress, a conical hat, a horse and a pair of little embroidered shoes.',
+          'Nhà vua mở hội lớn trong làng. Dì ghẻ và Cám diện quần áo đẹp, rồi trộn một đấu gạo với một đấu thóc: “Mày nhặt cho xong rồi mới được đi xem hội.” Tấm lại khóc, Bụt sai một đàn chim sẻ xuống. Chỉ trong chốc lát, chim nhặt riêng từng hạt. Rồi Bụt bảo Tấm đào bốn cái lọ lên: trong đó có quần áo đẹp, nón quai thao, một con ngựa và một đôi hài thêu xinh xắn.',
+        ),
+        pistes: T(
+          ['Que doit trier Tấm ?', 'Que trouve-t-elle dans les quatre pots ?'],
+          ['What does Tấm have to sort?', 'What does she find in the four jars?'],
+          ['Tấm phải nhặt những gì?', 'Trong bốn cái lọ có những gì?'],
+        ),
+        action: {
+          label: T('Appeler les moineaux', 'Call the sparrows', 'Gọi chim sẻ'),
+          aide: T('Ils arrivent par le ciel !', 'Here they come from the sky!', 'Chim bay đến kìa!'),
+        },
+        decor: { ciel: 'jour', fond: ['bambous', 'rizieres'], sol: 'sable' },
+        elements: [
+          { t: 'maisonviet', x: 240, y: 352, s: 0.75 },
+          { p: 'tam', x: 380, y: 406, s: 1, fx: 'disparait', d: 2 },
+          { p: 'tamFete', x: 380, y: 406, s: 1, fx: 'apparait', d: 2.2 },
+          { t: 'panier', x: 450, y: 410, s: 1 },
+          { t: 'panier', x: 520, y: 410, s: 1 },
+          ...[0, 1, 2, 3, 4, 5].map((k) => ({ t: 'moineau', x: 440 + (k % 3) * 40, y: 380 + Math.floor(k / 3) * 20, s: 1.3, fx: 'arrive-d', d: k * 0.15, f: 1 })),
+          { t: 'cheval', x: 640, y: 406, s: 0.7, f: 1, fx: 'apparait', d: 2.4, selle: '#c0392b' },
+          { t: 'pantoufle', x: 300, y: 412, s: 0.8, c: '#d8344f', c2: '#f2c230', fx: 'apparait', d: 2.4 },
+        ],
+      },
+      {
+        id: 'chiec-hai',
+        lieu: T('Le chemin de la fête', 'The road to the festival', 'Đường đi trẩy hội'),
+        titre: T('Le petit soulier brodé', 'The embroidered shoe', 'Chiếc hài thêu'),
+        texte: T(
+          'En traversant le ruisseau, Tấm perd un soulier. Le roi le trouve et veut épouser celle à qui il ira.',
+          'Crossing a stream, Tấm loses a shoe. The king finds it and wishes to marry the one it fits.',
+          'Qua chỗ lội, Tấm đánh rơi một chiếc hài. Nhà vua nhặt được và muốn cưới người đi vừa chiếc hài.',
+        ),
+        recit: T(
+          'Tấm partit à cheval vers la fête. En traversant un ruisseau, elle laissa tomber un de ses souliers brodés dans l’eau. Peu après, le cortège du roi passa par là, et les éléphants refusèrent d’avancer. Le roi fit chercher dans l’eau, et on trouva le petit soulier, si joli qu’il déclara : « J’épouserai celle qui pourra le chausser. » Toutes les jeunes filles l’essayèrent, Cám aussi, mais en vain. Quand Tấm l’essaya, il lui allait parfaitement, et elle sortit l’autre soulier de sa poche. Le roi l’emmena au palais.',
+          'Tấm set off on horseback for the festival. Crossing a stream, she dropped one of her embroidered shoes into the water. Soon after, the king’s procession passed that way, and the elephants refused to go on. The king had the water searched, and they found the little shoe, so pretty that he declared: “I will marry the one whose foot it fits.” All the young women tried it on, Cám too, but in vain. When Tấm tried it, it fitted perfectly, and she took the other shoe from her pocket. The king took her to the palace.',
+          'Tấm cưỡi ngựa đi xem hội. Qua chỗ lội, cô đánh rơi một chiếc hài xuống nước. Ít lâu sau, đoàn xa giá nhà vua đi qua, voi bỗng dừng lại không chịu đi. Vua sai quân lính mò dưới nước, tìm được chiếc hài nhỏ xinh. Vua phán: “Ai ướm vừa chiếc hài này, ta sẽ lấy làm vợ.” Các cô gái thay nhau ướm thử, cả Cám nữa, nhưng không ai vừa. Đến lượt Tấm, chiếc hài vừa như in, cô lấy chiếc thứ hai trong túi ra. Nhà vua rước Tấm về cung.',
+        ),
+        pistes: T(
+          ['Pourquoi les éléphants s’arrêtent-ils, à ton avis ?', 'Connais-tu un autre conte avec un soulier perdu ?'],
+          ['Why do you think the elephants stopped?', 'Do you know another tale with a lost shoe?'],
+          ['Theo em, vì sao voi dừng lại?', 'Em có biết truyện nào khác cũng có chiếc giày bị đánh rơi không?'],
+        ),
+        action: {
+          label: T('Essayer le soulier', 'Try on the shoe', 'Ướm thử chiếc hài'),
+          aide: T('Touche le soulier brodé.', 'Touch the embroidered shoe.', 'Chạm vào chiếc hài thêu.'),
+        },
+        decor: { ciel: 'jour', fond: ['rizieres', 'montagnes'], sol: 'riviere' },
+        elements: [
+          { t: 'elephant', x: 200, y: 396, s: 1, tapis: true },
+          { p: 'vua', x: 330, y: 404, s: 1, bras: 'tendu' },
+          { t: 'pantoufle', x: 400, y: 410, s: 1, c: '#d8344f', c2: '#f2c230', fx: 'brille' },
+          { p: 'tamFete', x: 470, y: 406, s: 1, f: 1 },
+          { p: 'cam', x: 570, y: 400, s: 0.9, f: 1, bouche: 'o' },
+          { t: 'coeur', x: 430, y: 290, s: 0.9, fx: 'apparait', d: 1.2 },
+          { t: 'etincelles', x: 400, y: 340, s: 1.4, fx: 'apparait', d: 0.6 },
+        ],
+      },
+      {
+        id: 'qua-thi',
+        lieu: T('La maison de la vieille marchande', 'The old woman’s house', 'Nhà bà cụ hàng nước'),
+        titre: T('Le kaki doré', 'The golden persimmon', 'Quả thị'),
+        texte: T(
+          'Malgré les ruses de Cám, Tấm renaît sans cesse : oiseau, arbre… puis dans un fruit doré parfumé.',
+          'Despite Cám’s schemes, Tấm is reborn again and again: a bird, a tree… then inside a fragrant golden fruit.',
+          'Dù mẹ con Cám hãm hại, Tấm vẫn hóa thân hết lần này đến lần khác: chim vàng anh, cây xoan đào… rồi vào quả thị thơm.',
+        ),
+        recit: T(
+          'Jalouses, la marâtre et Cám firent disparaître Tấm. Mais Tấm devint un loriot doré qui chantait pour le roi, puis un arbre qui lui donnait de l’ombre, puis un métier à tisser. Chaque fois, Cám le détruisait. Un jour, un kaki doré poussa sur un arbre, et une vieille marchande de thé le garda chez elle pour son parfum. Chaque fois qu’elle sortait, la maison se retrouvait balayée et le repas préparé. Elle se cacha et vit une jeune fille sortir du fruit : c’était Tấm. Le roi, passant par là, reconnut sa façon de plier les chiques de bétel, et retrouva sa reine.',
+          'Out of jealousy, the stepmother and Cám made Tấm disappear. But Tấm became a golden oriole that sang for the king, then a tree that gave him shade, then a weaving loom. Each time, Cám destroyed it. One day a golden persimmon grew on a tree, and an old tea seller kept it at home for its fragrance. Every time she went out, the house was swept and a meal was ready. She hid and saw a young woman step out of the fruit: it was Tấm. The king, passing by, recognised her way of folding betel quids and found his queen again.',
+          'Vì ghen ghét, mẹ con Cám đã hại Tấm. Nhưng Tấm hóa thành chim vàng anh hót cho vua nghe, rồi thành cây xoan đào cho vua bóng mát, rồi thành khung cửi. Lần nào Cám cũng phá đi. Một hôm, trên cây thị có một quả thị chín vàng, một bà cụ hàng nước đem về nhà để ngửi cho thơm. Mỗi lần bà đi chợ về, nhà cửa đã quét dọn sạch sẽ, cơm canh nấu sẵn. Bà rình xem và thấy một cô gái bước ra từ quả thị: đó là Tấm. Nhà vua ghé quán, nhận ra miếng trầu têm cánh phượng của Tấm, và đón nàng về cung.',
+        ),
+        pistes: T(
+          ['En quoi Tấm se transforme-t-elle ?', 'Comment le roi reconnaît-il Tấm ?'],
+          ['What does Tấm turn into?', 'How does the king recognise Tấm?'],
+          ['Tấm đã hóa thân thành những gì?', 'Nhà vua nhận ra Tấm nhờ đâu?'],
+        ),
+        action: {
+          label: T('Ouvrir le kaki doré', 'Open the golden persimmon', 'Mở quả thị'),
+          aide: T('Touche l’arbre et son fruit.', 'Touch the tree and its fruit.', 'Chạm vào cây thị.'),
+        },
+        decor: { ciel: 'aube', fond: ['bambous', 'collines'], sol: 'herbe' },
+        elements: [
+          { t: 'chaumiere', x: 600, y: 352, s: 0.65 },
+          { t: 'arbre', k: 'thi', x: 260, y: 390, s: 1, fx: 'brille' },
+          { p: 'tamReine', x: 390, y: 408, s: 1, fx: 'apparait', d: 0.8 },
+          { t: 'etincelles', x: 390, y: 330, s: 1.6, fx: 'apparait', d: 0.6 },
+          { p: 'vua', x: 490, y: 406, s: 1, f: 1, bras: 'tendu', fx: 'arrive-d', d: 1.6 },
+          { t: 'plateau', x: 640, y: 412, s: 0.9 },
+          { t: 'moineau', x: 200, y: 240, s: 1.4, c: '#f2c230' },
+          { t: 'coeur', x: 440, y: 290, s: 0.9, fx: 'apparait', d: 2.6 },
+        ],
+      },
+    ],
+  });
+})();

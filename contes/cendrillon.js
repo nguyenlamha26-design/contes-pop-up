@@ -1,0 +1,207 @@
+// Cendrillon — Cinderella — Cô bé Lọ Lem (d'après Charles Perrault, 1697)
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'cendrillon',
+    groupe: 'monde',
+    emoji: '👠',
+    couleur: '#4f7fc9',
+    titre: T('Cendrillon', 'Cinderella', 'Cô bé Lọ Lem'),
+    resume: T(
+      'Une jeune fille au cœur doux, une marraine fée, un bal au palais et une pantoufle de verre perdue à minuit.',
+      'A kind-hearted girl, a fairy godmother, a ball at the palace and a glass slipper lost at midnight.',
+      'Cô gái hiền lành, bà tiên đỡ đầu, buổi dạ hội trong cung điện và chiếc giày thủy tinh đánh rơi lúc nửa đêm.',
+    ),
+    source: T('D’après le conte de Charles Perrault (1697).', 'Adapted from the tale by Charles Perrault (1697).', 'Phỏng theo truyện của Charles Perrault (1697).'),
+    morale: T(
+      'La bonté et la douceur valent plus que la beauté ou la richesse. À la fin, Cendrillon pardonne même à ses demi-sœurs : un cœur généreux ne garde pas de rancune.',
+      'Kindness and gentleness are worth more than beauty or riches. In the end, Cinderella even forgives her stepsisters: a generous heart holds no grudge.',
+      'Lòng tốt và sự dịu dàng quý hơn sắc đẹp hay giàu sang. Cuối cùng, Lọ Lem còn tha thứ cho hai cô chị: tấm lòng bao dung không để bụng thù hằn.',
+    ),
+    persos: {
+      cendrillon: { t: 'perso', robe: true, habit: '#8a8f99', robe2: '#6f7480', coiffure: 'chignon', cheveux: '#e0b04a' },
+      bal: { t: 'perso', robe: true, habit: '#9fd3ff', robe2: '#e6f6ff', coiffure: 'chignon', cheveux: '#e0b04a', chapeau: 'tiare', chaussures: '#d5f1ff' },
+      marraine: { t: 'perso', robe: true, habit: '#b08be0', robe2: '#d9c6f5', ailes: true, coiffure: 'chignon', cheveux: '#eeeef4', tient: 'baguette' },
+      prince: { t: 'perso', habit: '#2f4fa0', bas: '#f2f2f2', cape: '#b8322a', chapeau: 'couronne', coiffure: 'court', cheveux: '#5a3a1e', ceinture: '#e8b93b' },
+      soeur1: { t: 'perso', robe: true, habit: '#d86aa8', robe2: '#f2a5cf', coiffure: 'chignon', cheveux: '#3b2a20', chapeau: 'fleur' },
+      soeur2: { t: 'perso', robe: true, habit: '#9bc46a', robe2: '#c9e2a6', coiffure: 'long', cheveux: '#8a3a1e' },
+      mere: { t: 'perso', robe: true, habit: '#5b2a6b', robe2: '#3d1c48', coiffure: 'chignon', cheveux: '#6b6b6b' },
+    },
+    scenes: [
+      {
+        id: 'les-cendres',
+        lieu: T('La cuisine de la maison', 'The kitchen', 'Gian bếp'),
+        titre: T('Près des cendres', 'By the cinders', 'Bên đống tro bếp'),
+        texte: T(
+          'Sa belle-mère et ses demi-sœurs lui donnent tout le travail. Le soir, elle s’assoit près des cendres.',
+          'Her stepmother and stepsisters give her all the work. In the evening she sits by the cinders.',
+          'Dì ghẻ và hai cô chị bắt cô làm hết mọi việc. Tối đến, cô ngồi bên đống tro bếp.',
+        ),
+        recit: T(
+          'Il était une fois une jeune fille douce et bonne qui vivait avec sa belle-mère et ses deux demi-sœurs. Elles étaient fières et méchantes, et lui faisaient faire tout le travail de la maison. Le soir, fatiguée, elle s’asseyait près de la cheminée, dans les cendres : c’est pour cela qu’on l’appelait Cendrillon. Un jour, on annonça que le fils du roi donnait un grand bal. Les demi-sœurs riaient : « Toi, au bal ? Avec ces habits gris ? »',
+          'Once upon a time there was a gentle, kind girl who lived with her stepmother and two stepsisters. They were proud and unkind, and made her do all the housework. In the evening, tired out, she sat by the fireplace among the cinders: that is why they called her Cinderella. One day, it was announced that the king’s son was giving a great ball. The stepsisters laughed: “You, at the ball? In those grey rags?”',
+          'Ngày xưa, có một cô gái hiền lành, tốt bụng sống cùng dì ghẻ và hai cô chị con riêng của dì. Họ kiêu căng, độc ác và bắt cô làm hết việc nhà. Tối đến, mệt nhoài, cô ngồi bên lò sưởi giữa đống tro: vì thế người ta gọi cô là Lọ Lem. Một hôm, có tin hoàng tử mở một buổi dạ hội lớn. Hai cô chị cười nhạo: “Mày mà đi dạ hội ư? Với bộ quần áo lem luốc này à?”',
+        ),
+        pistes: T(
+          ['Pourquoi l’appelle-t-on Cendrillon ?', 'Comment ses demi-sœurs la traitent-elles ?'],
+          ['Why is she called Cinderella?', 'How do her stepsisters treat her?'],
+          ['Vì sao cô được gọi là Lọ Lem?', 'Hai cô chị đối xử với cô thế nào?'],
+        ),
+        action: {
+          label: T('Rêver du bal', 'Dream of the ball', 'Mơ về buổi dạ hội'),
+          aide: T('Touche Cendrillon pour la faire danser.', 'Touch Cinderella to make her dance.', 'Chạm vào Lọ Lem để cô ấy nhảy múa.'),
+        },
+        decor: { ciel: 'soir', fond: ['interieur'], sol: 'plancher' },
+        elements: [
+          { t: 'cheminee', x: 210, y: 372, s: 0.9 },
+          { t: 'fenetre', x: 560, y: 300, s: 0.9, c: '#f2a65a' },
+          { p: 'cendrillon', x: 320, y: 404, s: 0.95, tient: 'balai', fx: 'tourne' },
+          { t: 'etincelles', x: 320, y: 330, s: 1.2, fx: 'apparait', d: 0.4 },
+          { p: 'mere', x: 470, y: 398, s: 0.95, f: 1 },
+          { p: 'soeur1', x: 540, y: 404, s: 0.9, f: 1, bouche: 'o' },
+          { p: 'soeur2', x: 610, y: 400, s: 0.9, f: 1, bouche: 'o' },
+        ],
+      },
+      {
+        id: 'la-marraine',
+        lieu: T('Le jardin, le soir du bal', 'The garden, on the night of the ball', 'Khu vườn, đêm dạ hội'),
+        titre: T('La marraine fée', 'The fairy godmother', 'Bà tiên đỡ đầu'),
+        texte: T(
+          'Sa marraine, une fée, transforme une citrouille en carrosse et ses haillons en robe de bal.',
+          'Her godmother, a fairy, turns a pumpkin into a coach and her rags into a ball gown.',
+          'Bà tiên đỡ đầu biến quả bí thành cỗ xe và bộ đồ rách thành chiếc váy dạ hội.',
+        ),
+        recit: T(
+          'Le soir du bal, Cendrillon pleurait seule dans le jardin. Soudain, sa marraine apparut : c’était une fée. « Va me chercher une citrouille », dit-elle. D’un coup de baguette, la citrouille devint un carrosse doré, des souris devinrent des chevaux, et les habits gris de Cendrillon une robe brillante comme le ciel. Enfin, la fée lui donna une paire de pantoufles de verre. « Mais attention : tu dois rentrer avant minuit, car à minuit tout redeviendra comme avant. »',
+          'On the night of the ball, Cinderella was crying alone in the garden. Suddenly her godmother appeared: she was a fairy. “Go and fetch me a pumpkin,” she said. With a wave of her wand, the pumpkin became a golden coach, mice became horses, and Cinderella’s grey clothes became a gown as bright as the sky. Last of all, the fairy gave her a pair of glass slippers. “But be careful: you must come home before midnight, for at midnight everything will turn back as it was.”',
+          'Đêm dạ hội, Lọ Lem ngồi khóc một mình trong vườn. Bỗng bà tiên đỡ đầu hiện ra. “Con đi lấy cho ta một quả bí ngô”, bà nói. Bà vung đũa thần: quả bí hóa thành cỗ xe vàng, lũ chuột hóa thành ngựa, bộ đồ xám của Lọ Lem thành chiếc váy lấp lánh như bầu trời. Cuối cùng, bà trao cho cô một đôi giày thủy tinh. “Nhưng nhớ nhé: con phải về trước nửa đêm, vì đúng nửa đêm mọi thứ sẽ trở lại như cũ.”',
+        ),
+        pistes: T(
+          ['En quoi la fée transforme-t-elle la citrouille ?', 'Quelle est la règle à ne pas oublier ?'],
+          ['What does the fairy turn the pumpkin into?', 'What rule must Cinderella not forget?'],
+          ['Bà tiên biến quả bí thành gì?', 'Lọ Lem không được quên điều gì?'],
+        ),
+        action: {
+          label: T('Agiter la baguette', 'Wave the wand', 'Vung đũa thần'),
+          aide: T('Touche la citrouille !', 'Touch the pumpkin!', 'Chạm vào quả bí nhé!'),
+        },
+        decor: { ciel: 'nuit', fond: ['collines'], sol: 'jardin' },
+        elements: [
+          { t: 'arbre', x: 140, y: 372, s: 0.8, c: '#3f7d55' },
+          { p: 'marraine', x: 300, y: 404, s: 0.95, bras: 'tendu' },
+          { p: 'cendrillon', x: 220, y: 406, s: 0.95, fx: 'disparait', d: 0.8 },
+          { p: 'bal', x: 220, y: 406, s: 0.95, fx: 'apparait', d: 1 },
+          { t: 'citrouille', x: 480, y: 404, s: 1, fx: 'disparait', d: 0.3 },
+          { t: 'carrosse', x: 500, y: 406, s: 0.9, fx: 'apparait', d: 0.6 },
+          { t: 'etincelles', x: 470, y: 360, s: 1.6, fx: 'apparait' },
+          { t: 'etincelles', x: 220, y: 340, s: 1.1, fx: 'apparait', d: 0.8 },
+          { t: 'fleurs', x: 640, y: 410, s: 0.8, z: 'avant' },
+        ],
+      },
+      {
+        id: 'le-bal',
+        lieu: T('La grande salle du palais', 'The palace ballroom', 'Đại sảnh cung điện'),
+        titre: T('Le bal', 'The ball', 'Buổi dạ hội'),
+        texte: T(
+          'Au palais, personne ne la reconnaît. Le prince ne danse qu’avec elle.',
+          'At the palace no one recognises her. The prince dances only with her.',
+          'Ở cung điện, không ai nhận ra cô. Hoàng tử chỉ khiêu vũ với một mình cô.',
+        ),
+        recit: T(
+          'Quand Cendrillon entra dans la salle du bal, la musique s’arrêta. Tout le monde se demandait qui était cette princesse inconnue. Même ses demi-sœurs ne la reconnurent pas. Le fils du roi l’invita à danser, et il ne voulut plus danser avec personne d’autre. Cendrillon était si heureuse qu’elle en oubliait l’heure…',
+          'When Cinderella entered the ballroom, the music stopped. Everyone wondered who this unknown princess could be. Even her stepsisters did not recognise her. The king’s son asked her to dance, and after that he would dance with no one else. Cinderella was so happy that she forgot all about the time…',
+          'Khi Lọ Lem bước vào đại sảnh, tiếng nhạc bỗng ngừng lại. Ai cũng tự hỏi nàng công chúa lạ mặt ấy là ai. Ngay cả hai cô chị cũng không nhận ra cô. Hoàng tử mời cô khiêu vũ và từ đó không muốn nhảy cùng ai khác nữa. Lọ Lem vui đến nỗi quên cả giờ giấc…',
+        ),
+        pistes: T(
+          ['Pourquoi les demi-sœurs ne la reconnaissent-elles pas ?', 'Qu’est-ce que Cendrillon est en train d’oublier ?'],
+          ['Why don’t the stepsisters recognise her?', 'What is Cinderella forgetting?'],
+          ['Vì sao hai cô chị không nhận ra Lọ Lem?', 'Lọ Lem đang quên mất điều gì?'],
+        ),
+        action: {
+          label: T('Lancer la valse', 'Start the waltz', 'Bắt đầu điệu valse'),
+          aide: T('Touche le prince et Cendrillon.', 'Touch the prince and Cinderella.', 'Chạm vào hoàng tử và Lọ Lem.'),
+        },
+        decor: { ciel: 'palais', fond: ['salle-bal'], sol: 'marbre' },
+        elements: [
+          { t: 'chandelier', x: 400, y: 250, s: 1.1, z: 'fond' },
+          { t: 'trone', x: 620, y: 384, s: 0.7 },
+          { p: 'soeur1', x: 180, y: 398, s: 0.85, bouche: 'o' },
+          { p: 'soeur2', x: 240, y: 402, s: 0.85 },
+          { p: 'prince', x: 370, y: 404, s: 1, fx: 'tourne', bras: 'tendu' },
+          { p: 'bal', x: 430, y: 404, s: 1, f: 1, fx: 'tourne' },
+          { t: 'coeur', x: 400, y: 280, s: 0.9, fx: 'apparait', d: 0.6 },
+          { t: 'etincelles', x: 400, y: 330, s: 1.4, fx: 'apparait', d: 0.3 },
+        ],
+      },
+      {
+        id: 'minuit',
+        lieu: T('L’escalier du palais', 'The palace staircase', 'Cầu thang cung điện'),
+        titre: T('Les douze coups de minuit', 'The twelve strokes of midnight', 'Mười hai tiếng chuông nửa đêm'),
+        texte: T(
+          'Minuit sonne ! Cendrillon s’enfuit si vite qu’elle perd une pantoufle de verre.',
+          'Midnight strikes! Cinderella runs away so fast that she loses a glass slipper.',
+          'Chuông điểm nửa đêm! Lọ Lem vội vàng chạy đi, đánh rơi một chiếc giày thủy tinh.',
+        ),
+        recit: T(
+          'Soudain, Cendrillon entendit sonner le premier coup de minuit. Elle se leva et s’enfuit aussi vite qu’une biche. Le prince la suivit, mais il ne put la rattraper. Dans l’escalier, elle laissa tomber une de ses pantoufles de verre. Au dernier coup de minuit, le carrosse redevint citrouille, et Cendrillon rentra chez elle à pied, dans ses vieux habits gris. Le prince ramassa la petite pantoufle avec précaution.',
+          'Suddenly Cinderella heard the first stroke of midnight. She rose and fled as swiftly as a deer. The prince followed her, but he could not catch her. On the staircase she dropped one of her glass slippers. At the last stroke of midnight, the coach turned back into a pumpkin, and Cinderella walked home in her old grey clothes. The prince carefully picked up the little slipper.',
+          'Bỗng Lọ Lem nghe tiếng chuông đầu tiên điểm nửa đêm. Cô vội đứng dậy, chạy nhanh như một chú nai. Hoàng tử đuổi theo nhưng không kịp. Trên bậc thềm, cô đánh rơi một chiếc giày thủy tinh. Đến tiếng chuông cuối cùng, cỗ xe lại hóa thành quả bí, Lọ Lem đi bộ về nhà trong bộ quần áo xám cũ. Hoàng tử cẩn thận nhặt chiếc giày nhỏ xinh lên.',
+        ),
+        pistes: T(
+          ['Que se passe-t-il au dernier coup de minuit ?', 'Qu’est-ce que le prince ramasse ?'],
+          ['What happens at the last stroke of midnight?', 'What does the prince pick up?'],
+          ['Điều gì xảy ra khi chuông điểm tiếng cuối cùng?', 'Hoàng tử nhặt được vật gì?'],
+        ),
+        action: {
+          label: T('Sonner minuit', 'Strike midnight', 'Đánh chuông nửa đêm'),
+          aide: T('Touche l’horloge… et cours !', 'Touch the clock… and run!', 'Chạm vào đồng hồ… và chạy thôi!'),
+        },
+        decor: { ciel: 'nuit', fond: ['ville-euro'], sol: 'pierre' },
+        elements: [
+          { t: 'chateau', x: 590, y: 352, s: 0.72, lumiere: true },
+          { t: 'horloge', x: 170, y: 384, s: 0.62, heure: 'minuit', fx: 'tremble' },
+          { t: 'escalier', x: 440, y: 410, s: 0.9 },
+          { p: 'prince', x: 450, y: 334, s: 0.78, bras: 'tendu', f: 1 },
+          { p: 'bal', x: 330, y: 412, s: 0.95, fx: 'marche-g', d: 0.6, f: 1 },
+          { t: 'pantoufle', x: 400, y: 384, s: 1.1, fx: 'apparait', d: 1.4 },
+        ],
+      },
+      {
+        id: 'la-pantoufle',
+        lieu: T('De retour à la maison', 'Back at the house', 'Trở về ngôi nhà cũ'),
+        titre: T('La pantoufle de verre', 'The glass slipper', 'Chiếc giày thủy tinh'),
+        texte: T(
+          'Le prince fait essayer la pantoufle à toutes les jeunes filles. Elle ne va qu’à Cendrillon.',
+          'The prince has every young woman try on the slipper. It fits only Cinderella.',
+          'Hoàng tử cho mọi cô gái thử chiếc giày. Chỉ vừa chân Lọ Lem.',
+        ),
+        recit: T(
+          'Le prince fit annoncer qu’il épouserait celle dont le pied irait dans la pantoufle. On l’essaya aux princesses, puis aux duchesses, puis aux demi-sœurs, qui forcèrent tant qu’elles purent : rien à faire. « Puis-je essayer ? » demanda Cendrillon. Les sœurs se moquèrent, mais la pantoufle glissa sur son pied comme si elle était faite de cire. Alors la marraine apparut et d’un coup de baguette lui rendit sa robe de bal. Cendrillon épousa le prince, et elle pardonna à ses demi-sœurs de tout son cœur.',
+          'The prince announced that he would marry the one whose foot fitted the slipper. It was tried on princesses, then duchesses, then the stepsisters, who pushed as hard as they could: no use. “May I try?” asked Cinderella. The sisters laughed, but the slipper slid onto her foot as if it were made of wax. Then the godmother appeared and, with a wave of her wand, gave her back her ball gown. Cinderella married the prince, and she forgave her stepsisters with all her heart.',
+          'Hoàng tử truyền rằng sẽ cưới cô gái nào đi vừa chiếc giày. Người ta cho các công chúa, rồi các quận chúa, rồi hai cô chị thử: họ cố nhét chân mãi mà không vừa. “Cho em thử được không?” Lọ Lem hỏi. Hai cô chị cười chế giễu, nhưng chiếc giày trượt vào chân cô vừa khít. Bà tiên hiện ra, vung đũa thần trả lại cho cô chiếc váy dạ hội. Lọ Lem kết duyên cùng hoàng tử, và cô thật lòng tha thứ cho hai cô chị.',
+        ),
+        pistes: T(
+          ['Que font les demi-sœurs quand Cendrillon demande à essayer ?', 'Pourquoi Cendrillon leur pardonne-t-elle, à ton avis ?'],
+          ['What do the stepsisters do when Cinderella asks to try?', 'Why do you think Cinderella forgives them?'],
+          ['Hai cô chị làm gì khi Lọ Lem xin thử giày?', 'Theo em, vì sao Lọ Lem tha thứ cho họ?'],
+        ),
+        action: {
+          label: T('Essayer la pantoufle', 'Try on the slipper', 'Thử giày'),
+          aide: T('Touche la pantoufle de verre.', 'Touch the glass slipper.', 'Chạm vào chiếc giày thủy tinh.'),
+        },
+        decor: { ciel: 'jour', fond: ['interieur'], sol: 'plancher' },
+        elements: [
+          { t: 'fenetre', x: 400, y: 290, s: 0.9, c: '#bfe6ff' },
+          { p: 'soeur1', x: 170, y: 398, s: 0.88, bouche: 'o' },
+          { p: 'soeur2', x: 230, y: 402, s: 0.88, bouche: 'o' },
+          { p: 'cendrillon', x: 370, y: 408, s: 0.98, fx: 'disparait', d: 1.2 },
+          { p: 'bal', x: 370, y: 408, s: 0.98, fx: 'apparait', d: 1.4 },
+          { t: 'pantoufle', x: 410, y: 410, s: 0.9, fx: 'brille' },
+          { p: 'prince', x: 480, y: 406, s: 0.98, f: 1, bras: 'tendu' },
+          { t: 'etincelles', x: 380, y: 330, s: 1.5, fx: 'apparait', d: 1 },
+          { t: 'coeur', x: 430, y: 270, s: 0.9, fx: 'apparait', d: 2 },
+        ],
+      },
+    ],
+  });
+})();

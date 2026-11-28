@@ -1,0 +1,49 @@
+# Contes pop-up — Truyện sách nổi — Pop-up Tales
+
+Dix contes et légendes en livres pop-up animés, lus à voix haute en français, en anglais et en vietnamien.
+
+- **Contes du monde** : Cendrillon, Blanche-Neige, La Belle et la Bête, La Petite Sirène, Aladin et la lampe merveilleuse
+  (d'après les textes d'origine de Perrault, des frères Grimm, de Mme Leprince de Beaumont, d'Andersen et des Mille et une nuits,
+  qui sont dans le domaine public ; illustrations originales, sans les personnages ni le style des films).
+- **Légendes du Vietnam** : Cây khế, Tấm Cám, Sơn Tinh Thủy Tinh, Thánh Gióng, Sự tích trầu cau.
+
+Chaque conte a 5 scènes. Dans chaque scène : le livre se déplie, on peut le faire pivoter en le glissant,
+un bouton (ou un clic sur le décor) déclenche une animation, et « Écouter le récit » lit l'histoire en surlignant chaque phrase.
+« Lecture continue » tourne les pages toute seule jusqu'à la fin.
+
+## Lancer en local
+
+Site statique (HTML, CSS, JS), à servir par un serveur web :
+
+```
+npx serve contes-pop-up
+```
+
+Ou, dans l'app Claude, la configuration `contes-pop-up` de `.claude/launch.json` (port 8772).
+Il s'ouvre aussi depuis l'Univers créatif (`node univers-creatif/serveur.js`).
+
+## La voix
+
+La voix est celle du navigateur (synthèse vocale, gratuite, sans fichier audio).
+Les meilleures voix sont les voix « Natural » de **Microsoft Edge** (dont *HoaiMy* et *NamMinh* en vietnamien)
+et celles des téléphones. Si une langue n'a pas de voix sur l'appareil, le site le dit et le texte reste lisible.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Structure de la page et liste des contes chargés (l'ordre des `<script>` = l'ordre dans la bibliothèque) |
+| `styles.css` | Couleurs, livre en 3D, animations (dépliage, page qui tourne, effets des scènes) |
+| `app.js` | Bibliothèque, lecteur de scènes, textes de l'interface dans les 3 langues |
+| `voix.js` | Lecture à voix haute et petits sons (page, magie) |
+| `art.js` | Tous les dessins en SVG : personnages, animaux, maisons, décors |
+| `contes/*.js` | **Un fichier par conte** : textes FR/EN/VI et composition des 5 scènes |
+
+## Ajouter un conte
+
+1. Copier un fichier de `contes/` (par ex. `cay-khe.js`) et changer `id`, les textes et les scènes.
+2. Ajouter la ligne `<script src="contes/mon-conte.js"></script>` dans `index.html`.
+3. Dans chaque scène, `elements` place les dessins : `t` (type de dessin dans `art.js`) ou `p` (personnage défini dans `persos`),
+   `x`, `y` (le sol va de y = 320 au fond à y = 414 devant), `s` (taille), `f: 1` (retourné),
+   `z: 'avant'` (au premier plan), `fx` (effet quand on touche : `apparait`, `disparait`, `grandit`, `eleve`, `saute`,
+   `tourne`, `tremble`, `brille`, `vole-d`, `arrive-g`, `marche-d`, `monte`, `tombe`, `couche`, `releve`…) et `d` (délai en secondes).

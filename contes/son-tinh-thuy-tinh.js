@@ -1,0 +1,207 @@
+// Sơn Tinh, Thủy Tinh (légende vietnamienne de l'époque des rois Hùng)
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'son-tinh-thuy-tinh',
+    groupe: 'viet',
+    emoji: '⛰️',
+    couleur: '#2f6f8a',
+    titre: T('Le Génie des Montagnes et le Génie des Eaux', 'The Mountain Spirit and the Water Spirit', 'Sơn Tinh, Thủy Tinh'),
+    resume: T(
+      'Deux génies se disputent la main de la princesse Mị Nương. Depuis, chaque année, les eaux montent…',
+      'Two spirits compete for the hand of Princess Mị Nương. Ever since, the waters rise every year…',
+      'Hai vị thần cùng cầu hôn công chúa Mị Nương. Từ đó, năm nào nước cũng dâng lên…',
+    ),
+    source: T('D’après la légende vietnamienne de l’époque des rois Hùng.', 'Adapted from the Vietnamese legend of the Hùng kings’ era.', 'Phỏng theo truyền thuyết Việt Nam thời các vua Hùng.'),
+    morale: T(
+      'Cette légende explique les crues qui reviennent chaque année dans le delta du fleuve Rouge. Elle célèbre le courage des gens qui bâtissent des digues et s’entraident pour protéger leurs champs et leurs villages.',
+      'This legend explains the floods that return every year to the Red River delta. It celebrates the courage of the people who build dikes and help one another to protect their fields and villages.',
+      'Truyền thuyết giải thích hiện tượng lũ lụt hằng năm ở đồng bằng sông Hồng, đồng thời ca ngợi tinh thần đoàn kết, ý chí đắp đê chống lũ của người Việt xưa.',
+    ),
+    persos: {
+      vua: { t: 'perso', robe: true, habit: '#e8b93b', robe2: '#c9a227', coiffure: 'court', cheveux: '#1a1414', barbe: '#e2e2e2', chapeau: 'mu-vua' },
+      mi: { t: 'perso', robe: true, habit: '#d8344f', robe2: '#f2c230', coiffure: 'long', cheveux: '#1a1414', chapeau: 'tiare' },
+      son: { t: 'perso', habit: '#4f8a3f', bas: '#3a5a2a', cape: '#7a5a2a', coiffure: 'chignon', cheveux: '#1a1414', ceinture: '#c9a227' },
+      thuy: { t: 'perso', habit: '#2f6fb0', bas: '#1f4a7a', cape: '#3fb5c9', coiffure: 'long', cheveux: '#1f3a5a', ceinture: '#9be3ff' },
+      dan: { t: 'perso', habit: '#8a6a4a', bas: '#5b4630', coiffure: 'court', chapeau: 'nonla' },
+    },
+    scenes: [
+      {
+        id: 'ken-re',
+        lieu: T('La cour du roi Hùng', 'King Hùng’s court', 'Sân rồng vua Hùng'),
+        titre: T('Deux prétendants', 'Two suitors', 'Kén rể'),
+        texte: T(
+          'Le roi Hùng cherche un mari pour sa fille Mị Nương. Deux génies se présentent le même jour.',
+          'King Hùng is looking for a husband for his daughter Mị Nương. Two spirits come on the same day.',
+          'Vua Hùng thứ mười tám muốn kén rể cho công chúa Mị Nương. Cùng một ngày, có hai chàng đến cầu hôn.',
+        ),
+        recit: T(
+          'Le dix-huitième roi Hùng avait une fille, Mị Nương, belle comme une fleur et douce de caractère. Il voulait lui trouver un mari digne d’elle. Un jour, deux jeunes hommes se présentèrent. Le premier, Sơn Tinh, était le génie des montagnes : d’un geste de la main, il faisait surgir des collines. Le second, Thủy Tinh, était le génie des eaux : il appelait le vent et faisait tomber la pluie. Les deux étaient aussi puissants l’un que l’autre, et le roi ne savait pas lequel choisir.',
+          'The eighteenth Hùng king had a daughter, Mị Nương, as lovely as a flower and gentle of heart. He wanted to find her a worthy husband. One day two young men came forward. The first, Sơn Tinh, was the spirit of the mountains: with a wave of his hand he could raise hills. The second, Thủy Tinh, was the spirit of the waters: he could summon the wind and bring the rain. Both were equally powerful, and the king did not know which to choose.',
+          'Vua Hùng thứ mười tám có một người con gái tên là Mị Nương, người đẹp như hoa, tính nết hiền dịu. Vua muốn kén cho con một người chồng thật xứng đáng. Một hôm có hai chàng trai đến cầu hôn. Một người là Sơn Tinh, chúa vùng non cao: vẫy tay về phía đông, phía đông nổi cồn bãi. Người kia là Thủy Tinh, chúa vùng nước thẳm: gọi gió, gió đến; hô mưa, mưa về. Cả hai đều tài giỏi ngang nhau, vua không biết chọn ai.',
+        ),
+        pistes: T(
+          ['Quel est le pouvoir de Sơn Tinh ? Et celui de Thủy Tinh ?', 'Pourquoi le roi hésite-t-il ?'],
+          ['What is Sơn Tinh’s power? And Thủy Tinh’s?', 'Why does the king hesitate?'],
+          ['Sơn Tinh có tài gì? Thủy Tinh có tài gì?', 'Vì sao vua Hùng phân vân?'],
+        ),
+        action: {
+          label: T('Montrer leurs pouvoirs', 'Show their powers', 'Trổ tài'),
+          aide: T('Regarde la colline et la pluie.', 'Watch the hill and the rain.', 'Xem đồi núi và cơn mưa nhé.'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes'], sol: 'pierre' },
+        elements: [
+          { t: 'dinh', x: 400, y: 350, s: 0.85 },
+          { p: 'vua', x: 360, y: 400, s: 0.95 },
+          { p: 'mi', x: 440, y: 400, s: 0.95, f: 1 },
+          { t: 'montagne', x: 150, y: 404, s: 0.7, fx: 'eleve', d: 0.2 },
+          { p: 'son', x: 230, y: 408, s: 1, bras: 'haut' },
+          { p: 'thuy', x: 570, y: 408, s: 1, f: 1, bras: 'haut' },
+          { t: 'nuage', x: 660, y: 250, s: 1.2, c: '#9fb0c4', fx: 'apparait', d: 0.4 },
+          { t: 'pluie', x: 660, y: 330, s: 0.6, fx: 'apparait', d: 0.6 },
+        ],
+      },
+      {
+        id: 'sinh-le',
+        lieu: T('Devant la citadelle, à l’aube', 'Before the citadel, at dawn', 'Trước thành, lúc bình minh'),
+        titre: T('Les cadeaux de mariage', 'The wedding gifts', 'Sính lễ'),
+        texte: T(
+          'Le roi demande des cadeaux introuvables. Sơn Tinh arrive le premier et emmène la princesse.',
+          'The king asks for impossible gifts. Sơn Tinh arrives first and takes the princess away.',
+          'Vua đòi sính lễ thật khó kiếm. Sơn Tinh đến trước, rước Mị Nương về núi.',
+        ),
+        recit: T(
+          'Le roi déclara : « Demain matin, celui qui apportera le premier ses cadeaux épousera ma fille : cent plateaux de riz gluant, deux cents gâteaux, un éléphant à neuf défenses, un coq à neuf ergots et un cheval à neuf crinières rouges. » Ces cadeaux venaient tous des forêts et des montagnes. À l’aube, Sơn Tinh arriva le premier avec tous les présents, et il emmena Mị Nương vers sa montagne. Quand Thủy Tinh arriva, il était trop tard.',
+          'The king declared: “Tomorrow morning, whoever brings his gifts first shall marry my daughter: a hundred trays of sticky rice, two hundred cakes, an elephant with nine tusks, a rooster with nine spurs and a horse with nine red manes.” All these gifts came from the forests and mountains. At dawn Sơn Tinh arrived first with every present, and he took Mị Nương away to his mountain. When Thủy Tinh arrived, it was too late.',
+          'Vua phán: “Ngày mai, ai đem sính lễ đến trước thì được rước Mị Nương: một trăm ván cơm nếp, hai trăm nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao.” Những lễ vật ấy đều là sản vật của núi rừng. Sáng sớm hôm sau, Sơn Tinh đem đầy đủ lễ vật đến trước và rước Mị Nương về núi. Thủy Tinh đến sau, không lấy được vợ.',
+        ),
+        pistes: T(
+          ['Peux-tu citer trois cadeaux demandés par le roi ?', 'Pourquoi ces cadeaux avantagent-ils Sơn Tinh ?'],
+          ['Can you name three gifts the king asked for?', 'Why do these gifts favour Sơn Tinh?'],
+          ['Em hãy kể ba lễ vật vua đòi.', 'Vì sao những lễ vật ấy có lợi cho Sơn Tinh?'],
+        ),
+        action: {
+          label: T('Apporter les cadeaux', 'Bring the gifts', 'Dâng lễ vật'),
+          aide: T('Voici l’éléphant, le coq et le cheval !', 'Here come the elephant, rooster and horse!', 'Voi chín ngà, gà chín cựa, ngựa chín hồng mao!'),
+        },
+        decor: { ciel: 'aube', fond: ['montagnes'], sol: 'pierre' },
+        elements: [
+          { t: 'dinh', x: 560, y: 350, s: 0.75 },
+          { p: 'vua', x: 520, y: 400, s: 0.9, f: 1 },
+          { p: 'mi', x: 600, y: 402, s: 0.9, f: 1 },
+          { p: 'son', x: 410, y: 408, s: 1, f: 1, bras: 'tendu' },
+          { t: 'elephant', x: 250, y: 402, s: 0.9, fx: 'arrive-g', d: 0.2 },
+          { t: 'coq', x: 340, y: 412, s: 1.1, fx: 'arrive-g', d: 0.5 },
+          { t: 'cheval', x: 140, y: 406, s: 0.75, criniere: '#c0392b', fx: 'arrive-g', d: 0.8 },
+          { t: 'plateau', x: 350, y: 380, s: 0.8, fx: 'apparait', d: 1.2 },
+        ],
+      },
+      {
+        id: 'nuoc-dang',
+        lieu: T('La plaine inondée', 'The flooded plain', 'Đồng bằng ngập nước'),
+        titre: T('La colère des eaux', 'The fury of the waters', 'Nước dâng cuồn cuộn'),
+        texte: T(
+          'Furieux, Thủy Tinh appelle la pluie et le vent. L’eau monte jusqu’aux collines.',
+          'Furious, Thủy Tinh calls the rain and wind. The water rises up to the hills.',
+          'Thủy Tinh nổi giận, hô mưa gọi gió. Nước dâng ngập ruộng đồng, lên tận sườn đồi.',
+        ),
+        recit: T(
+          'Thủy Tinh entra dans une grande colère et poursuivit Sơn Tinh pour lui reprendre Mị Nương. Il appela la pluie, le vent, le tonnerre et les éclairs. L’eau du fleuve monta, monta encore, et inonda les rizières, les maisons et les villages. La citadelle du roi semblait flotter sur une mer immense. Les gens grimpaient sur les toits pendant que les vagues frappaient le pied des montagnes.',
+          'Thủy Tinh flew into a great rage and pursued Sơn Tinh to take Mị Nương back. He called up rain, wind, thunder and lightning. The river rose and rose, flooding the rice fields, houses and villages. The king’s citadel seemed to float on an endless sea. People climbed onto the roofs while the waves beat against the foot of the mountains.',
+          'Thủy Tinh vô cùng tức giận, đem quân đuổi theo đòi cướp Mị Nương. Thần hô mưa, gọi gió, làm thành dông bão rung chuyển cả đất trời. Nước sông dâng lên cuồn cuộn, ngập cả ruộng đồng, nhà cửa, làng mạc. Thành Phong Châu như nổi lềnh bềnh trên một biển nước. Dân làng trèo lên mái nhà, sóng đánh vào chân núi.',
+        ),
+        pistes: T(
+          ['Quelles forces de la nature Thủy Tinh appelle-t-il ?', 'Que font les habitants pendant la crue ?'],
+          ['Which forces of nature does Thủy Tinh call up?', 'What do the villagers do during the flood?'],
+          ['Thủy Tinh đã gọi những gì đến?', 'Dân làng làm gì khi nước lũ dâng lên?'],
+        ),
+        action: {
+          label: T('Faire monter les eaux', 'Raise the waters', 'Dâng nước'),
+          aide: T('Touche Thủy Tinh.', 'Touch Thủy Tinh.', 'Chạm vào Thủy Tinh.'),
+        },
+        decor: { ciel: 'orage', fond: ['montagnes'], sol: 'herbe' },
+        elements: [
+          { t: 'maisonviet', x: 220, y: 360, s: 0.6 },
+          { p: 'dan', x: 220, y: 290, s: 0.6, bras: 'haut' },
+          { t: 'montagne', x: 610, y: 400, s: 0.8, c: '#5f8f5a' },
+          { p: 'son', x: 610, y: 290, s: 0.8, f: 1 },
+          { t: 'eau', x: 400, y: 420, s: 1, l: 340, h: 50, fx: 'eleve', d: 0.3 },
+          { p: 'thuy', x: 400, y: 360, s: 1.05, bras: 'haut', anim: 'flotte' },
+          { t: 'eclair', x: 300, y: 300, s: 0.6, fx: 'apparait', d: 0.6 },
+          { t: 'pluie', x: 400, y: 260, s: 1.8 },
+          { t: 'vague', x: 140, y: 424, s: 0.9, z: 'avant', fx: 'eleve', d: 0.3 },
+          { t: 'vague', x: 520, y: 426, s: 0.8, f: 1, z: 'avant', fx: 'eleve', d: 0.5 },
+        ],
+      },
+      {
+        id: 'nui-cao',
+        lieu: T('La montagne Tản Viên', 'Mount Tản Viên', 'Núi Tản Viên'),
+        titre: T('Les montagnes grandissent', 'The mountains grow', 'Núi cao lên mãi'),
+        texte: T(
+          'Plus l’eau monte, plus Sơn Tinh élève les montagnes. Épuisé, Thủy Tinh doit se retirer.',
+          'The higher the water rises, the higher Sơn Tinh raises the mountains. Exhausted, Thủy Tinh has to withdraw.',
+          'Nước dâng lên bao nhiêu, đồi núi cao lên bấy nhiêu. Thủy Tinh kiệt sức, đành rút quân.',
+        ),
+        recit: T(
+          'Sơn Tinh ne s’inquiéta pas. Avec sa magie, il souleva des collines entières et éleva des montagnes. Il dressa des murailles de pierre pour bloquer le courant. Plus l’eau montait, plus les montagnes grandissaient. Les deux génies luttèrent pendant des mois. À la fin, Thủy Tinh, épuisé, dut ramener ses eaux vers la mer. Mị Nương vivait en sécurité sur la montagne Tản Viên.',
+          'Sơn Tinh was not worried. With his magic, he lifted whole hills and raised up mountains. He built walls of stone to hold back the current. The higher the water rose, the taller the mountains grew. The two spirits fought for months. In the end Thủy Tinh, exhausted, had to draw his waters back to the sea. Mị Nương lived safely on Mount Tản Viên.',
+          'Sơn Tinh không hề nao núng. Thần dùng phép lạ bốc từng quả đồi, dời từng dãy núi, dựng thành lũy đất ngăn chặn dòng nước lũ. Nước sông dâng lên bao nhiêu, đồi núi cao lên bấy nhiêu. Hai bên đánh nhau ròng rã mấy tháng trời. Cuối cùng Thủy Tinh sức cùng lực kiệt, đành rút quân về biển. Mị Nương sống yên ổn trên núi Tản Viên.',
+        ),
+        pistes: T(
+          ['Comment Sơn Tinh se défend-il contre l’eau ?', 'Qui gagne le combat ?'],
+          ['How does Sơn Tinh defend himself against the water?', 'Who wins the battle?'],
+          ['Sơn Tinh chống lại nước lũ bằng cách nào?', 'Ai là người chiến thắng?'],
+        ),
+        action: {
+          label: T('Élever les montagnes', 'Raise the mountains', 'Dời non lấp biển'),
+          aide: T('Touche Sơn Tinh.', 'Touch Sơn Tinh.', 'Chạm vào Sơn Tinh.'),
+        },
+        decor: { ciel: 'orage', fond: ['montagnes'], sol: 'herbe' },
+        elements: [
+          { t: 'montagne', x: 300, y: 404, s: 0.9, fx: 'eleve' },
+          { t: 'montagne', x: 470, y: 404, s: 0.75, c: '#4f7f4a', fx: 'eleve', d: 0.3 },
+          { p: 'son', x: 380, y: 410, s: 1.05, bras: 'haut' },
+          { p: 'mi', x: 210, y: 406, s: 0.9 },
+          { t: 'eau', x: 400, y: 430, s: 1, l: 340, h: 30, fx: 'disparait', d: 1.6 },
+          { p: 'thuy', x: 640, y: 396, s: 0.9, f: 1, fx: 'marche-d', d: 1.6, bouche: 'triste' },
+          { t: 'nuage', x: 600, y: 220, s: 1.4, c: '#8090a4', fx: 'disparait', d: 1.6 },
+        ],
+      },
+      {
+        id: 'moi-nam',
+        lieu: T('Le village au bord du fleuve', 'The village by the river', 'Làng ven sông'),
+        titre: T('Chaque année', 'Every year', 'Năm nào cũng vậy'),
+        texte: T(
+          'Thủy Tinh n’a jamais oublié. Chaque année, les eaux reviennent… et les villageois bâtissent des digues.',
+          'Thủy Tinh never forgot. Every year the waters come back… and the villagers build dikes.',
+          'Thủy Tinh không nguôi oán giận. Năm nào nước cũng dâng… và dân làng lại cùng nhau đắp đê.',
+        ),
+        recit: T(
+          'Depuis ce jour, Thủy Tinh n’a jamais oublié sa défaite. Chaque année, à la saison des pluies, il envoie de nouveau ses eaux contre Sơn Tinh, et le fleuve Rouge déborde. Mais chaque année aussi, Sơn Tinh tient bon. Pour aider le génie des montagnes, les habitants du delta se rassemblent et construisent des digues, plantent des bambous et protègent leurs rizières. C’est ainsi que les anciens expliquaient les crues, et le courage de ceux qui leur résistent ensemble.',
+          'Since that day, Thủy Tinh has never forgotten his defeat. Every year, in the rainy season, he sends his waters against Sơn Tinh again, and the Red River overflows. But every year Sơn Tinh holds firm. To help the mountain spirit, the people of the delta come together to build dikes, plant bamboo and protect their rice fields. That is how the elders explained the floods, and the courage of those who stand against them together.',
+          'Từ đó, oán nặng thù sâu, năm nào Thủy Tinh cũng làm mưa gió, bão lụt dâng nước đánh Sơn Tinh, nước sông Hồng tràn bờ. Nhưng năm nào Sơn Tinh cũng vững vàng chống trả. Để giúp thần núi, người dân đồng bằng cùng nhau đắp đê, trồng tre, giữ ruộng đồng làng xóm. Ông cha ta đã giải thích hiện tượng lũ lụt như thế, và ca ngợi sức mạnh đoàn kết của những người cùng nhau chống lũ.',
+        ),
+        pistes: T(
+          ['Quel phénomène naturel cette légende explique-t-elle ?', 'Que font les habitants pour se protéger ?'],
+          ['Which natural event does this legend explain?', 'What do the villagers do to protect themselves?'],
+          ['Truyện giải thích hiện tượng tự nhiên nào?', 'Người dân làm gì để bảo vệ làng xóm?'],
+        ),
+        action: {
+          label: T('Bâtir la digue ensemble', 'Build the dike together', 'Cùng nhau đắp đê'),
+          aide: T('Touche la digue.', 'Touch the dike.', 'Chạm vào con đê.'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'rizieres'], sol: 'riviere' },
+        elements: [
+          { t: 'maisonviet', x: 600, y: 352, s: 0.6 },
+          { t: 'digue', x: 360, y: 396, s: 0.9, fx: 'eleve', d: 0.2 },
+          { p: 'dan', x: 240, y: 406, s: 0.85, bras: 'haut', fx: 'saute', d: 0.4 },
+          { p: 'dan', x: 320, y: 408, s: 0.85, habit: '#4a6a8a', fx: 'saute', d: 0.6 },
+          { p: 'dan', x: 460, y: 406, s: 0.85, habit: '#7a3b22', f: 1, fx: 'saute', d: 0.8 },
+          { p: 'mi', x: 560, y: 404, s: 0.8, f: 1 },
+          { t: 'arbre', k: 'bambou', x: 140, y: 390, s: 0.8 },
+          { t: 'lua', x: 680, y: 412, s: 0.8, z: 'avant' },
+        ],
+      },
+    ],
+  });
+})();

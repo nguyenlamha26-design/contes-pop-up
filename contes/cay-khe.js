@@ -1,0 +1,205 @@
+// Cây khế — Le carambolier — The Star Fruit Tree (conte populaire vietnamien)
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'cay-khe',
+    groupe: 'viet',
+    emoji: '⭐',
+    couleur: '#3f8c4a',
+    titre: T('Le carambolier', 'The Star Fruit Tree', 'Cây khế'),
+    resume: T(
+      'Un frère partage tout de travers, un oiseau magique paie chaque fruit en or… et l’avidité coûte cher.',
+      'One brother takes almost everything, a magic bird pays for each fruit in gold… and greed comes at a price.',
+      'Người anh tham lam chiếm hết gia tài, con chim thần ăn khế trả vàng… và lòng tham phải trả giá.',
+    ),
+    source: T('D’après le conte populaire vietnamien « Cây khế ».', 'Adapted from the Vietnamese folk tale “Cây khế”.', 'Phỏng theo truyện cổ tích Việt Nam.'),
+    morale: T(
+      'Le frère cadet, travailleur et content de peu, est récompensé ; l’aîné, qui en veut toujours plus, perd tout. Comme le dit la chanson de l’oiseau : on ne prend que ce dont on a besoin.',
+      'The younger brother, hard-working and happy with little, is rewarded; the elder, always wanting more, loses everything. As the bird says: take only what you need.',
+      'Người em chăm chỉ, biết đủ thì được đền đáp; người anh tham lam thì mất tất cả. Ở hiền gặp lành — tham thì thâm.',
+    ),
+    persos: {
+      anh: { t: 'perso', habit: '#2c3e70', bas: '#1f2a4a', coiffure: 'court', chapeau: 'khan', khan: '#1f2a4a', ceinture: '#c9a227' },
+      em: { t: 'perso', habit: '#9b7a52', bas: '#5b4630', coiffure: 'court', chapeau: 'nonla' },
+      voEm: { t: 'perso', robe: true, habit: '#8a5a3a', robe2: '#6b4630', coiffure: 'chignon', chapeau: 'khan', khan: '#4a2a18' },
+      voAnh: { t: 'perso', robe: true, habit: '#b03a5a', robe2: '#e2b13c', coiffure: 'chignon', chapeau: 'fleur' },
+      chim: { t: 'oiseau', c: '#e05a2b', c2: '#f6c445' },
+    },
+    scenes: [
+      {
+        id: 'chia-gia-tai',
+        lieu: T('Le jardin du frère cadet', 'The younger brother’s garden', 'Vườn nhà người em'),
+        titre: T('Le partage', 'Sharing the inheritance', 'Chia gia tài'),
+        texte: T(
+          'L’aîné prend la grande maison et les rizières. Le cadet reçoit une petite cabane et un carambolier.',
+          'The elder brother takes the big house and the rice fields. The younger one gets a little hut and a star fruit tree.',
+          'Người anh lấy nhà lớn và ruộng vườn. Người em nhận túp lều nhỏ cùng một cây khế.',
+        ),
+        recit: T(
+          'Il était une fois deux frères qui vivaient avec leurs parents. Quand les parents moururent, le frère aîné voulut tout garder pour lui. Il prit la grande maison, les rizières et les buffles. Au frère cadet, il laissa seulement une petite cabane et un vieux carambolier. Le cadet ne se plaignit pas. Avec sa femme, il arrosa et soigna l’arbre chaque jour, et bientôt les branches se couvrirent de fruits dorés en forme d’étoile.',
+          'Once upon a time, two brothers lived with their parents. When their parents died, the elder brother wanted everything for himself. He took the big house, the rice fields and the buffaloes. To his younger brother he left only a little hut and an old star fruit tree. The younger brother did not complain. With his wife, he watered and cared for the tree every day, and soon its branches were full of golden, star-shaped fruit.',
+          'Ngày xưa, có hai anh em sống cùng cha mẹ. Khi cha mẹ mất, người anh muốn giữ hết của cải cho mình. Anh lấy nhà lớn, ruộng vườn và trâu bò. Người em chỉ được một túp lều nhỏ và một cây khế già. Người em không hề kêu ca. Hai vợ chồng ngày ngày chăm bón, tưới nước cho cây, và chẳng bao lâu cây khế trĩu quả vàng ươm hình ngôi sao.',
+        ),
+        pistes: T(
+          ['Qu’est-ce que le frère cadet a reçu ?', 'Comment le cadet et sa femme ont-ils soigné l’arbre ?'],
+          ['What did the younger brother receive?', 'How did he and his wife take care of the tree?'],
+          ['Người em nhận được những gì?', 'Vợ chồng người em đã chăm cây khế ra sao?'],
+        ),
+        action: {
+          label: T('Arroser le carambolier', 'Water the star fruit tree', 'Tưới cây khế'),
+          aide: T('Tu peux aussi toucher l’arbre pour l’arroser.', 'You can also touch the tree to water it.', 'Bạn có thể chạm vào tán cây để tưới.'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'rizieres'], sol: 'herbe' },
+        elements: [
+          { t: 'maisonviet', x: 200, y: 352, s: 0.78 },
+          { p: 'anh', x: 300, y: 388, s: 0.78 },
+          { t: 'chaumiere', x: 470, y: 350, s: 0.62 },
+          { t: 'arbre', k: 'khe', x: 640, y: 380, s: 0.85, fx: 'grandit', id: 'cay' },
+          { t: 'pluie', x: 640, y: 290, s: 0.45, fx: 'apparait' },
+          { t: 'etincelles', x: 640, y: 300, s: 1.4, fx: 'apparait', d: 1 },
+          { p: 'em', x: 545, y: 402, s: 0.8, bras: 'tendu' },
+          { p: 'voEm', x: 485, y: 404, s: 0.76, tient: 'panier' },
+          { t: 'fleurs', x: 150, y: 410, s: 0.8, z: 'avant' },
+        ],
+      },
+      {
+        id: 'chim-den-an-khe',
+        lieu: T('Sous le carambolier', 'Under the star fruit tree', 'Dưới gốc khế'),
+        titre: T('L’oiseau mange les fruits', 'The bird eats the fruit', 'Chim đến ăn khế'),
+        texte: T(
+          'Un oiseau géant vient manger les caramboles. « Un fruit, une pièce d’or ! » promet-il.',
+          'A giant bird comes to eat the star fruits. “One fruit, one piece of gold!” it promises.',
+          'Một con chim lạ đến ăn khế. “Ăn một quả, trả cục vàng!” — chim hứa.',
+        ),
+        recit: T(
+          'Un matin, un oiseau immense aux plumes de feu se posa sur le carambolier et se mit à manger les fruits. Le cadet se lamenta doucement : « Oiseau, ces fruits sont tout ce que nous avons. » L’oiseau répondit : « Pour un fruit, je te paierai une pièce d’or. Couds un sac de trois empans, et emporte-le. » Le lendemain, le cadet prépara un petit sac, juste de la bonne taille, et attendit l’oiseau.',
+          'One morning, an enormous bird with fiery feathers landed on the star fruit tree and began to eat the fruit. The younger brother sighed gently: “Bird, these fruits are all we have.” The bird answered: “For each fruit, I will pay you a piece of gold. Sew a bag three spans long and bring it with you.” The next day, the younger brother made a small bag, just the right size, and waited for the bird.',
+          'Một buổi sáng, có con chim lớn lông đỏ rực bay đến đậu trên cây khế và ăn quả. Người em than thở: “Chim ơi, cả nhà tôi chỉ trông vào cây khế này thôi.” Chim đáp: “Ăn một quả, trả cục vàng, may túi ba gang, mang theo mà đựng.” Hôm sau, người em may một cái túi nhỏ, vừa đúng ba gang, rồi ngồi chờ chim đến.',
+        ),
+        pistes: T(
+          ['Que promet l’oiseau ?', 'Pourquoi le cadet coud-il un petit sac seulement ?'],
+          ['What does the bird promise?', 'Why does the younger brother sew only a small bag?'],
+          ['Con chim hứa điều gì?', 'Vì sao người em chỉ may túi ba gang?'],
+        ),
+        action: {
+          label: T('Appeler l’oiseau', 'Call the bird', 'Gọi chim thần'),
+          aide: T('Regarde d’où il arrive !', 'Watch where it comes from!', 'Xem chim bay đến từ đâu nhé!'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'rizieres'], sol: 'herbe' },
+        elements: [
+          { t: 'chaumiere', x: 210, y: 350, s: 0.62 },
+          { t: 'arbre', k: 'khe', x: 470, y: 384, s: 1 },
+          { p: 'chim', x: 470, y: 228, s: 0.85, fx: 'arrive-d', anim: 'plane' },
+          { t: 'bulle', x: 600, y: 196, txt: T('Un fruit, une pièce d’or !', 'One fruit, one piece of gold!', 'Ăn một quả, trả cục vàng!'), fx: 'apparait', d: 1.8 },
+          { p: 'em', x: 330, y: 404, s: 0.82, bras: 'haut', bouche: 'o' },
+          { p: 'voEm', x: 270, y: 400, s: 0.76 },
+          { t: 'sac', x: 360, y: 408, s: 0.7 },
+          { t: 'fleurs', x: 640, y: 412, s: 0.8, z: 'avant', v: 1 },
+        ],
+      },
+      {
+        id: 'dao-vang',
+        lieu: T('L’île d’or au milieu de la mer', 'The island of gold in the sea', 'Đảo vàng giữa biển'),
+        titre: T('L’île d’or', 'The island of gold', 'Đảo vàng'),
+        texte: T(
+          'L’oiseau emporte le cadet au-dessus de la mer jusqu’à une île couverte d’or.',
+          'The bird carries the younger brother over the sea to an island covered in gold.',
+          'Chim chở người em bay qua biển đến một hòn đảo đầy vàng bạc.',
+        ),
+        recit: T(
+          'Le cadet monta sur le dos de l’oiseau, qui s’envola par-dessus les montagnes et la mer. Ils arrivèrent sur une île où l’or et les pierres précieuses brillaient partout. Le cadet remplit seulement son petit sac de trois empans, puis remercia l’oiseau. De retour chez lui, il acheta des terres, aida les pauvres du village et vécut heureux avec sa femme.',
+          'The younger brother climbed onto the bird’s back, and it flew over the mountains and the sea. They reached an island where gold and precious stones sparkled everywhere. He filled only his little three-span bag, then thanked the bird. Back home, he bought land, helped the poor of the village and lived happily with his wife.',
+          'Người em trèo lên lưng chim, chim bay qua núi, qua biển. Đến một hòn đảo, vàng bạc châu báu sáng lấp lánh khắp nơi. Người em chỉ nhặt đầy túi ba gang rồi cảm ơn chim. Về nhà, người em mua ruộng, giúp đỡ người nghèo trong làng và sống hạnh phúc bên vợ.',
+        ),
+        pistes: T(
+          ['Combien d’or le cadet prend-il ?', 'Qu’a-t-il fait de son or en rentrant ?'],
+          ['How much gold does the younger brother take?', 'What did he do with the gold back home?'],
+          ['Người em lấy bao nhiêu vàng?', 'Về nhà, người em đã làm gì với số vàng ấy?'],
+        ),
+        action: {
+          label: T('Ramasser l’or', 'Pick up the gold', 'Nhặt vàng'),
+          aide: T('Juste assez pour remplir le petit sac.', 'Just enough to fill the little bag.', 'Chỉ vừa đủ một túi ba gang thôi.'),
+        },
+        decor: { ciel: 'jour', fond: ['mer'], sol: 'sable' },
+        elements: [
+          { t: 'arbre', k: 'palmier', x: 150, y: 370, s: 0.9 },
+          { t: 'rocher', x: 250, y: 360, s: 0.8, c: '#c9a26a' },
+          { t: 'or', x: 300, y: 396, s: 1.4, fx: 'brille' },
+          { t: 'or', x: 470, y: 372, s: 1.2, fx: 'brille', d: 0.3 },
+          { t: 'or', x: 560, y: 410, s: 1.5, fx: 'brille', d: 0.6 },
+          { p: 'chim', x: 640, y: 332, s: 0.8, anim: 'respire' },
+          { p: 'em', x: 400, y: 404, s: 0.82, bras: 'tendu' },
+          { t: 'sac', x: 432, y: 410, s: 0.7, fx: 'grandit', d: 0.8 },
+          { t: 'etincelles', x: 430, y: 360, s: 1.4, fx: 'apparait', d: 0.5 },
+        ],
+      },
+      {
+        id: 'doi-lay-cay-khe',
+        lieu: T('Devant la cabane', 'In front of the hut', 'Trước túp lều'),
+        titre: T('L’échange', 'The swap', 'Đổi lấy cây khế'),
+        texte: T(
+          'Jaloux, l’aîné échange sa grande maison contre le carambolier. Et il coud un sac de douze empans !',
+          'Jealous, the elder brother trades his big house for the star fruit tree. And he sews a bag twelve spans long!',
+          'Người anh ghen tị, đòi đổi cả nhà lớn lấy cây khế, rồi may một cái túi mười hai gang!',
+        ),
+        recit: T(
+          'Quand l’aîné apprit d’où venait la richesse de son frère, il devint jaloux. Il proposa d’échanger toute sa maison et ses rizières contre la cabane et le carambolier, et le cadet accepta. Quand l’oiseau revint et répéta sa promesse, la femme de l’aîné cousit en secret un sac immense de douze empans. « Plus le sac est grand, plus nous aurons d’or ! » disait l’aîné en se frottant les mains.',
+          'When the elder brother learned where his brother’s wealth came from, he became jealous. He offered to trade his whole house and rice fields for the hut and the star fruit tree, and the younger brother agreed. When the bird came back and repeated its promise, the elder brother’s wife secretly sewed a huge bag, twelve spans long. “The bigger the bag, the more gold we’ll have!” said the elder brother, rubbing his hands.',
+          'Biết chuyện em trở nên giàu có, người anh nổi lòng ghen tị. Anh đòi đổi cả nhà cửa, ruộng vườn lấy túp lều và cây khế, người em vui vẻ nhận lời. Khi chim lại đến ăn và hứa trả vàng, vợ người anh lén may một cái túi thật to, những mười hai gang. Người anh xoa tay: “Túi càng to, vàng càng nhiều!”',
+        ),
+        pistes: T(
+          ['Pourquoi l’aîné veut-il le carambolier ?', 'Que penses-tu du sac de douze empans ?'],
+          ['Why does the elder brother want the star fruit tree?', 'What do you think of the twelve-span bag?'],
+          ['Vì sao người anh muốn đổi lấy cây khế?', 'Em nghĩ gì về cái túi mười hai gang?'],
+        ),
+        action: {
+          label: T('Coudre un énorme sac', 'Sew a huge bag', 'May túi thật to'),
+          aide: T('Regarde le sac grossir…', 'Watch the bag get bigger…', 'Xem cái túi to dần lên…'),
+        },
+        decor: { ciel: 'aube', fond: ['montagnes'], sol: 'herbe' },
+        elements: [
+          { t: 'chaumiere', x: 200, y: 352, s: 0.66 },
+          { t: 'arbre', k: 'khe', x: 420, y: 380, s: 0.88 },
+          { p: 'anh', x: 560, y: 402, s: 0.84, bras: 'haut', bouche: 'o' },
+          { p: 'voAnh', x: 300, y: 404, s: 0.78 },
+          { t: 'sac', x: 640, y: 412, s: 1.1, l: 34, c: '#d07a4a', fx: 'grandit', id: 'sac' },
+          { t: 'bulle', x: 560, y: 260, txt: T('Un sac de douze empans !', 'A bag twelve spans long!', 'Túi mười hai gang!'), fx: 'apparait', d: 1 },
+        ],
+      },
+      {
+        id: 'chuyen-bay-tro-ve',
+        lieu: T('Au-dessus de la mer', 'Above the sea', 'Trên biển khơi'),
+        titre: T('Le vol du retour', 'The flight home', 'Chuyến bay trở về'),
+        texte: T(
+          'L’aîné remplit son sac jusqu’à déborder. L’oiseau, trop chargé, ne peut plus voler…',
+          'The elder brother fills his bag to the brim. The bird, far too heavy, can no longer fly…',
+          'Người anh nhét vàng đầy túi. Chim mang nặng quá, không bay nổi nữa…',
+        ),
+        recit: T(
+          'Sur l’île d’or, l’aîné remplit son sac immense, puis ses poches, puis sa ceinture. Sur le chemin du retour, l’oiseau peinait et battait des ailes de plus en plus lentement. « Lâche un peu d’or ! » cria l’oiseau. Mais l’aîné serrait son sac sans vouloir rien lâcher. Un coup de vent arriva, l’oiseau pencha, et l’aîné tomba dans la mer avec tout son or.',
+          'On the island of gold, the elder brother filled his huge bag, then his pockets, then his belt. On the way back, the bird struggled, beating its wings more and more slowly. “Let go of some gold!” the bird cried. But the elder brother clutched his bag and would not let go of anything. A gust of wind came, the bird tilted, and the elder brother fell into the sea with all his gold.',
+          'Trên đảo vàng, người anh nhét đầy cái túi to, rồi nhét cả vào túi áo, thắt lưng. Trên đường về, chim bay mỗi lúc một chậm, đôi cánh rã rời. Chim kêu: “Bỏ bớt vàng đi!” Nhưng người anh ôm chặt túi vàng, không chịu bỏ. Một cơn gió thổi tới, chim nghiêng cánh, người anh cùng túi vàng rơi tõm xuống biển sâu.',
+        ),
+        pistes: T(
+          ['Que demande l’oiseau pendant le vol ?', 'Qu’aurais-tu fait à la place de l’aîné ?'],
+          ['What does the bird ask during the flight?', 'What would you have done in the elder brother’s place?'],
+          ['Trên đường bay, chim đã khuyên người anh điều gì?', 'Nếu là người anh, em sẽ làm gì?'],
+        ),
+        action: {
+          label: T('Faire souffler le vent', 'Make the wind blow', 'Gió nổi lên'),
+          aide: T('L’oiseau va-t-il tenir ?', 'Will the bird hold on?', 'Chim có bay nổi không?'),
+        },
+        decor: { ciel: 'soir', fond: ['mer'], sol: 'mer' },
+        elements: [
+          { t: 'ile', x: 650, y: 350, s: 0.5 },
+          { t: 'nuage', x: 180, y: 150, s: 1.2, c: '#fff3e0' },
+          { p: 'chim', x: 400, y: 230, s: 1.1, fx: 'tremble', id: 'chim' },
+          { p: 'anh', x: 408, y: 212, s: 0.55, bras: 'haut', fx: 'tombe', d: 1.4 },
+          { t: 'sac', x: 440, y: 226, s: 0.9, l: 30, c: '#d07a4a', fx: 'tombe', d: 1.5 },
+          { t: 'vague', x: 220, y: 420, s: 0.9, z: 'avant' },
+          { t: 'vague', x: 600, y: 424, s: 0.8, f: 1, z: 'avant' },
+        ],
+      },
+    ],
+  });
+})();

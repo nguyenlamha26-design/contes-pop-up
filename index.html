@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contes pop-up</title>
+  <meta name="description" content="Dix contes et légendes en livres animés qui se déplient, lus à voix haute en français, en anglais et en vietnamien." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📖%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="barre">
+    <a class="marque" href="#">
+      <span class="marque-icone">📖</span>
+      <span class="marque-nom" data-t="nom">Contes pop-up</span>
+    </a>
+    <div class="barre-droite">
+      <div class="langues" role="group" aria-label="Langue">
+        <button data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="vi">VI</button>
+      </div>
+      <button class="bouton-rond" id="btn-sons" aria-pressed="true"><span class="ic">🔔</span><span data-t="sons">Sons</span></button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="pied" id="pied"></footer>
+
+  <script src="art.js"></script>
+  <script src="contes/cendrillon.js"></script>
+  <script src="contes/blanche-neige.js"></script>
+  <script src="contes/belle-bete.js"></script>
+  <script src="contes/petite-sirene.js"></script>
+  <script src="contes/aladin.js"></script>
+  <script src="contes/cay-khe.js"></script>
+  <script src="contes/tam-cam.js"></script>
+  <script src="contes/son-tinh-thuy-tinh.js"></script>
+  <script src="contes/thanh-giong.js"></script>
+  <script src="contes/trau-cau.js"></script>
+  <script src="voix.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
