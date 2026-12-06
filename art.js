@@ -13,7 +13,8 @@
     const f = (v) => Math.max(0, Math.min(255, Math.round(k >= 0 ? v * (1 - k) : v + (255 - v) * -k)));
     return '#' + [n >> 16, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, '0')).join('');
   }
-  const ST = (c) => `stroke="${dk(c)}" stroke-width="2" stroke-linejoin="round"`;
+  // Contours doux, comme le bord d'un morceau de pâte (pas de trait noir de dessin).
+  const ST = (c) => `stroke="${dk(c, 0.45)}" stroke-opacity=".4" stroke-width="1.5" stroke-linejoin="round"`;
   let uid = 0;
 
   // Pâte à modeler : chaque couleur devient un dégradé radial (reflet en haut à gauche, ombre en bas à droite),
@@ -455,7 +456,9 @@
     const anim = p.anim || (p.t === 'perso' || p.t === 'bete' ? 'respire' : p.t === 'oiseau' || p.t === 'moineau' ? 'plane' : p.t === 'poisson' ? 'nage' : '');
     const d = `--d:${p.d || 0}s;--i:${(uid++ % 7)}`;
     const cl = p.id ? ` data-id="${esc(p.id)}"` : '';
-    const dessin = PATE_GRAIN.has(p.t) ? `<g filter="url(#grain)">${fn(p, L)}</g>` : fn(p, L);
+    // Tout devient pâte à modeler, sauf les bulles de texte (qui doivent rester lisibles).
+    const brut = fn(p, L);
+    const dessin = p.t === 'bulle' || p.t === 'halo' ? brut : `<g filter="url(#grain)">${PATE_GRAIN.has(p.t) ? brut : argile(brut)}</g>`;
     return `<g transform="${tr}"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g class="idle ${anim}">${dessin}</g></g></g>`;
   }
 
@@ -473,12 +476,19 @@
   </defs>`;
 
   // Rend une scène en calques (pour la profondeur du livre pop-up).
+  // Remplace chaque aplat de couleur par son dégradé « pâte à modeler ».
+  function argile(svg) {
+    return svg.replace(/fill="(#[0-9a-fA-F]{6})"/g, (m, c) => `fill="${pate(c)}"`);
+  }
+
   function scene(sc, L, persos) {
     const de = sc.decor || {};
     const z = { ciel: '', fond: '', sol: '', milieu: '', avant: '' };
-    z.ciel = ciel(de.ciel || 'jour');
-    z.fond = (de.fond || []).map((f) => (typeof f === 'string' ? FONDS[f]?.() : FONDS[f.t]?.(f.c)) || '').join('');
-    z.sol = sol(de.sol || 'herbe');
+    z.ciel = argile(ciel(de.ciel || 'jour'));
+    // Le fond reçoit le volume de la pâte mais pas le grain : ses bulles et algues bougent sans cesse,
+    // et un filtre sur tout le calque ralentirait l'animation.
+    z.fond = argile((de.fond || []).map((f) => (typeof f === 'string' ? FONDS[f]?.() : FONDS[f.t]?.(f.c)) || '').join(''));
+    z.sol = `<g filter="url(#grain)">${argile(sol(de.sol || 'herbe'))}</g>`;
     for (const e of sc.elements || []) z[e.z || 'milieu'] += element(e, L, persos);
     return z;
   }
@@ -486,5 +496,5 @@
     return `<svg class="${cls}" viewBox="30 110 740 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DEFS}<defs>${[...PATES.values()].join('')}</defs>${contenu}</svg>`;
   }
 
-  window.ART = { scene, svg, CIELS, dk };
+  window.ART = { scene, svg, CIELS, dk, argile };
 })();

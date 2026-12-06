@@ -198,7 +198,7 @@
               <div class="pivot" id="pivot">
                 <div class="calque c-ciel">${ART.svg(z.ciel)}</div>
                 <div class="calque c-fond">${ART.svg(z.fond)}</div>
-                <div class="calque c-sol">${ART.svg(livre() + z.sol)}</div>
+                <div class="calque c-sol">${ART.svg(ART.argile(livre()) + z.sol)}</div>
                 <div class="calque c-milieu">${ART.svg(z.milieu)}</div>
                 <div class="calque c-avant">${ART.svg(z.avant)}</div>
                 <div class="feuille" id="feuille"></div>
