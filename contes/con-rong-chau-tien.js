@@ -1,0 +1,205 @@
+// Con Rồng cháu Tiên — Enfants du Dragon et de la Fée — Children of the Dragon and the Fairy
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'con-rong-chau-tien',
+    groupe: 'viet',
+    emoji: '🐉',
+    couleur: '#2f8a6a',
+    titre: T('Enfants du Dragon et de la Fée', 'Children of the Dragon and the Fairy', 'Con Rồng cháu Tiên'),
+    resume: T(
+      'Un roi-dragon venu de la mer épouse une fée des montagnes. De cent œufs naissent cent enfants : les ancêtres du peuple vietnamien.',
+      'A dragon lord from the sea marries a fairy of the mountains. From a hundred eggs come a hundred children: the ancestors of the Vietnamese people.',
+      'Lạc Long Quân nòi rồng kết duyên cùng nàng tiên Âu Cơ. Bọc trăm trứng nở ra trăm người con, tổ tiên của người Việt.',
+    ),
+    source: T('D’après la légende des origines du Vietnam.', 'Adapted from the founding legend of Vietnam.', 'Phỏng theo truyền thuyết về nguồn gốc dân tộc Việt Nam.'),
+    morale: T(
+      'Tous les Vietnamiens, de la mer aux montagnes, sont frères et sœurs nés d’un même sac d’œufs. On les appelle « đồng bào » : nés du même sein.',
+      'All Vietnamese people, from the sea to the mountains, are brothers and sisters born from the same pouch of eggs. They are called “đồng bào”: born of the same womb.',
+      'Người Việt từ miền biển đến miền núi đều là anh em một nhà, cùng sinh ra từ một bọc trăm trứng, nên gọi nhau là “đồng bào”.',
+    ),
+    persos: {
+      lac: { t: 'perso', habit: '#2f8a6a', bas: '#1f4a3a', coiffure: 'long', cheveux: '#1d1a14', cape: '#f2c230', ceinture: '#f2c230' },
+      auCo: { t: 'perso', robe: true, habit: '#f6c6d8', robe2: '#fff0f6', coiffure: 'long', cheveux: '#1d1a14', ailes: true, chapeau: 'fleur' },
+      rong: { t: 'rong' },
+      enfant: { t: 'perso', habit: '#e6b83a', bas: '#8a5a33', coiffure: 'touffe', cheveux: '#1d1a14' },
+      enfant2: { t: 'perso', robe: true, habit: '#e8726a', robe2: '#f6d58a', coiffure: 'chignon', cheveux: '#1d1a14' },
+      hung: { t: 'perso', habit: '#e7b928', bas: '#a37c12', coiffure: 'chignon', chapeau: 'mu-vua', cheveux: '#1d1a14', ceinture: '#c0392b' },
+    },
+    scenes: [
+      {
+        id: 'lac-long-quan',
+        lieu: T('La mer de l’Est', 'The Eastern Sea', 'Biển Đông'),
+        titre: T('Le seigneur Dragon', 'The Dragon Lord', 'Lạc Long Quân'),
+        texte: T(
+          'Lạc Long Quân, fils du Roi-Dragon, sort de la mer pour aider les hommes.',
+          'Lạc Long Quân, son of the Dragon King, rises from the sea to help people.',
+          'Lạc Long Quân, con trai thần Long Nữ, từ biển lên giúp dân.',
+        ),
+        recit: T(
+          'Il y a très, très longtemps, dans la mer de l’Est, vivait Lạc Long Quân, le fils du Roi-Dragon. Il était fort comme la mer et pouvait vivre sous l’eau aussi bien que sur terre. Il sortait souvent des vagues pour aider les hommes : il chassait les monstres qui les effrayaient et leur apprenait à cultiver le riz, à cuire les aliments et à construire des maisons. Puis il retournait dans son palais de corail, au fond de l’océan.',
+          'Long, long ago, in the Eastern Sea, lived Lạc Long Quân, son of the Dragon King. He was as strong as the sea and could live underwater as well as on land. He often rose from the waves to help people: he chased away the monsters that frightened them and taught them to grow rice, cook their food and build houses. Then he returned to his coral palace at the bottom of the ocean.',
+          'Ngày xửa ngày xưa, ở vùng biển Đông có vị thần mình rồng tên là Lạc Long Quân. Thần có sức khỏe vô địch, sống được cả dưới nước lẫn trên cạn. Thần thường lên bờ giúp dân diệt trừ yêu quái, dạy dân cách trồng lúa, nấu ăn, làm nhà để ở. Xong việc, thần lại trở về thủy cung dưới đáy biển sâu.',
+        ),
+        pistes: T(
+          ['Qui est Lạc Long Quân ?', 'Qu’enseigne-t-il aux hommes ?'],
+          ['Who is Lạc Long Quân?', 'What does he teach people?'],
+          ['Lạc Long Quân là ai?', 'Thần đã dạy dân những gì?'],
+        ),
+        action: {
+          label: T('Le dragon s’envole', 'The dragon takes flight', 'Rồng bay lên'),
+          aide: T('Il jaillit des vagues !', 'He bursts out of the waves!', 'Rồng vọt lên khỏi sóng!'),
+        },
+        decor: { ciel: 'aube', fond: ['mer'], sol: 'mer' },
+        elements: [
+          { p: 'rong', x: 400, y: 330, s: 1.6, fx: 'emerge', id: 'rong', anim: 'plane' },
+          { t: 'nuage', x: 180, y: 200, s: 1.3 },
+          { t: 'etincelles', x: 360, y: 280, s: 1.5, fx: 'apparait', d: 0.6 },
+          { t: 'vague', x: 220, y: 430, s: 0.8, z: 'avant' },
+          { t: 'vague', x: 560, y: 432, s: 0.8, f: 1, z: 'avant' },
+          { t: 'vague', x: 700, y: 428, s: 0.6, z: 'avant' },
+        ],
+      },
+      {
+        id: 'au-co',
+        lieu: T('Les hautes montagnes', 'The high mountains', 'Vùng núi cao'),
+        titre: T('La fée des montagnes', 'The fairy of the mountains', 'Nàng tiên Âu Cơ'),
+        texte: T(
+          'Dans les montagnes, Lạc Long Quân rencontre Âu Cơ, une fée belle comme une fleur.',
+          'In the mountains, Lạc Long Quân meets Âu Cơ, a fairy as lovely as a flower.',
+          'Trên vùng núi cao, Lạc Long Quân gặp nàng tiên Âu Cơ xinh đẹp tuyệt trần.',
+        ),
+        recit: T(
+          'Dans les hautes montagnes du Nord vivait Âu Cơ, une fée de la lignée des Immortels. Elle aimait les fleurs et les plantes, et elle était douce et très belle. Elle avait entendu parler de cette région où poussaient tant de fleurs, et elle vint les admirer. C’est là qu’elle rencontra Lạc Long Quân. Ils se plurent dès le premier regard, se marièrent et vécurent ensemble dans un palais au sommet de la montagne.',
+          'In the high mountains of the North lived Âu Cơ, a fairy descended from the Immortals. She loved flowers and plants, and she was gentle and very beautiful. She had heard of this land where so many flowers grew, and she came to admire them. It was there that she met Lạc Long Quân. They liked each other at first sight, married and lived together in a palace at the top of the mountain.',
+          'Ở vùng núi cao phương Bắc, có nàng Âu Cơ thuộc dòng họ Thần Nông, xinh đẹp tuyệt trần. Nàng yêu hoa cỏ, nghe nói vùng đất Lạc Việt có nhiều hoa thơm cỏ lạ nên tìm đến thăm. Tại đây, nàng gặp Lạc Long Quân. Hai người đem lòng yêu thương nhau, rồi kết thành vợ chồng, cùng chung sống trong cung điện Long Trang trên núi.',
+        ),
+        pistes: T(
+          ['Qu’aime Âu Cơ ?', 'Où vivent Lạc Long Quân et Âu Cơ ?'],
+          ['What does Âu Cơ love?', 'Where do Lạc Long Quân and Âu Cơ live?'],
+          ['Nàng Âu Cơ yêu thích điều gì?', 'Hai người sống ở đâu?'],
+        ),
+        action: {
+          label: T('Faire fleurir la montagne', 'Make the mountain bloom', 'Hoa nở khắp núi'),
+          aide: T('Des fleurs partout !', 'Flowers everywhere!', 'Hoa nở rộ khắp nơi!'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes'], sol: 'jardin' },
+        elements: [
+          { t: 'montagne', x: 640, y: 380, s: 1, c: '#6f9a6a' },
+          { p: 'lac', x: 330, y: 404, s: 0.86 },
+          { p: 'auCo', x: 430, y: 406, s: 0.84, bras: 'tendu' },
+          { t: 'coeur', x: 380, y: 270, s: 1.1, fx: 'eleve', d: 0.8 },
+          { t: 'fleurs', x: 200, y: 414, s: 1, fx: 'grandit' },
+          { t: 'fleurs', x: 540, y: 416, s: 1, v: 2, fx: 'grandit', d: 0.3 },
+          { t: 'rosier', x: 140, y: 410, s: 0.7, fleur: '#ff8fb1', fx: 'grandit', d: 0.5 },
+        ],
+      },
+      {
+        id: 'boc-tram-trung',
+        lieu: T('Le palais de la montagne', 'The mountain palace', 'Cung điện trên núi'),
+        titre: T('Les cent œufs', 'The hundred eggs', 'Bọc trăm trứng'),
+        texte: T(
+          'Âu Cơ met au monde un sac contenant cent œufs. Il en sort cent beaux enfants !',
+          'Âu Cơ gives birth to a pouch holding a hundred eggs. A hundred beautiful children come out!',
+          'Âu Cơ sinh ra một bọc trăm trứng. Trăm trứng nở ra trăm người con khôi ngô!',
+        ),
+        recit: T(
+          'Bientôt, Âu Cơ attendit un enfant. Mais quand vint le moment, elle donna naissance à un étrange sac. À l’intérieur se trouvaient cent œufs ! Quelques jours plus tard, les cent œufs s’ouvrirent, et il en sortit cent enfants beaux et vigoureux. Ils n’avaient besoin ni de lait ni de bouillie : ils grandissaient tout seuls, forts comme leur père et beaux comme leur mère.',
+          'Soon Âu Cơ was expecting a child. But when the time came, she gave birth to a strange pouch. Inside were a hundred eggs! A few days later, the hundred eggs hatched, and out came a hundred beautiful, strong children. They needed neither milk nor porridge: they grew up on their own, strong like their father and beautiful like their mother.',
+          'Ít lâu sau, Âu Cơ có mang. Đến kỳ sinh nở, nàng sinh ra một cái bọc trăm trứng. Mấy hôm sau, trăm trứng nở ra trăm người con trai hồng hào, đẹp đẽ lạ thường. Đàn con không cần bú mớm mà tự lớn lên như thổi, khỏe mạnh như cha, xinh đẹp như mẹ.',
+        ),
+        pistes: T(
+          ['Combien d’œufs y a-t-il dans le sac ?', 'Comment grandissent les enfants ?'],
+          ['How many eggs are in the pouch?', 'How do the children grow?'],
+          ['Trong bọc có bao nhiêu trứng?', 'Đàn con lớn lên như thế nào?'],
+        ),
+        action: {
+          label: T('Faire éclore les œufs', 'Hatch the eggs', 'Trứng nở'),
+          aide: T('Un, deux, trois… cent enfants !', 'One, two, three… a hundred children!', 'Một, hai, ba… trăm người con!'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes'], sol: 'herbe' },
+        elements: [
+          { t: 'maisonviet', x: 600, y: 350, s: 0.7, toit: '#c9a227', mur: '#f1e2c0' },
+          { p: 'auCo', x: 220, y: 406, s: 0.82 },
+          { p: 'lac', x: 140, y: 404, s: 0.84 },
+          { t: 'oeufs', x: 380, y: 412, s: 1.1, fx: 'tremble', id: 'oeufs' },
+          { p: 'enfant', x: 330, y: 410, s: 0.5, fx: 'apparait', d: 1.2 },
+          { p: 'enfant2', x: 390, y: 412, s: 0.5, fx: 'apparait', d: 1.4 },
+          { p: 'enfant', x: 450, y: 410, s: 0.5, fx: 'apparait', d: 1.6 },
+          { p: 'enfant2', x: 510, y: 414, s: 0.48, fx: 'apparait', d: 1.8 },
+          { t: 'etincelles', x: 400, y: 360, s: 1.5, fx: 'apparait', d: 1 },
+        ],
+      },
+      {
+        id: 'chia-tay',
+        lieu: T('Entre la mer et la montagne', 'Between sea and mountain', 'Giữa biển và núi'),
+        titre: T('La séparation', 'Parting ways', 'Chia con'),
+        texte: T(
+          'Cinquante enfants suivent leur père vers la mer, cinquante suivent leur mère vers les montagnes.',
+          'Fifty children follow their father to the sea, fifty follow their mother to the mountains.',
+          'Năm mươi người con theo cha xuống biển, năm mươi người con theo mẹ lên núi.',
+        ),
+        recit: T(
+          'Lạc Long Quân aimait sa famille, mais il ne pouvait vivre longtemps loin de la mer. Un jour, il dit à Âu Cơ : « Je suis de la race des dragons, tu es de la race des fées. L’eau et le feu ne peuvent rester toujours ensemble. Emmène cinquante enfants dans les montagnes, j’en emmènerai cinquante vers la mer. Si l’un de nous a besoin d’aide, les autres viendront le secourir. » Ainsi, les enfants se répartirent sur toute la terre du Vietnam.',
+          'Lạc Long Quân loved his family, but he could not live long away from the sea. One day he said to Âu Cơ: “I am of the dragon race, you are of the fairy race. Water and fire cannot always stay together. Take fifty children to the mountains, and I will take fifty to the sea. If any of us needs help, the others will come to the rescue.” And so the children spread across the whole land of Vietnam.',
+          'Lạc Long Quân thương vợ con, nhưng không thể ở lâu trên cạn. Một hôm, thần bảo Âu Cơ: “Ta vốn nòi rồng ở miền nước thẳm, nàng là dòng tiên ở chốn non cao. Kẻ ở cạn, người ở nước, khó mà ở cùng nhau mãi. Nay ta đưa năm mươi con xuống biển, nàng đưa năm mươi con lên núi, chia nhau cai quản các phương. Kẻ miền núi, người miền biển, khi có việc gì thì giúp đỡ lẫn nhau, đừng quên lời hẹn.”',
+        ),
+        pistes: T(
+          ['Pourquoi la famille se sépare-t-elle ?', 'Quelle promesse font-ils ?'],
+          ['Why does the family separate?', 'What promise do they make?'],
+          ['Vì sao gia đình phải chia tay?', 'Họ đã hẹn với nhau điều gì?'],
+        ),
+        action: {
+          label: T('Partir chacun de son côté', 'Go separate ways', 'Mỗi người một ngả'),
+          aide: T('Vers la mer… et vers les montagnes.', 'To the sea… and to the mountains.', 'Xuống biển… và lên núi.'),
+        },
+        decor: { ciel: 'soir', fond: ['montagnes', 'mer'], sol: 'herbe' },
+        elements: [
+          { t: 'montagne', x: 160, y: 370, s: 0.9, c: '#6f9a6a' },
+          { p: 'auCo', x: 300, y: 404, s: 0.82, fx: 'marche-g' },
+          { p: 'enfant2', x: 240, y: 410, s: 0.5, fx: 'marche-g', d: 0.2 },
+          { p: 'enfant', x: 350, y: 410, s: 0.5, fx: 'marche-g', d: 0.3 },
+          { p: 'lac', x: 500, y: 404, s: 0.84, fx: 'marche-d' },
+          { p: 'enfant', x: 450, y: 410, s: 0.5, fx: 'marche-d', d: 0.2 },
+          { p: 'enfant2', x: 560, y: 410, s: 0.5, fx: 'marche-d', d: 0.3 },
+          { t: 'vague', x: 680, y: 420, s: 0.6, z: 'avant' },
+        ],
+      },
+      {
+        id: 'dong-bao',
+        lieu: T('Le pays de Văn Lang', 'The land of Văn Lang', 'Nước Văn Lang'),
+        titre: T('Le premier roi Hùng', 'The first Hùng King', 'Vua Hùng đầu tiên'),
+        texte: T(
+          'Le fils aîné devient le premier roi Hùng. Depuis, les Vietnamiens se disent « enfants du Dragon et de la Fée ».',
+          'The eldest son becomes the first Hùng King. Since then, Vietnamese people call themselves “children of the Dragon and the Fairy”.',
+          'Người con trưởng lên làm vua, hiệu là Hùng Vương. Từ đó, người Việt tự hào là con Rồng cháu Tiên.',
+        ),
+        recit: T(
+          'Le fils aîné, qui avait suivi sa mère, devint roi. On l’appela Hùng Vương, et il fonda le pays de Văn Lang, avec sa capitale à Phong Châu. Le trône passa de père en fils pendant dix-huit générations de rois Hùng. Aujourd’hui encore, les Vietnamiens, qu’ils vivent au bord de la mer ou dans les montagnes, s’appellent « đồng bào », ce qui veut dire « nés du même sac ». Et ils se disent fièrement « con Rồng cháu Tiên » : enfants du Dragon et de la Fée.',
+          'The eldest son, who had followed his mother, became king. He was called Hùng Vương and founded the land of Văn Lang, with its capital at Phong Châu. The throne passed from father to son for eighteen generations of Hùng Kings. Even today, Vietnamese people, whether they live by the sea or in the mountains, call each other “đồng bào”, which means “born of the same pouch”. And they proudly say they are “con Rồng cháu Tiên”: children of the Dragon and the Fairy.',
+          'Người con trưởng theo mẹ lên núi được tôn lên làm vua, lấy hiệu là Hùng Vương, đặt tên nước là Văn Lang, đóng đô ở Phong Châu. Ngôi vua cha truyền con nối, đời đời không đổi, trải qua mười tám đời vua Hùng. Cho đến ngày nay, người Việt dù ở miền biển hay miền núi vẫn gọi nhau là “đồng bào”, nghĩa là cùng một bọc sinh ra, và luôn tự hào mình là con Rồng cháu Tiên.',
+        ),
+        pistes: T(
+          ['Que veut dire « đồng bào » ?', 'Combien de rois Hùng y a-t-il eu ?'],
+          ['What does “đồng bào” mean?', 'How many Hùng Kings were there?'],
+          ['“Đồng bào” nghĩa là gì?', 'Có bao nhiêu đời vua Hùng?'],
+        ),
+        action: {
+          label: T('Couronner le roi Hùng', 'Crown the Hùng King', 'Tôn vua Hùng'),
+          aide: T('Le dragon et la fée veillent sur lui.', 'The dragon and the fairy watch over him.', 'Rồng và Tiên dõi theo con cháu.'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'rizieres'], sol: 'herbe' },
+        elements: [
+          { t: 'dinh', x: 400, y: 350, s: 0.9 },
+          { p: 'hung', x: 400, y: 406, s: 0.86, bras: 'haut', fx: 'saute', id: 'hung' },
+          { p: 'enfant', x: 250, y: 410, s: 0.62 },
+          { p: 'enfant2', x: 310, y: 412, s: 0.62 },
+          { p: 'enfant', x: 500, y: 410, s: 0.62 },
+          { p: 'enfant2', x: 560, y: 412, s: 0.62 },
+          { p: 'rong', x: 620, y: 230, s: 0.55, fx: 'apparait', d: 0.5, anim: 'plane' },
+          { p: 'auCo', x: 170, y: 270, s: 0.6, fx: 'apparait', d: 0.7 },
+        ],
+      },
+    ],
+  });
+})();

@@ -1,11 +1,13 @@
 # Contes pop-up — Truyện sách nổi — Pop-up Tales
 
-Dix contes et légendes en livres pop-up animés, lus à voix haute en français, en anglais et en vietnamien.
+Vingt contes et légendes en livres pop-up animés, lus à voix haute en français, en anglais et en vietnamien.
 
-- **Contes du monde** : Cendrillon, Blanche-Neige, La Belle et la Bête, La Petite Sirène, Aladin et la lampe merveilleuse
-  (d'après les textes d'origine de Perrault, des frères Grimm, de Mme Leprince de Beaumont, d'Andersen et des Mille et une nuits,
+- **Contes du monde** : Cendrillon, Blanche-Neige, La Belle et la Bête, La Petite Sirène, Aladin et la lampe merveilleuse,
+  Le Petit Chaperon rouge, Les Trois Petits Cochons, Hansel et Gretel, Le Chat botté, Raiponce
+  (d'après les textes d'origine de Perrault, des frères Grimm, de Mme Leprince de Beaumont, d'Andersen des Mille et une nuits et du conte populaire anglais,
   qui sont dans le domaine public ; illustrations originales, sans les personnages ni le style des films).
-- **Légendes du Vietnam** : Cây khế, Tấm Cám, Sơn Tinh Thủy Tinh, Thánh Gióng, Sự tích trầu cau.
+- **Légendes du Vietnam** : Cây khế, Tấm Cám, Sơn Tinh Thủy Tinh, Thánh Gióng, Sự tích trầu cau,
+  Sự tích Hồ Gươm, Sự tích dưa hấu, Bánh chưng bánh giầy, Con Rồng cháu Tiên, Chú Cuội cung trăng.
 
 Chaque conte a 5 scènes. Dans chaque scène : le livre se déplie, on peut le faire pivoter en le glissant,
 un bouton (ou un clic sur le décor) déclenche une animation, et « Écouter le récit » lit l'histoire en surlignant chaque phrase.

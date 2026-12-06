@@ -12,9 +12,9 @@
     sons: { fr: 'Sons', en: 'Sounds', vi: 'Âm thanh' },
     heroTitre: { fr: 'Des livres qui s’ouvrent et se racontent', en: 'Books that open up and tell their story', vi: 'Những cuốn sách tự mở ra và kể chuyện' },
     heroTexte: {
-      fr: 'Dix contes et légendes en livres pop-up. Tourne les pages, touche le décor pour l’animer et écoute l’histoire lue à voix haute.',
-      en: 'Ten tales and legends as pop-up books. Turn the pages, touch the scenery to bring it to life and listen to the story read aloud.',
-      vi: 'Mười truyện cổ tích và truyền thuyết trong những cuốn sách nổi. Lật trang, chạm vào cảnh vật để chúng chuyển động và nghe kể chuyện thành lời.',
+      fr: 'Vingt contes et légendes en livres pop-up. Tourne les pages, touche le décor pour l’animer et écoute l’histoire lue à voix haute.',
+      en: 'Twenty tales and legends as pop-up books. Turn the pages, touch the scenery to bring it to life and listen to the story read aloud.',
+      vi: 'Hai mươi truyện cổ tích và truyền thuyết trong những cuốn sách nổi. Lật trang, chạm vào cảnh vật để chúng chuyển động và nghe kể chuyện thành lời.',
     },
     etapes: {
       fr: ['Choisis un livre', 'Touche le décor', 'Écoute le récit'],

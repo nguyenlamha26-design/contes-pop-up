@@ -270,6 +270,12 @@ details[open] summary::before { transform: rotate(90deg); }
 @keyframes marche-g { 10%, 30%, 50%, 70%, 90% { translate: 0 -4px; } to { transform: translateX(-260px); } }
 .go .fx-monte { animation: monte 3.2s ease-in var(--d, 0s) both; }
 @keyframes monte { to { transform: translateY(-340px) scale(0.6); opacity: 0.3; } }
+/* sortir de l'eau ou du sol, et grimper sans disparaître */
+.fx-emerge { opacity: 0; }
+.go .fx-emerge { animation: emerge 1.8s ease-out var(--d, 0s) both; }
+@keyframes emerge { from { transform: translateY(90px); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+.go .fx-grimpe { animation: grimpe 3s ease-in-out var(--d, 0s) both; }
+@keyframes grimpe { 10%, 30%, 50%, 70%, 90% { translate: -3px 0; } to { transform: translateY(-130px); } }
 .go .fx-tombe { animation: tombe 1.6s ease-in var(--d, 0s) both; }
 @keyframes tombe { 30% { transform: translateY(-20px) rotate(-10deg); } to { transform: translateY(160px) rotate(40deg); opacity: 0; } }
 .go .fx-couche { animation: couche 1.2s ease-in var(--d, 0s) both; }
