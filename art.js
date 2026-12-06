@@ -16,151 +16,189 @@
   const ST = (c) => `stroke="${dk(c)}" stroke-width="2" stroke-linejoin="round"`;
   let uid = 0;
 
+  // Pâte à modeler : chaque couleur devient un dégradé radial (reflet en haut à gauche, ombre en bas à droite),
+  // ce qui donne à chaque morceau le volume d'une boule d'argile. Les dégradés sont écrits dans les <defs>.
+  const PATES = new Map();
+  function pate(c) {
+    if (typeof c !== 'string' || !/^#[0-9a-f]{6}$/i.test(c)) return c;
+    const id = 'pate-' + c.slice(1).toLowerCase();
+    if (!PATES.has(id))
+      PATES.set(id, `<radialGradient id="${id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${dk(c, -0.42)}"/><stop offset=".22" stop-color="${dk(c, -0.14)}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${dk(c, 0.32)}"/></radialGradient>`);
+    return `url(#${id})`;
+  }
+
   const D = {};
 
-  // ------------------------------------------------------------------ personnages
+  // ------------------------------------------------------------------ personnages en pâte à modeler
+  // Style « đất nặn » : grosse tête ronde, corps en poire, membres boudinés, grands yeux brillants.
+  // Chaque morceau est rempli par pate(couleur) : un dégradé qui lui donne du volume, comme une boule d'argile.
   D.perso = (p) => {
     const peau = p.peau || '#f2c9a3';
     const hab = p.habit || '#4a7bd0';
     const ch = p.cheveux || '#3b2a20';
     const bas = p.bas || dk(hab, 0.35);
+    const B = (c) => `fill="${pate(c)}" stroke="${dk(c, 0.45)}" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round"`;
+    // La tête est dessinée dans un repère « tête » (centre 0,-88, rayon 14) puis grossie : elle devient ronde et mignonne.
+    const TETE = 'translate(0,-84) scale(1.4) translate(0,88)';
     let s = '';
-    // ailes de fée, cape, cheveux longs (derrière le corps)
-    if (p.ailes) s += `<g class="ailes"><ellipse cx="-20" cy="-72" rx="18" ry="30" fill="#e6f6ff" opacity=".75" stroke="#a9d8f0" stroke-width="2" transform="rotate(-25 -20 -72)"/><ellipse cx="20" cy="-72" rx="18" ry="30" fill="#e6f6ff" opacity=".75" stroke="#a9d8f0" stroke-width="2" transform="rotate(25 20 -72)"/></g>`;
-    if (p.cape) s += `<path d="M-14,-70 L-24,-4 L24,-4 L14,-70Z" fill="${p.cape}" ${ST(p.cape)}/>`;
-    if (p.coiffure === 'long' || p.coiffure === 'sirene')
-      s += `<path d="M-16,-90 Q-20,-58 -14,${p.coiffure === 'sirene' ? -36 : -52} L14,${p.coiffure === 'sirene' ? -36 : -52} Q20,-58 16,-90Z" fill="${ch}" ${ST(ch)}/>`;
+    if (!p.queue) s += `<ellipse cx="0" cy="1" rx="22" ry="4.5" fill="#1d1a14" opacity=".2"/>`;
+    // derrière le corps : ailes de fée, cape, cheveux longs
+    if (p.ailes) s += `<g class="ailes" opacity=".8"><ellipse cx="-22" cy="-66" rx="17" ry="28" fill="${pate('#e6f6ff')}" transform="rotate(-25 -22 -66)"/><ellipse cx="22" cy="-66" rx="17" ry="28" fill="${pate('#e6f6ff')}" transform="rotate(25 22 -66)"/></g>`;
+    if (p.cape) s += `<path d="M-14,-64 Q-30,-30 -26,-4 Q0,2 26,-4 Q30,-30 14,-64Z" ${B(p.cape)}/>`;
+    if ((p.coiffure === 'long' || p.coiffure === 'sirene') && !p.bete)
+      s += `<g transform="${TETE}"><path d="M-16,-92 Q-21,-62 -14,${p.coiffure === 'sirene' ? -40 : -54} Q0,${p.coiffure === 'sirene' ? -36 : -50} 14,${p.coiffure === 'sirene' ? -40 : -54} Q21,-62 16,-92Z" ${B(ch)}/></g>`;
     // jambes, robe ou queue de sirène
     if (p.queue) {
-      s += `<path d="M-14,-42 Q-20,-18 -6,-8 Q-2,-4 -18,6 Q-2,4 0,-2 Q2,4 18,6 Q2,-4 6,-8 Q20,-18 14,-42Z" fill="${p.queue}" ${ST(p.queue)}/>`;
-      s += `<path d="M-10,-34 q4,3 8,0 M2,-30 q4,3 8,0 M-6,-22 q4,3 8,0" stroke="${dk(p.queue, -0.4)}" stroke-width="1.5" fill="none"/>`;
+      s += `<path d="M-15,-38 Q-22,-16 -7,-8 Q-3,-4 -20,6 Q-3,5 0,-2 Q3,5 20,6 Q3,-4 7,-8 Q22,-16 15,-38Z" ${B(p.queue)}/>`;
+      s += `<path d="M-9,-30 q4,3 8,0 M2,-26 q4,3 8,0 M-6,-18 q4,3 8,0" stroke="${dk(p.queue, -0.45)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
     } else if (p.robe) {
-      s += `<path d="M-12,-54 L-26,-2 Q0,4 26,-2 L12,-54Z" fill="${hab}" ${ST(hab)}/>`;
-      if (p.robe2) s += `<path d="M-20,-24 Q0,-18 20,-24 L24,-4 Q0,2 -24,-4Z" fill="${p.robe2}" opacity=".9"/>`;
-      s += `<ellipse cx="-8" cy="0" rx="6" ry="3" fill="${p.chaussures || dk(hab, 0.5)}"/><ellipse cx="8" cy="0" rx="6" ry="3" fill="${p.chaussures || dk(hab, 0.5)}"/>`;
+      s += `<path d="M-13,-58 Q-29,-14 -27,-3 Q0,5 27,-3 Q29,-14 13,-58Z" ${B(hab)}/>`;
+      if (p.robe2) s += `<path d="M-23,-22 Q0,-15 23,-22 Q26,-10 26,-4 Q0,3 -26,-4 Q-26,-10 -23,-22Z" ${B(p.robe2)}/>`;
+      const c = p.chaussures || dk(hab, 0.5);
+      s += `<ellipse cx="-9" cy="-1" rx="7.5" ry="4" ${B(c)}/><ellipse cx="9" cy="-1" rx="7.5" ry="4" ${B(c)}/>`;
     } else {
-      s += `<rect x="-11" y="-42" width="9" height="40" rx="4" fill="${bas}"/><rect x="2" y="-42" width="9" height="40" rx="4" fill="${bas}"/>`;
-      s += `<ellipse cx="-7" cy="0" rx="7" ry="3.5" fill="${p.chaussures || '#3a2a22'}"/><ellipse cx="7" cy="0" rx="7" ry="3.5" fill="${p.chaussures || '#3a2a22'}"/>`;
+      s += `<rect x="-12" y="-32" width="10" height="30" rx="5" ${B(bas)}/><rect x="2" y="-32" width="10" height="30" rx="5" ${B(bas)}/>`;
+      const c = p.chaussures || '#4a3426';
+      s += `<ellipse cx="-8" cy="-2" rx="8.5" ry="4.8" ${B(c)}/><ellipse cx="8" cy="-2" rx="8.5" ry="4.8" ${B(c)}/>`;
     }
-    // buste
-    s += `<path d="M-13,-72 Q0,-76 13,-72 L15,-38 Q0,-34 -15,-38Z" fill="${hab}" ${ST(hab)}/>`;
-    if (p.ceinture) s += `<rect x="-15" y="-44" width="30" height="5" fill="${p.ceinture}"/>`;
-    // bras
+    // buste en forme de poire
+    if (!p.robe || p.queue) s += `<path d="M-14,-64 Q0,-70 14,-64 Q21,-44 16,-28 Q0,-22 -16,-28 Q-21,-44 -14,-64Z" ${B(hab)}/>`;
+    else s += `<path d="M-13,-64 Q0,-70 13,-64 Q17,-50 14,-40 Q0,-36 -14,-40 Q-17,-50 -13,-64Z" ${B(hab)}/>`;
+    if (p.ceinture) s += `<path d="M-17,-36 Q0,-31 17,-36 L17,-31 Q0,-26 -17,-31Z" fill="${pate(p.ceinture)}"/>`;
+    // bras boudinés : un boudin foncé et un reflet plus clair par-dessus
     const bh = p.bras === 'haut';
-    const bg = bh ? 'M-12,-68 L-26,-92' : 'M-12,-68 L-22,-44';
-    const bd = bh ? 'M12,-68 L26,-92' : p.bras === 'tendu' ? 'M12,-68 L32,-62' : 'M12,-68 L22,-44';
-    s += `<path d="${bg} ${bd}" stroke="${p.manches || hab}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
-    const mg = bh ? [-26, -92] : [-22, -44];
-    const md = bh ? [26, -92] : p.bras === 'tendu' ? [32, -62] : [22, -44];
-    s += `<circle cx="${mg[0]}" cy="${mg[1]}" r="4" fill="${peau}"/><circle cx="${md[0]}" cy="${md[1]}" r="4" fill="${peau}"/>`;
+    const mg = bh ? [-27, -88] : [-22, -36];
+    const md = bh ? [27, -88] : p.bras === 'tendu' ? [33, -56] : [22, -36];
+    const m = p.manches || hab;
+    for (const [sx, [hx, hy]] of [[-12, mg], [12, md]]) {
+      s += `<path d="M${sx},-60 L${hx},${hy}" stroke="${dk(m, 0.18)}" stroke-width="10" stroke-linecap="round"/>`;
+      s += `<path d="M${sx - 1.5},-61 L${hx - 1.5},${hy - 1}" stroke="${dk(m, -0.28)}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>`;
+      s += `<circle cx="${hx}" cy="${hy}" r="5.2" ${B(peau)}/>`;
+    }
     // objet tenu dans la main droite
     if (p.tient) {
-      const o = { baguette: `<path d="M0,0 L10,-22" stroke="#e9d9ff" stroke-width="2.5"/><path d="M10,-30 l2,6 6,1 -5,4 1,6 -4,-3 -5,3 1,-6 -4,-4 6,-1z" fill="#ffe26b"/>`,
-        pomme: `<circle cx="4" cy="-2" r="7" fill="#d6283a"/><path d="M4,-9 l1,-4" stroke="#5b3b1a" stroke-width="2"/>`,
-        rose: `<path d="M0,0 L6,-20" stroke="#3f7d3a" stroke-width="2"/><circle cx="6" cy="-23" r="5" fill="#d8344f"/>`,
-        lampe: `<path d="M-6,0 Q4,-10 14,-2 L18,-6 L16,0Z" fill="#e8b93b" stroke="#a37819" stroke-width="1.5"/>`,
-        balai: `<path d="M-4,-40 L6,6" stroke="#8a5a2b" stroke-width="3"/><path d="M2,0 L-6,16 L18,16 L10,0Z" fill="#d9b25a"/>`,
-        panier: `<path d="M-8,-2 L8,-2 L6,10 L-6,10Z" fill="#c99a4a" stroke="#8a6427" stroke-width="1.5"/>`,
-        baton: `<path d="M0,40 L4,-40" stroke="#5a5f66" stroke-width="5" stroke-linecap="round"/>`,
-        epee: `<path d="M0,0 L0,-34" stroke="#cfd6de" stroke-width="3"/><path d="M-6,-2 L6,-2" stroke="#b08a2c" stroke-width="3"/>`,
-        canne: `<path d="M0,0 L2,44" stroke="#7a5230" stroke-width="3"/>`,
+      const o = { baguette: `<path d="M0,0 L10,-22" stroke="#e9d9ff" stroke-width="3" stroke-linecap="round"/><path d="M10,-31 l2.4,6.4 6.6,1 -5.2,4.2 1.4,6.4 -5.2,-3.4 -5.2,3.4 1.4,-6.4 -5.2,-4.2 6.6,-1z" fill="${pate('#ffe26b')}"/>`,
+        pomme: `<circle cx="4" cy="-3" r="8" fill="${pate('#d6283a')}"/><path d="M4,-11 l1,-4" stroke="#5b3b1a" stroke-width="2.4" stroke-linecap="round"/>`,
+        rose: `<path d="M0,0 L6,-20" stroke="#3f7d3a" stroke-width="2.4"/><circle cx="6" cy="-24" r="6" fill="${pate('#d8344f')}"/>`,
+        lampe: `<path d="M-6,0 Q4,-11 14,-2 L19,-7 L17,0Z" fill="${pate('#e8b93b')}"/>`,
+        balai: `<path d="M-4,-40 L6,6" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M2,0 L-6,16 Q6,19 18,16 L10,0Z" fill="${pate('#d9b25a')}"/>`,
+        panier: `<path d="M-9,-2 L9,-2 L7,11 Q0,13 -7,11Z" fill="${pate('#c99a4a')}"/><path d="M-6,-2 Q0,-10 6,-2" stroke="#8a6427" stroke-width="2" fill="none"/>`,
+        baton: `<path d="M0,40 L4,-40" stroke="#5a5f66" stroke-width="6" stroke-linecap="round"/><path d="M-1,40 L3,-40" stroke="#9aa0a8" stroke-width="2" stroke-linecap="round" opacity=".6"/>`,
+        epee: `<path d="M0,0 L0,-34" stroke="#cfd6de" stroke-width="3.5" stroke-linecap="round"/><path d="M-6,-2 L6,-2" stroke="#b08a2c" stroke-width="3.5" stroke-linecap="round"/>`,
+        canne: `<path d="M0,0 L2,44" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>`,
       }[p.tient] || '';
       s += `<g transform="translate(${md[0]},${md[1]})">${o}</g>`;
     }
-    // tête
-    if (p.bete) s += `<circle cx="0" cy="-88" r="22" fill="${p.bete}" ${ST(p.bete)}/><path d="M-14,-104 q-8,-14 -2,-22 M14,-104 q8,-14 2,-22" stroke="#e7dcc4" stroke-width="5" stroke-linecap="round" fill="none"/>`;
-    s += `<circle cx="0" cy="-88" r="14" fill="${p.bete ? dk(p.bete, -0.25) : peau}" ${ST(p.bete ? p.bete : peau)}/>`;
-    const yeux = p.yeuxFermes
-      ? `<path d="M-8,-88 q3,2 6,0 M2,-88 q3,2 6,0" stroke="#2b1d16" stroke-width="1.6" fill="none"/>`
-      : `<circle cx="-5" cy="-89" r="1.9" fill="#2b1d16"/><circle cx="5" cy="-89" r="1.9" fill="#2b1d16"/>`;
-    s += yeux + `<circle cx="-8" cy="-83" r="2.6" fill="#f29a9a" opacity=".55"/><circle cx="8" cy="-83" r="2.6" fill="#f29a9a" opacity=".55"/>`;
-    s += p.bouche === 'o' ? `<circle cx="0" cy="-80" r="2.4" fill="#7a2f2f"/>` : p.bouche === 'triste' ? `<path d="M-4,-79 q4,-3 8,0" stroke="#7a2f2f" stroke-width="1.6" fill="none"/>` : `<path d="M-4,-81 q4,3 8,0" stroke="#7a2f2f" stroke-width="1.6" fill="none"/>`;
-    if (p.barbe) s += `<path d="M-12,-84 Q-12,-62 0,-58 Q12,-62 12,-84 Q0,-76 -12,-84Z" fill="${p.barbe}" ${ST(p.barbe)}/>`;
-    // cheveux du dessus
+    // la tête (repère d'origine, agrandi par TETE)
+    let t = '';
+    if (p.bete) t += `<circle cx="0" cy="-88" r="21" ${B(p.bete)}/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<circle cx="${Math.cos(i * 0.785) * 19}" cy="${-88 + Math.sin(i * 0.785) * 19}" r="5" fill="${pate(dk(p.bete, 0.08))}"/>`).join('')}<path d="M-13,-103 q-8,-13 -2,-21 M13,-103 q8,-13 2,-21" stroke="#e7dcc4" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+    const visage = p.bete ? dk(p.bete, -0.3) : peau;
+    t += `<circle cx="-14" cy="-87" r="3.4" ${B(visage)}/><circle cx="14" cy="-87" r="3.4" ${B(visage)}/>`;
+    t += `<circle cx="0" cy="-88" r="14" ${B(visage)}/>`;
+    if (p.yeuxFermes) t += `<path d="M-8,-88 q3,2.4 6,0 M2,-88 q3,2.4 6,0" stroke="#2b1d16" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    else
+      t += [-5, 5].map((x) => `<ellipse cx="${x}" cy="-89" rx="3.3" ry="3.9" fill="#fffdf8"/><circle cx="${x + 0.3}" cy="-88.6" r="2.2" fill="#22160f"/><circle cx="${x + 1}" cy="-89.6" r=".8" fill="#fff"/>`).join('');
+    t += `<path d="M-8,-94.5 q2.5,-1.6 5,0 M3,-94.5 q2.5,-1.6 5,0" stroke="${p.bete ? '#3a2416' : dk(ch, 0.1)}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    t += `<ellipse cx="0" cy="-84.5" rx="2" ry="1.6" fill="${pate(dk(visage, 0.1))}"/>`;
+    t += `<circle cx="-8.5" cy="-82.5" r="2.6" fill="#f28a8a" opacity=".45"/><circle cx="8.5" cy="-82.5" r="2.6" fill="#f28a8a" opacity=".45"/>`;
+    t += p.bouche === 'o' ? `<ellipse cx="0" cy="-79.6" rx="1.9" ry="2.3" fill="#7a2f2f"/>` : p.bouche === 'triste' ? `<path d="M-3.5,-79 q3.5,-2.6 7,0" stroke="#7a2f2f" stroke-width="1.4" fill="none" stroke-linecap="round"/>` : `<path d="M-3.5,-81 q3.5,3 7,0" stroke="#7a2f2f" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    if (p.barbe) t += `<path d="M-12,-84 Q-13,-64 0,-60 Q13,-64 12,-84 Q6,-79 0,-80 Q-6,-79 -12,-84Z" ${B(p.barbe)}/><path d="M-4,-80 q4,2 8,0" stroke="#7a2f2f" stroke-width="1.2" fill="none"/>`;
     if (p.coiffure && p.coiffure !== 'chauve' && !p.bete) {
-      s += `<path d="M-15,-88 Q-15,-106 0,-104 Q15,-106 15,-88 Q8,-98 0,-96 Q-8,-98 -15,-88Z" fill="${ch}" ${ST(ch)}/>`;
-      if (p.coiffure === 'chignon') s += `<circle cx="0" cy="-106" r="7" fill="${ch}" ${ST(ch)}/>`;
-      if (p.coiffure === 'tresse') s += `<path d="M12,-92 Q20,-70 14,-50" stroke="${ch}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
-      if (p.coiffure === 'touffe') s += `<path d="M-4,-104 q4,-10 8,0" fill="${ch}"/>`;
+      t += `<path d="M-15,-87 Q-16,-106 0,-104.5 Q16,-106 15,-87 Q11,-97 3,-96 Q-2,-99 -7,-96 Q-12,-96 -15,-87Z" ${B(ch)}/>`;
+      t += `<path d="M-9,-100 q4,-3 8,-1 M2,-101 q4,-1 7,2" stroke="${dk(ch, -0.35)}" stroke-width="1" fill="none" opacity=".6"/>`;
+      if (p.coiffure === 'chignon') t += `<circle cx="0" cy="-106" r="7" ${B(ch)}/>`;
+      if (p.coiffure === 'tresse') t += `<path d="M12,-92 Q20,-70 14,-50" stroke="${dk(ch, 0.1)}" stroke-width="6.5" stroke-linecap="round" fill="none"/>`;
+      if (p.coiffure === 'touffe') t += `<path d="M-4,-103 q4,-11 8,0" fill="${pate(ch)}"/>`;
     }
-    // coiffes et chapeaux
     const h = p.chapeau;
-    if (h === 'couronne') s += `<path d="M-11,-100 L-11,-112 L-5,-105 L0,-115 L5,-105 L11,-112 L11,-100Z" fill="#f4c542" stroke="#b8891b" stroke-width="1.5"/>`;
-    if (h === 'tiare') s += `<path d="M-10,-101 Q0,-112 10,-101" stroke="#f4c542" stroke-width="3" fill="none"/><circle cx="0" cy="-108" r="2.5" fill="#7fd3ff"/>`;
-    if (h === 'nonla') s += `<path d="M-30,-96 L0,-120 L30,-96 Q0,-90 -30,-96Z" fill="#f0dca0" stroke="#b79a52" stroke-width="2"/>`;
-    if (h === 'khan') s += `<path d="M-15,-98 Q0,-108 15,-98 L15,-93 Q0,-101 -15,-93Z" fill="${p.khan || '#c0392b'}"/>`;
-    if (h === 'mu-vua') s += `<path d="M-14,-98 L-12,-114 Q0,-120 12,-114 L14,-98Z" fill="#e7b928" stroke="#a37c12" stroke-width="1.5"/><path d="M-20,-108 L-12,-108 M12,-108 L20,-108" stroke="#a37c12" stroke-width="3"/>`;
-    if (h === 'turban') s += `<path d="M-15,-96 Q-16,-114 0,-114 Q16,-114 15,-96 Q0,-102 -15,-96Z" fill="${p.turban || '#f3efe4'}" ${ST(p.turban || '#f3efe4')}/><circle cx="0" cy="-108" r="3" fill="#d64545"/>`;
-    if (h === 'capuche') s += `<path d="M-18,-82 Q-20,-110 0,-110 Q20,-110 18,-82 L14,-70 Q14,-100 0,-100 Q-14,-100 -14,-70Z" fill="${p.capuche || '#4a3b5c'}" ${ST(p.capuche || '#4a3b5c')}/>`;
-    if (h === 'bonnet') s += `<path d="M-14,-96 Q0,-106 14,-96 L4,-128 Z" fill="${p.bonnet || '#c0392b'}" ${ST(p.bonnet || '#c0392b')}/>`;
-    if (h === 'casque') s += `<path d="M-16,-92 Q-16,-112 0,-112 Q16,-112 16,-92Z" fill="#6b7078" stroke="#3d4147" stroke-width="2"/><path d="M0,-112 L0,-124" stroke="#d64545" stroke-width="4"/>`;
-    if (h === 'voile') s += `<path d="M-16,-98 Q0,-112 16,-98 L22,-60 Q0,-66 -22,-60Z" fill="#ffffff" opacity=".55"/>`;
-    if (h === 'fleur') s += `<circle cx="10" cy="-100" r="4" fill="#ff8fb1"/><circle cx="10" cy="-100" r="1.6" fill="#ffe26b"/>`;
+    if (h === 'couronne') t += `<path d="M-11,-100 L-11,-112 L-5,-105 L0,-115 L5,-105 L11,-112 L11,-100Z" fill="${pate('#f4c542')}"/><circle cx="0" cy="-104" r="1.6" fill="#d6283a"/>`;
+    if (h === 'tiare') t += `<path d="M-10,-101 Q0,-112 10,-101" stroke="#f4c542" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-108" r="2.6" fill="${pate('#7fd3ff')}"/>`;
+    if (h === 'nonla') t += `<path d="M-30,-96 L0,-120 L30,-96 Q0,-89 -30,-96Z" ${B('#f0dca0')}/><path d="M-20,-99 L0,-115 M0,-115 L20,-99" stroke="#c9ad6a" stroke-width=".8" opacity=".7"/>`;
+    if (h === 'khan') t += `<path d="M-15,-98 Q0,-109 15,-98 L15,-93 Q0,-101 -15,-93Z" fill="${pate(p.khan || '#c0392b')}"/>`;
+    if (h === 'mu-vua') t += `<path d="M-14,-98 L-12,-114 Q0,-120 12,-114 L14,-98Z" ${B('#e7b928')}/><path d="M-21,-108 L-12,-108 M12,-108 L21,-108" stroke="#a37c12" stroke-width="3" stroke-linecap="round"/>`;
+    if (h === 'turban') t += `<path d="M-15,-96 Q-17,-115 0,-115 Q17,-115 15,-96 Q0,-102 -15,-96Z" ${B(p.turban || '#f3efe4')}/><circle cx="0" cy="-108" r="3" fill="${pate('#d64545')}"/>`;
+    if (h === 'capuche') t += `<path d="M-18,-82 Q-21,-111 0,-111 Q21,-111 18,-82 L14,-70 Q14,-100 0,-100 Q-14,-100 -14,-70Z" ${B(p.capuche || '#4a3b5c')}/>`;
+    if (h === 'bonnet') t += `<path d="M-15,-96 Q0,-107 15,-96 Q10,-112 4,-128 Q-8,-110 -15,-96Z" ${B(p.bonnet || '#c0392b')}/><circle cx="4" cy="-128" r="3" fill="${pate('#f6f0e6')}"/>`;
+    if (h === 'casque') t += `<path d="M-16,-92 Q-16,-113 0,-113 Q16,-113 16,-92Z" ${B('#6b7078')}/><path d="M0,-113 L0,-124" stroke="#d64545" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (h === 'voile') t += `<path d="M-16,-98 Q0,-112 16,-98 L22,-60 Q0,-66 -22,-60Z" fill="#ffffff" opacity=".5"/>`;
+    if (h === 'fleur') t += `<circle cx="10" cy="-100" r="4.4" fill="${pate('#ff8fb1')}"/><circle cx="10" cy="-100" r="1.7" fill="#ffe26b"/>`;
+    s += `<g transform="${TETE}">${t}</g>`;
     return s;
   };
 
-  // Génie (fumée bleue) et Bụt (vieux sage lumineux)
+  // Un œil rond et brillant, comme une perle collée dans la pâte.
+  const oeil = (x, y, r = 3) => `<circle cx="${x}" cy="${y}" r="${r * 1.25}" fill="#fffdf8"/><circle cx="${x - r * 0.15}" cy="${y + r * 0.1}" r="${r * 0.8}" fill="#1d140e"/><circle cx="${x - r * 0.45}" cy="${y - r * 0.35}" r="${r * 0.3}" fill="#fff"/>`;
+  const P = (c) => `fill="${pate(c)}" stroke="${dk(c, 0.45)}" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round"`;
+  // Boudin de pâte (membre, crinière, trompe) : trait foncé + reflet clair.
+  const boudin = (d, c, w) => `<path d="${d}" stroke="${dk(c, 0.15)}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${dk(c, -0.3)}" stroke-width="${w * 0.32}" stroke-linecap="round" fill="none" opacity=".5" transform="translate(-1,-1.5)"/>`;
+
+  // Génie (fumée bleue)
   D.genie = (p) => {
     const c = p.c || '#5aa7ff';
-    return `<path d="M0,0 Q-30,-10 -10,-30 Q20,-45 -6,-62 Q-24,-74 0,-82" stroke="${c}" stroke-width="14" stroke-linecap="round" fill="none" opacity=".85"/>
-      <path d="M-26,-120 Q0,-132 26,-120 L22,-80 Q0,-74 -22,-80Z" fill="${c}" ${ST(c)}/>
-      <path d="M-24,-112 Q-44,-100 -20,-92 M24,-112 Q44,-100 20,-92" stroke="${c}" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <circle cx="0" cy="-142" r="17" fill="${c}" ${ST(c)}/>
-      <circle cx="-6" cy="-144" r="2" fill="#13233d"/><circle cx="6" cy="-144" r="2" fill="#13233d"/>
-      <path d="M-6,-136 q6,5 12,0" stroke="#13233d" stroke-width="2" fill="none"/>
-      <path d="M-4,-159 q4,-10 8,0" fill="#13233d"/><path d="M-10,-130 Q0,-124 10,-130 L0,-118Z" fill="#13233d"/>`;
+    return `${boudin('M0,0 Q-30,-10 -10,-30 Q20,-45 -6,-62 Q-24,-74 0,-82', c, 16)}
+      <path d="M-26,-120 Q0,-134 26,-120 Q28,-96 22,-80 Q0,-72 -22,-80 Q-28,-96 -26,-120Z" ${P(c)}/>
+      ${boudin('M-24,-112 Q-44,-100 -20,-92 M24,-112 Q44,-100 20,-92', c, 11)}
+      <circle cx="0" cy="-144" r="20" ${P(c)}/>
+      ${oeil(-7, -147, 3.4)}${oeil(7, -147, 3.4)}
+      <path d="M-6,-136 q6,5 12,0" stroke="#13233d" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-4,-163 q4,-11 8,0" fill="${pate('#13233d')}"/><path d="M-10,-131 Q0,-124 10,-131 L0,-117Z" fill="${pate('#1f3a66')}"/>`;
   };
   D.halo = (p) => `<circle cx="0" cy="${p.y || -60}" r="${p.r || 70}" fill="url(#halo)"/>`;
 
-  // ------------------------------------------------------------------ animaux
+  // ------------------------------------------------------------------ animaux en pâte à modeler
   D.oiseau = (p) => {
     const c = p.c || '#e05a2b', c2 = p.c2 || '#f6c445';
-    return `<path d="M30,0 Q70,-6 96,16 Q66,8 34,8Z" fill="${c2}" ${ST(c2)}/>
-      <path d="M40,2 Q80,10 98,36 Q64,20 36,10Z" fill="${c}" ${ST(c)}/>
-      <ellipse cx="0" cy="0" rx="42" ry="22" fill="${c}" ${ST(c)}/>
-      <g class="aile"><path d="M-6,-8 Q-10,-70 40,-84 Q22,-40 30,-8Z" fill="${c2}" ${ST(c2)}/></g>
-      <circle cx="-40" cy="-18" r="16" fill="${c}" ${ST(c)}/>
-      <path d="M-54,-22 L-72,-14 L-54,-12Z" fill="#f6c445" stroke="#b88a14" stroke-width="1.5"/>
-      <circle cx="-44" cy="-22" r="3" fill="#1d1d1d"/><path d="M-36,-34 q4,-12 12,-14 M-40,-34 q0,-12 4,-16" stroke="${c2}" stroke-width="3" fill="none"/>`;
+    return `<ellipse cx="2" cy="26" rx="34" ry="5" fill="#1d1a14" opacity=".0"/>
+      <path d="M30,0 Q70,-8 98,14 Q66,9 34,9Z" ${P(c2)}/>
+      <path d="M38,3 Q80,10 98,36 Q64,22 36,12Z" ${P(c)}/>
+      <ellipse cx="0" cy="0" rx="42" ry="24" ${P(c)}/>
+      <g class="aile"><path d="M-6,-8 Q-12,-70 40,-84 Q24,-40 30,-8Z" ${P(c2)}/></g>
+      <circle cx="-40" cy="-20" r="18" ${P(c)}/>
+      <path d="M-56,-24 Q-70,-18 -74,-14 Q-66,-10 -56,-12Z" ${P('#f6c445')}/>
+      ${oeil(-45, -25, 3.6)}<circle cx="-36" cy="-14" r="3" fill="#ff8a8a" opacity=".5"/>
+      ${boudin('M-36,-36 q4,-12 12,-14 M-40,-36 q0,-12 4,-16', c2, 4)}`;
   };
   D.moineau = (p) => {
     const c = p.c || '#a0683a';
-    return `<ellipse cx="0" cy="0" rx="10" ry="7" fill="${c}"/><circle cx="-8" cy="-5" r="5" fill="${c}"/><path d="M-13,-5 l-5,2 5,1z" fill="#f2b33d"/><circle cx="-9" cy="-6" r="1.2" fill="#111"/><g class="aile"><path d="M-2,-4 Q4,-16 12,-10 Q8,-4 2,0Z" fill="${dk(c)}"/></g><path d="M9,0 l8,-3 -2,5z" fill="${dk(c)}"/>`;
+    return `<ellipse cx="0" cy="0" rx="11" ry="8" ${P(c)}/><circle cx="-8" cy="-6" r="6" ${P(c)}/><path d="M-14,-6 l-5,2 5,1.5z" fill="${pate('#f2b33d')}"/>${oeil(-9.5, -7, 1.4)}<g class="aile"><path d="M-2,-4 Q4,-17 13,-10 Q8,-4 2,0Z" ${P(dk(c, 0.15))}/></g><path d="M9,0 l8,-3 -2,5z" fill="${pate(dk(c, 0.15))}"/>`;
   };
   D.poisson = (p) => {
     const c = p.c || '#f2a33a';
-    return `<path d="M18,0 L32,-10 L30,0 L32,10Z" fill="${dk(c, 0.1)}" ${ST(c)}/><ellipse cx="0" cy="0" rx="20" ry="11" fill="${c}" ${ST(c)}/><circle cx="-10" cy="-3" r="2.4" fill="#1d1d1d"/><path d="M-2,-10 q6,-6 12,0" fill="${dk(c, 0.1)}"/><path d="M-4,4 q3,-4 0,-8" stroke="${dk(c)}" stroke-width="1.5" fill="none"/>`;
+    return `<path d="M17,0 Q26,-12 33,-11 Q29,0 33,11 Q26,12 17,0Z" ${P(dk(c, 0.1))}/><ellipse cx="0" cy="0" rx="21" ry="13" ${P(c)}/>${oeil(-10, -3, 2.8)}<path d="M-2,-12 q6,-7 13,0" fill="${pate(dk(c, 0.12))}"/><path d="M-3,5 q3,-5 0,-10" stroke="${dk(c)}" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="-14" cy="4" r="2" fill="#ff8a8a" opacity=".45"/>`;
   };
   D.cheval = (p) => {
     const c = p.c || '#8a5a33', cr = p.criniere || '#3b2416';
-    const feu = p.feu ? `<g class="feu"><path d="M-78,-82 Q-110,-90 -128,-74 Q-108,-78 -116,-62 Q-98,-74 -84,-70Z" fill="#ff8a1f"/><path d="M-80,-80 Q-100,-84 -110,-76 Q-96,-76 -100,-68 Q-90,-74 -82,-72Z" fill="#ffd34a"/></g>` : '';
+    const feu = p.feu ? `<g class="feu flamme"><path d="M-80,-84 Q-112,-92 -130,-74 Q-108,-78 -116,-60 Q-98,-74 -84,-70Z" fill="${pate('#ff8a1f')}"/><path d="M-82,-81 Q-100,-85 -110,-76 Q-96,-76 -100,-68 Q-90,-74 -84,-73Z" fill="${pate('#ffd34a')}"/></g>` : '';
     const crin = p.feu ? '#ff8a1f' : cr;
-    return `${feu}<path d="M44,-58 Q66,-60 62,-20" stroke="${crin}" stroke-width="8" stroke-linecap="round" fill="none"/>
-      <rect x="-36" y="-40" width="10" height="40" rx="4" fill="${dk(c, 0.15)}"/><rect x="-18" y="-40" width="10" height="40" rx="4" fill="${c}"/>
-      <rect x="20" y="-40" width="10" height="40" rx="4" fill="${dk(c, 0.15)}"/><rect x="36" y="-40" width="10" height="40" rx="4" fill="${c}"/>
-      <ellipse cx="4" cy="-52" rx="48" ry="22" fill="${c}" ${ST(c)}/>
-      <path d="M-32,-62 L-58,-96 L-44,-104 L-20,-70Z" fill="${c}" ${ST(c)}/>
-      <ellipse cx="-62" cy="-92" rx="20" ry="11" transform="rotate(-20 -62 -92)" fill="${c}" ${ST(c)}/>
-      <path d="M-50,-104 l2,-12 6,10z" fill="${c}"/><circle cx="-60" cy="-98" r="2.4" fill="#111"/>
-      <path d="M-44,-104 Q-30,-96 -22,-70" stroke="${crin}" stroke-width="7" stroke-linecap="round" fill="none"/>
-      ${p.selle ? `<path d="M-12,-74 Q4,-80 20,-74 L18,-62 L-10,-62Z" fill="${p.selle}"/>` : ''}`;
+    const jambe = (x, k) => `<rect x="${x}" y="-42" width="12" height="40" rx="6" ${P(dk(c, k))}/><ellipse cx="${x + 6}" cy="-2" rx="7.5" ry="4" ${P('#3a2a22')}/>`;
+    return `${feu}<ellipse cx="4" cy="1" rx="56" ry="6" fill="#1d1a14" opacity=".18"/>
+      ${boudin('M46,-58 Q70,-60 64,-22', crin, 10)}
+      ${jambe(-37, 0.15)}${jambe(19, 0.15)}${jambe(-19, 0)}${jambe(35, 0)}
+      <ellipse cx="4" cy="-54" rx="50" ry="25" ${P(c)}/>
+      <path d="M-32,-64 Q-50,-84 -58,-98 L-42,-106 Q-28,-90 -18,-72Z" ${P(c)}/>
+      <ellipse cx="-64" cy="-92" rx="22" ry="13" transform="rotate(-20 -64 -92)" ${P(c)}/>
+      <ellipse cx="-80" cy="-84" rx="5" ry="3" transform="rotate(-20 -80 -84)" fill="${dk(c, 0.35)}"/>
+      <path d="M-50,-106 q2,-13 8,-1z" ${P(c)}/>${oeil(-60, -99, 3)}
+      ${boudin('M-44,-106 Q-30,-98 -22,-72', crin, 8)}
+      ${p.selle ? `<path d="M-12,-76 Q4,-83 20,-76 L18,-62 Q4,-58 -10,-62Z" ${P(p.selle)}/>` : ''}`;
   };
   D.elephant = (p) => {
     const c = p.c || '#9aa3ad';
     let def = '';
-    for (let i = 0; i < 9; i++) def += `<path d="M${-58 + i * 2},${-44 + i * 1.5} q-10,6 -14,${-2 + i}" stroke="#fffbe9" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-    return `<rect x="-30" y="-40" width="16" height="40" rx="5" fill="${dk(c, 0.1)}"/><rect x="20" y="-40" width="16" height="40" rx="5" fill="${dk(c, 0.1)}"/>
-      <ellipse cx="0" cy="-54" rx="46" ry="32" fill="${c}" ${ST(c)}/>
-      <rect x="-24" y="-30" width="16" height="30" rx="5" fill="${c}"/><rect x="26" y="-30" width="16" height="30" rx="5" fill="${c}"/>
-      <circle cx="-44" cy="-66" r="22" fill="${c}" ${ST(c)}/><ellipse cx="-30" cy="-66" rx="14" ry="20" fill="${dk(c, 0.12)}"/>
-      <path d="M-60,-58 Q-74,-30 -62,-10" stroke="${c}" stroke-width="11" stroke-linecap="round" fill="none"/>
-      ${def}<circle cx="-52" cy="-72" r="2.4" fill="#111"/>
-      ${p.tapis ? `<path d="M-10,-86 L30,-86 L34,-60 L-14,-60Z" fill="#c0392b" stroke="#f1c40f" stroke-width="2"/>` : ''}`;
+    for (let i = 0; i < 9; i++) def += `<path d="M${-60 + i * 2},${-46 + i * 1.5} q-10,6 -14,${-2 + i}" stroke="#fffbe9" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    const patte = (x, k) => `<rect x="${x}" y="-40" width="18" height="40" rx="8" ${P(dk(c, k))}/>`;
+    return `<ellipse cx="0" cy="1" rx="54" ry="6" fill="#1d1a14" opacity=".18"/>${patte(-32, 0.1)}${patte(20, 0.1)}
+      <ellipse cx="0" cy="-54" rx="48" ry="34" ${P(c)}/>
+      ${patte(-24, 0)}${patte(28, 0)}
+      ${boudin('M-62,-58 Q-76,-30 -64,-10', c, 13)}
+      <circle cx="-46" cy="-68" r="24" ${P(c)}/><ellipse cx="-28" cy="-68" rx="15" ry="21" ${P(dk(c, 0.1))}/>
+      ${def}${oeil(-54, -74, 3)}<circle cx="-46" cy="-60" r="3.5" fill="#ff8a8a" opacity=".4"/>
+      ${p.tapis ? `<path d="M-10,-88 L30,-88 L34,-60 L-14,-60Z" ${P('#c0392b')}/><path d="M-10,-88 L30,-88" stroke="#f1c40f" stroke-width="3"/>` : ''}`;
   };
-  D.coq = (p) => `<path d="M10,-30 Q34,-50 30,-14 Q24,-30 14,-22Z" fill="#2d6b3a"/><path d="M12,-28 Q40,-40 32,-6" stroke="#1d4a8a" stroke-width="5" fill="none"/>
-      <ellipse cx="0" cy="-22" rx="16" ry="12" fill="#c0612b"/><path d="M-6,-10 L-6,0 M4,-10 L4,0" stroke="#e3a82c" stroke-width="3"/>
-      <path d="M-4,0 l-4,4 M-4,0 l2,4 M6,0 l-4,4 M6,0 l2,4" stroke="#e3a82c" stroke-width="2"/>
-      <circle cx="-12" cy="-36" r="8" fill="#c0612b"/><path d="M-16,-44 l3,-6 3,5 3,-6 2,7z" fill="#d62f2f"/><path d="M-20,-36 l-6,2 6,2z" fill="#e3a82c"/><circle cx="-13" cy="-37" r="1.5" fill="#111"/>`;
+  D.coq = () => `${boudin('M12,-28 Q40,-42 32,-6', '#1d4a8a', 6)}<path d="M10,-30 Q34,-52 30,-14 Q24,-30 14,-22Z" ${P('#2d6b3a')}/>
+      <path d="M-6,-10 L-6,0 M4,-10 L4,0" stroke="#e3a82c" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-22" rx="17" ry="13" ${P('#c0612b')}/>
+      <circle cx="-12" cy="-37" r="9" ${P('#c0612b')}/><path d="M-17,-45 q2,-8 4,-2 q2,-8 4,-1 q3,-7 4,2z" ${P('#d62f2f')}/><path d="M-21,-37 l-7,2 7,2.4z" fill="${pate('#e3a82c')}"/>${oeil(-14, -39, 1.8)}`;
   D.bete = (p) => D.perso({ ...p, bete: p.c || '#7a4a2a', habit: p.habit || '#3d2f6b', cape: '#6b1f2a', coiffure: 'chauve' });
 
   // ------------------------------------------------------------------ arbres et plantes
@@ -404,6 +442,9 @@
     return s;
   }
 
+  // Les personnages et les animaux reçoivent le grain de la pâte à modeler.
+  const PATE_GRAIN = new Set(['perso', 'bete', 'genie', 'oiseau', 'moineau', 'poisson', 'cheval', 'elephant', 'coq']);
+
   // Dessine un élément : { t: 'perso', x, y, s, f (miroir), z, fx, anim, d (délai), id, ...paramètres }
   function element(e, L, persos) {
     const p = e.p ? { ...(persos[e.p] || {}), ...e } : e;
@@ -414,11 +455,20 @@
     const anim = p.anim || (p.t === 'perso' || p.t === 'bete' ? 'respire' : p.t === 'oiseau' || p.t === 'moineau' ? 'plane' : p.t === 'poisson' ? 'nage' : '');
     const d = `--d:${p.d || 0}s;--i:${(uid++ % 7)}`;
     const cl = p.id ? ` data-id="${esc(p.id)}"` : '';
-    return `<g transform="${tr}"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g class="idle ${anim}">${fn(p, L)}</g></g></g>`;
+    const dessin = PATE_GRAIN.has(p.t) ? `<g filter="url(#grain)">${fn(p, L)}</g>` : fn(p, L);
+    return `<g transform="${tr}"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g class="idle ${anim}">${dessin}</g></g></g>`;
   }
 
   const DEFS = `<defs>
     <radialGradient id="halo"><stop offset="0" stop-color="#fff7c2" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></radialGradient>
+    <filter id="grain" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="bosses"/>
+      <feDisplacementMap in="SourceGraphic" in2="bosses" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="pate"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="1" seed="9" result="bruit"/>
+      <feColorMatrix in="bruit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.32 .18" result="taches"/>
+      <feComposite in="taches" in2="pate" operator="in" result="empreintes"/>
+      <feMerge><feMergeNode in="pate"/><feMergeNode in="empreintes"/></feMerge>
+    </filter>
     <linearGradient id="verre" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e9f6ff"/><stop offset=".5" stop-color="#9fc8e8"/><stop offset="1" stop-color="#5d7fa8"/></linearGradient>
   </defs>`;
 
@@ -433,7 +483,7 @@
     return z;
   }
   function svg(contenu, cls = '') {
-    return `<svg class="${cls}" viewBox="30 110 740 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DEFS}${contenu}</svg>`;
+    return `<svg class="${cls}" viewBox="30 110 740 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DEFS}<defs>${[...PATES.values()].join('')}</defs>${contenu}</svg>`;
   }
 
   window.ART = { scene, svg, CIELS, dk };
