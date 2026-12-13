@@ -1,0 +1,206 @@
+// Sọ Dừa — Le garçon noix de coco — The Coconut Boy (conte populaire vietnamien)
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'so-dua',
+    groupe: 'viet',
+    emoji: '🥥',
+    couleur: '#7a4e2c',
+    titre: T('Le garçon noix de coco', 'The Coconut Boy', 'Sọ Dừa'),
+    resume: T(
+      'Un enfant né tout rond comme une noix de coco garde les vaches d’un riche seigneur. La plus jeune fille devine qui il est vraiment.',
+      'A child born as round as a coconut herds a rich lord’s cows. The youngest daughter guesses who he really is.',
+      'Cậu bé sinh ra tròn như quả dừa đi chăn bò cho phú ông. Cô út hiền lành nhận ra con người thật của chàng.',
+    ),
+    source: T('D’après le conte populaire vietnamien « Sọ Dừa ».', 'Adapted from the Vietnamese folk tale “Sọ Dừa”.', 'Phỏng theo truyện cổ tích Việt Nam.'),
+    morale: T(
+      'Il ne faut pas juger les gens sur leur apparence. La bonté et l’intelligence finissent toujours par se révéler, et la jalousie se retourne contre ceux qui la nourrissent.',
+      'Never judge people by their appearance. Kindness and intelligence always shine through in the end, and jealousy turns against those who feed it.',
+      'Đừng đánh giá con người qua vẻ bề ngoài. Người hiền lành, tài giỏi rồi sẽ được đền đáp, còn kẻ đố kị sẽ tự chuốc lấy hậu quả.',
+    ),
+    persos: {
+      soDua: { t: 'sodua' },
+      chang: { t: 'perso', habit: '#2f6f8a', bas: '#1f3a4a', coiffure: 'chignon', cheveux: '#1d1a14', chapeau: 'khan', khan: '#1d1a14' },
+      quan: { t: 'perso', habit: '#c0392b', bas: '#7a1f18', coiffure: 'chignon', cheveux: '#1d1a14', chapeau: 'mu-vua', ceinture: '#c9a227' },
+      me: { t: 'perso', robe: true, habit: '#6b5a3a', robe2: '#a08a6a', coiffure: 'chignon', cheveux: '#cfcfcf', chapeau: 'khan', khan: '#3a2a22' },
+      phuOng: { t: 'perso', habit: '#8e3b5a', bas: '#4a1f2a', coiffure: 'chauve', barbe: '#1d1a14', ceinture: '#c9a227' },
+      ut: { t: 'perso', robe: true, habit: '#f6c6d8', robe2: '#fff0f6', coiffure: 'chignon', cheveux: '#1d1a14', chapeau: 'fleur' },
+      chi: { t: 'perso', robe: true, habit: '#b03a5a', robe2: '#e2b13c', coiffure: 'chignon', cheveux: '#1d1a14', bouche: 'triste' },
+      bo: { t: 'boeuf', c: '#b5713a' },
+      ga: { t: 'coq' },
+    },
+    scenes: [
+      {
+        id: 'ra-doi',
+        lieu: T('La cabane de la vieille mère', 'The old mother’s hut', 'Túp lều của bà mẹ'),
+        titre: T('Un enfant tout rond', 'A perfectly round child', 'Đứa con tròn như quả dừa'),
+        texte: T(
+          'Une vieille femme met au monde un enfant sans bras ni jambes, rond comme une noix de coco.',
+          'An old woman gives birth to a child with no arms or legs, as round as a coconut.',
+          'Bà mẹ già sinh ra một đứa bé không chân không tay, tròn như quả dừa.',
+        ),
+        recit: T(
+          'Il était une fois un vieux couple de paysans pauvres qui n’avaient pas d’enfant. Un jour de grande chaleur, la vieille femme but de l’eau de pluie restée dans une coque de noix de coco. Peu après, elle attendit un bébé. Mais l’enfant qui naquit n’avait ni bras ni jambes : il était tout rond, comme une noix de coco ! La maman voulut d’abord le cacher, mais l’enfant lui dit : « Maman, je suis un être humain. Garde-moi, je t’aiderai. » Elle l’appela Sọ Dừa, « noix de coco ».',
+          'Once upon a time there was a poor old farming couple who had no children. One very hot day, the old woman drank rainwater left in a coconut shell. Soon after, she was expecting a baby. But the child who was born had no arms or legs: he was perfectly round, like a coconut! At first the mother wanted to hide him, but the child said: “Mother, I am a human being. Keep me, and I will help you.” She named him Sọ Dừa, “coconut shell”.',
+          'Ngày xưa, có hai vợ chồng nông dân nghèo đã già mà chưa có con. Một hôm trời nắng to, bà lão uống nước mưa đọng trong chiếc sọ dừa. Ít lâu sau, bà có mang. Nhưng đứa bé sinh ra không có chân tay, tròn lăn lóc như một quả dừa! Bà mẹ định vứt đi, đứa bé liền bảo: “Mẹ ơi, con là người đấy. Mẹ để con lại mà nuôi.” Bà thương tình để lại nuôi và đặt tên là Sọ Dừa.',
+        ),
+        pistes: T(
+          ['Pourquoi l’enfant s’appelle-t-il Sọ Dừa ?', 'Que dit l’enfant à sa maman ?'],
+          ['Why is the child called Sọ Dừa?', 'What does the child say to his mother?'],
+          ['Vì sao cậu bé tên là Sọ Dừa?', 'Sọ Dừa đã nói gì với mẹ?'],
+        ),
+        action: {
+          label: T('Sọ Dừa roule', 'Sọ Dừa rolls along', 'Sọ Dừa lăn lóc'),
+          aide: T('Il roule partout dans la maison !', 'He rolls all around the house!', 'Lăn khắp nhà!'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'rizieres'], sol: 'herbe' },
+        elements: [
+          { t: 'chaumiere', x: 200, y: 352, s: 0.74 },
+          { p: 'me', x: 340, y: 404, s: 0.82, bras: 'tendu' },
+          { p: 'soDua', x: 440, y: 408, s: 1, fx: 'tourne', id: 'soDua' },
+          { t: 'arbre', k: 'palmier', x: 600, y: 384, s: 0.9 },
+          { t: 'coeur', x: 400, y: 300, s: 0.9, fx: 'eleve', d: 0.6 },
+          { t: 'lua', x: 660, y: 416, s: 0.8, z: 'avant' },
+        ],
+      },
+      {
+        id: 'chan-bo',
+        lieu: T('Les pâturages du seigneur', 'The lord’s pastures', 'Đồng cỏ nhà phú ông'),
+        titre: T('Le petit vacher', 'The little cowherd', 'Sọ Dừa chăn bò'),
+        texte: T(
+          'Sọ Dừa garde les vaches du riche seigneur. Elles deviennent les plus belles de la région !',
+          'Sọ Dừa herds the rich lord’s cows. They become the finest in the region!',
+          'Sọ Dừa chăn bò cho phú ông. Đàn bò con nào cũng béo tròn!',
+        ),
+        recit: T(
+          'Quand Sọ Dừa grandit, il voulut aider sa maman. Il alla voir le riche seigneur du village : « Laissez-moi garder vos vaches. » Le seigneur se moqua de lui : « Comment ferais-tu, sans bras ni jambes ? » Mais Sọ Dừa roula derrière les vaches toute la journée et les mena dans les meilleurs pâturages. Le soir, elles rentraient le ventre bien rond. Le seigneur était content. Ses trois filles apportaient à tour de rôle le repas de Sọ Dừa.',
+          'When Sọ Dừa grew up, he wanted to help his mother. He went to see the rich lord of the village: “Let me herd your cows.” The lord laughed at him: “How would you do it, with no arms or legs?” But Sọ Dừa rolled after the cows all day long and led them to the best pastures. In the evening, they came home with nice round bellies. The lord was pleased. His three daughters took turns bringing Sọ Dừa his meals.',
+          'Sọ Dừa lớn lên, muốn đỡ đần mẹ, bèn xin đến ở chăn bò cho phú ông. Phú ông cười: “Không chân không tay thì chăn bò làm sao?” Nhưng Sọ Dừa lăn theo đàn bò suốt ngày, dẫn bò đến những bãi cỏ xanh nhất. Chiều về, con nào con nấy bụng no căng. Phú ông mừng lắm. Ba cô con gái phú ông thay nhau mang cơm cho Sọ Dừa.',
+        ),
+        pistes: T(
+          ['Pourquoi le seigneur se moque-t-il de Sọ Dừa ?', 'Comment Sọ Dừa lui prouve-t-il qu’il a tort ?'],
+          ['Why does the lord laugh at Sọ Dừa?', 'How does Sọ Dừa prove him wrong?'],
+          ['Vì sao phú ông chê cười Sọ Dừa?', 'Sọ Dừa đã chứng tỏ mình ra sao?'],
+        ),
+        action: {
+          label: T('Mener les vaches', 'Lead the cows', 'Lùa bò ra đồng'),
+          aide: T('Vers l’herbe la plus verte !', 'To the greenest grass!', 'Đến bãi cỏ xanh nhất!'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'collines'], sol: 'herbe' },
+        elements: [
+          { p: 'bo', x: 300, y: 404, s: 0.8, fx: 'marche-d' },
+          { p: 'bo', x: 460, y: 410, s: 0.75, c: '#8a5a33', fx: 'marche-d', d: 0.2 },
+          { p: 'soDua', x: 170, y: 410, s: 0.9, fx: 'marche-d', d: 0.4 },
+          { p: 'phuOng', x: 640, y: 404, s: 0.82 },
+          { t: 'arbre', x: 680, y: 380, s: 0.7 },
+          { t: 'herbe', x: 400, y: 418, s: 0.8, z: 'avant' },
+        ],
+      },
+      {
+        id: 'co-ut',
+        lieu: T('Sous le grand arbre', 'Under the big tree', 'Dưới gốc cây'),
+        titre: T('Le secret de la flûte', 'The secret of the flute', 'Tiếng sáo bí mật'),
+        texte: T(
+          'La plus jeune fille entend une flûte : c’est un beau jeune homme… qui redevient Sọ Dừa !',
+          'The youngest daughter hears a flute: it is a handsome young man… who turns back into Sọ Dừa!',
+          'Cô út nghe tiếng sáo: đó là một chàng trai khôi ngô… rồi lại hóa thành Sọ Dừa!',
+        ),
+        recit: T(
+          'Les deux aînées étaient méchantes et jetaient la nourriture à Sọ Dừa. Mais la plus jeune, la cadette, était douce et lui apportait toujours un bon repas. Un midi, en arrivant au pâturage, elle entendit une flûte jouer une musique merveilleuse. Elle s’approcha en silence et vit un beau jeune homme assis sous un arbre. Mais dès qu’il l’entendit, il disparut, et il n’y eut plus que Sọ Dừa ! La cadette comprit que Sọ Dừa n’était pas un enfant ordinaire.',
+          'The two elder sisters were mean and threw Sọ Dừa’s food at him. But the youngest was gentle and always brought him a good meal. One noon, as she arrived at the pasture, she heard a flute playing wonderful music. She crept closer and saw a handsome young man sitting under a tree. But as soon as he heard her, he vanished, and there was only Sọ Dừa! The youngest understood that Sọ Dừa was no ordinary child.',
+          'Hai cô chị ác nghiệt, thường hắt hủi Sọ Dừa. Chỉ có cô út hiền lành, đối đãi với chàng rất tử tế. Một buổi trưa, cô út mang cơm ra đồng, bỗng nghe tiếng sáo véo von. Cô rón rén lại gần, thấy một chàng trai khôi ngô đang ngồi thổi sáo dưới gốc cây. Nghe tiếng động, chàng trai biến mất, chỉ còn thấy Sọ Dừa nằm lăn lóc ở đó! Cô út biết Sọ Dừa không phải người phàm trần.',
+        ),
+        pistes: T(
+          ['Comment les trois sœurs traitent-elles Sọ Dừa ?', 'Que découvre la cadette ?'],
+          ['How do the three sisters treat Sọ Dừa?', 'What does the youngest discover?'],
+          ['Ba cô con gái đối xử với Sọ Dừa thế nào?', 'Cô út đã phát hiện ra điều gì?'],
+        ),
+        action: {
+          label: T('Écouter la flûte', 'Listen to the flute', 'Nghe tiếng sáo'),
+          aide: T('Qui joue si bien ?', 'Who plays so well?', 'Ai thổi sáo hay thế?'),
+        },
+        decor: { ciel: 'jour', fond: ['montagnes', 'collines'], sol: 'herbe' },
+        elements: [
+          { t: 'arbre', k: 'da', x: 360, y: 398, s: 0.8 },
+          { p: 'chang', x: 400, y: 404, s: 0.8, bras: 'tendu', fx: 'disparait', d: 1.2 },
+          { p: 'soDua', x: 400, y: 408, s: 1, flute: true, fx: 'apparait', d: 1.4 },
+          { t: 'notes', x: 450, y: 320, s: 1.1, fx: 'apparait' },
+          { p: 'ut', x: 600, y: 406, s: 0.8, tient: 'panier', bouche: 'o' },
+          { p: 'bo', x: 170, y: 406, s: 0.7 },
+        ],
+      },
+      {
+        id: 'dam-cuoi',
+        lieu: T('La maison de Sọ Dừa', 'Sọ Dừa’s house', 'Nhà Sọ Dừa'),
+        titre: T('Le mariage', 'The wedding', 'Đám cưới'),
+        texte: T(
+          'Le jour du mariage, Sọ Dừa devient un beau jeune homme. Les sœurs aînées sont jalouses !',
+          'On the wedding day, Sọ Dừa becomes a handsome young man. The elder sisters are jealous!',
+          'Ngày cưới, Sọ Dừa hiện nguyên hình là chàng trai khôi ngô. Hai cô chị tức tối ghen ghét!',
+        ),
+        recit: T(
+          'Sọ Dừa demanda à sa maman d’aller demander la main d’une des filles du seigneur. Pour se moquer, le seigneur exigea une jarre d’or, dix pièces de soie, dix cochons gras et dix jarres d’alcool. Le lendemain, tout était là ! Les deux aînées refusèrent d’épouser « une noix de coco », mais la cadette accepta. Le jour de la fête, Sọ Dừa quitta sa coque et apparut en beau jeune homme. Tout le village fut émerveillé, et les deux sœurs aînées en devinrent vertes de jalousie.',
+          'Sọ Dừa asked his mother to ask for the hand of one of the lord’s daughters. To make fun of them, the lord demanded a jar of gold, ten rolls of silk, ten fat pigs and ten jars of rice wine. The next day, everything was there! The two elder sisters refused to marry “a coconut”, but the youngest agreed. On the day of the celebration, Sọ Dừa left his shell and appeared as a handsome young man. The whole village was amazed, and the two elder sisters turned green with jealousy.',
+          'Sọ Dừa xin mẹ đến hỏi con gái phú ông làm vợ. Phú ông muốn làm khó, thách cưới một chĩnh vàng cốm, mười tấm lụa đào, mười con lợn béo, mười vò rượu tăm. Hôm sau, sính lễ đã đủ cả! Hai cô chị bĩu môi chê Sọ Dừa, còn cô út bằng lòng. Ngày cưới, Sọ Dừa bỏ lốt hiện thành một chàng trai khôi ngô tuấn tú. Cả làng sững sờ, còn hai cô chị thì vừa tiếc vừa ghen tức.',
+        ),
+        pistes: T(
+          ['Que demande le seigneur pour le mariage ?', 'Pourquoi les sœurs aînées sont-elles jalouses ?'],
+          ['What does the lord demand for the wedding?', 'Why are the elder sisters jealous?'],
+          ['Phú ông thách cưới những gì?', 'Vì sao hai cô chị ghen tức?'],
+        ),
+        action: {
+          label: T('Quitter la coque', 'Leave the shell', 'Bỏ lốt sọ dừa'),
+          aide: T('Un beau jeune homme apparaît !', 'A handsome young man appears!', 'Chàng trai khôi ngô hiện ra!'),
+        },
+        decor: { ciel: 'soir', fond: ['montagnes', 'rizieres'], sol: 'herbe' },
+        elements: [
+          { t: 'maisonviet', x: 400, y: 352, s: 0.9, toit: '#c0392b' },
+          { p: 'soDua', x: 360, y: 408, s: 1, fx: 'disparait', d: 0.2 },
+          { p: 'chang', x: 360, y: 404, s: 0.84, fx: 'apparait', d: 0.6, id: 'chang' },
+          { p: 'ut', x: 440, y: 406, s: 0.8 },
+          { p: 'chi', x: 580, y: 406, s: 0.78, fx: 'tremble', d: 1 },
+          { p: 'chi', x: 650, y: 408, s: 0.76, habit: '#5b3fa0', fx: 'tremble', d: 1.2 },
+          { t: 'or', x: 200, y: 414, s: 1.2 },
+          { t: 'etincelles', x: 360, y: 320, s: 1.6, fx: 'apparait', d: 0.5 },
+          { t: 'lanterne', x: 260, y: 290, s: 1 },
+        ],
+      },
+      {
+        id: 'doan-tu',
+        lieu: T('L’île au milieu de la mer', 'The island in the sea', 'Hòn đảo giữa biển'),
+        titre: T('Le coq qui chante', 'The crowing rooster', 'Tiếng gà gáy'),
+        texte: T(
+          'Jetée à la mer par ses sœurs, la cadette survit sur une île. Le chant d’un coq la sauve.',
+          'Thrown into the sea by her sisters, the youngest survives on an island. A rooster’s crow saves her.',
+          'Bị hai chị đẩy xuống biển, cô út sống sót trên đảo. Tiếng gà gáy đã cứu cô.',
+        ),
+        recit: T(
+          'Sọ Dừa étudia et devint un grand mandarin. Il dut partir en mission très loin. Avant de partir, il donna à sa femme un briquet de pierre, un couteau et deux œufs : « Garde-les toujours sur toi. » Pendant son absence, les sœurs jalouses poussèrent la cadette dans la mer ! Un gros poisson l’avala, mais elle le blessa avec le couteau, et le poisson mourut sur une île. Elle alluma du feu avec le briquet, et les œufs donnèrent deux poussins. Un jour, le bateau de Sọ Dừa passa près de l’île. Le coq chanta : « Cocorico ! Ramenez la cadette ! » Sọ Dừa reconnut sa femme, et ils rentrèrent ensemble. Les sœurs, honteuses, s’enfuirent loin du village.',
+          'Sọ Dừa studied and became a great mandarin. He had to travel far away on a mission. Before leaving, he gave his wife a flint, a knife and two eggs: “Always keep them with you.” While he was gone, the jealous sisters pushed the youngest into the sea! A big fish swallowed her, but she wounded it with the knife, and the fish died on an island. She lit a fire with the flint, and the eggs hatched into two chicks. One day, Sọ Dừa’s boat passed near the island. The rooster crowed: “Cock-a-doodle-doo! Take the youngest home!” Sọ Dừa recognized his wife, and they went home together. The sisters, ashamed, fled far from the village.',
+          'Sọ Dừa chăm chỉ đèn sách, thi đỗ trạng nguyên, rồi được vua cử đi sứ. Trước khi đi, chàng đưa vợ một hòn đá lửa, một con dao và hai quả trứng gà, dặn luôn mang theo bên mình. Ở nhà, hai cô chị ghen ghét đẩy cô út xuống biển! Một con cá kình nuốt chửng cô, cô dùng dao đâm chết cá, xác cá trôi dạt vào một hòn đảo. Cô lấy đá lửa nhóm lửa, hai quả trứng nở thành một đôi gà. Một hôm, thuyền quan trạng đi ngang qua, gà trống gáy vang: “Ò ó o… phải gọi quan trạng, đón cô Út về!” Sọ Dừa nhận ra vợ, đón nàng về nhà. Hai cô chị xấu hổ bỏ đi biệt xứ.',
+        ),
+        pistes: T(
+          ['Quels objets Sọ Dừa donne-t-il à sa femme ?', 'Comment chaque objet l’aide-t-il ?'],
+          ['Which objects does Sọ Dừa give his wife?', 'How does each object help her?'],
+          ['Sọ Dừa đưa cho vợ những vật gì?', 'Mỗi vật đã giúp cô út thế nào?'],
+        ),
+        action: {
+          label: T('« Cocorico ! »', '“Cock-a-doodle-doo!”', '“Ò ó o!”'),
+          aide: T('Le bateau s’approche !', 'The boat is coming!', 'Thuyền ghé vào đảo!'),
+        },
+        decor: { ciel: 'aube', fond: ['mer'], sol: 'mer' },
+        elements: [
+          { t: 'ile', x: 230, y: 392, s: 1 },
+          { t: 'arbre', k: 'palmier', x: 150, y: 370, s: 0.7 },
+          { p: 'ut', x: 250, y: 366, s: 0.62, bras: 'haut' },
+          { p: 'ga', x: 320, y: 368, s: 1, fx: 'saute', id: 'ga' },
+          { t: 'feu', x: 190, y: 372, s: 0.6 },
+          { t: 'bulle', x: 330, y: 270, txt: T('Cocorico !', 'Cock-a-doodle-doo!', 'Ò ó o!'), fx: 'apparait', d: 0.3 },
+          { t: 'thuyen', x: 560, y: 390, s: 1, voile: true, fx: 'arrive-d', d: 0.6 },
+          { p: 'quan', x: 560, y: 366, s: 0.62, fx: 'arrive-d', d: 0.6 },
+          { t: 'vague', x: 680, y: 432, s: 0.6, z: 'avant' },
+        ],
+      },
+    ],
+  });
+})();
