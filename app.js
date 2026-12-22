@@ -12,9 +12,9 @@
     sons: { fr: 'Sons', en: 'Sounds', vi: 'Âm thanh' },
     heroTitre: { fr: 'Des livres qui s’ouvrent et se racontent', en: 'Books that open up and tell their story', vi: 'Những cuốn sách tự mở ra và kể chuyện' },
     heroTexte: {
-      fr: 'Trente contes et légendes en livres pop-up. Tourne les pages, touche le décor pour l’animer et écoute l’histoire lue à voix haute.',
-      en: 'Thirty tales and legends as pop-up books. Turn the pages, touch the scenery to bring it to life and listen to the story read aloud.',
-      vi: 'Ba mươi truyện cổ tích và truyền thuyết trong những cuốn sách nổi. Lật trang, chạm vào cảnh vật để chúng chuyển động và nghe kể chuyện thành lời.',
+      fr: 'Quarante contes et légendes en livres pop-up. Tourne les pages, touche le décor pour l’animer et écoute l’histoire lue à voix haute.',
+      en: 'Forty tales and legends as pop-up books. Turn the pages, touch the scenery to bring it to life and listen to the story read aloud.',
+      vi: 'Bốn mươi truyện cổ tích và truyền thuyết trong những cuốn sách nổi. Lật trang, chạm vào cảnh vật để chúng chuyển động và nghe kể chuyện thành lời.',
     },
     etapes: {
       fr: ['Choisis un livre', 'Touche le décor', 'Écoute le récit'],
@@ -24,6 +24,7 @@
     tous: { fr: 'Tous les livres', en: 'All books', vi: 'Tất cả' },
     monde: { fr: 'Contes du monde', en: 'World tales', vi: 'Truyện cổ thế giới' },
     viet: { fr: 'Légendes du Vietnam', en: 'Legends of Vietnam', vi: 'Truyện cổ Việt Nam' },
+    papier: { fr: 'Papier découpé', en: 'Paper cut', vi: 'Tranh cắt giấy' },
     scenes: { fr: 'scènes', en: 'scenes', vi: 'cảnh' },
     ouvrir: { fr: 'Ouvrir le livre', en: 'Open the book', vi: 'Mở sách' },
     biblio: { fr: 'Bibliothèque', en: 'Library', vi: 'Tủ sách' },
@@ -57,9 +58,9 @@
     nomLangue: { fr: { fr: 'française', en: 'anglaise', vi: 'vietnamienne' }, en: { fr: 'French', en: 'English', vi: 'Vietnamese' }, vi: { fr: 'tiếng Pháp', en: 'tiếng Anh', vi: 'tiếng Việt' } },
     pasDeSynthese: { fr: 'Ce navigateur ne sait pas lire à voix haute.', en: 'This browser cannot read aloud.', vi: 'Trình duyệt này không hỗ trợ đọc thành lời.' },
     credit: {
-      fr: 'Contes adaptés de Perrault, des frères Grimm, de Mme Leprince de Beaumont, d’Andersen, des Mille et une nuits et de la tradition orale vietnamienne. Illustrations originales.',
-      en: 'Tales adapted from Perrault, the Brothers Grimm, Mme Leprince de Beaumont, Andersen, the Thousand and One Nights and Vietnamese oral tradition. Original illustrations.',
-      vi: 'Phỏng theo truyện của Perrault, anh em Grimm, bà Leprince de Beaumont, Andersen, Nghìn lẻ một đêm và truyện cổ dân gian Việt Nam. Tranh minh họa vẽ riêng.',
+      fr: 'Contes adaptés de Perrault, des frères Grimm, de Mme Leprince de Beaumont, d’Andersen, des Mille et une nuits, de légendes européennes et de la tradition orale vietnamienne. Illustrations originales.',
+      en: 'Tales adapted from Perrault, the Brothers Grimm, Mme Leprince de Beaumont, Andersen, the Thousand and One Nights, European legends and Vietnamese oral tradition. Original illustrations.',
+      vi: 'Phỏng theo truyện của Perrault, anh em Grimm, bà Leprince de Beaumont, Andersen, Nghìn lẻ một đêm, truyền thuyết châu Âu và truyện cổ dân gian Việt Nam. Tranh minh họa vẽ riêng.',
     },
     univers: { fr: 'Une création de Lam Ha · Univers créatif', en: 'A creation by Lam Ha · Creative universe', vi: 'Một sáng tác của Lam Ha · Vũ trụ sáng tạo' },
   };
@@ -103,7 +104,7 @@
 
   // ------------------------------------------------------------------ couverture miniature
   function couverture(c) {
-    const z = ART.scene(c.couverture || c.scenes[0], L, c.persos || {});
+    const z = ART.scene(c.couverture || c.scenes[0], L, c.persos || {}, c.style);
     return ART.svg(z.ciel + z.fond + z.sol + z.milieu + z.avant, 'mini');
   }
 
@@ -112,7 +113,7 @@
     vue = null;
     VOIX.arreter();
     enLecture = false;
-    const liste = CONTES.filter((c) => filtre === 'tous' || c.groupe === filtre);
+    const liste = CONTES.filter((c) => filtre === 'tous' || c.groupe === filtre || c.style === filtre);
     $('#app').innerHTML = `
       <section class="hero">
         <div class="hero-texte">
@@ -122,7 +123,7 @@
         </div>
       </section>
       <div class="filtres" role="tablist">
-        ${['tous', 'monde', 'viet'].map((f) => `<button role="tab" data-filtre="${f}" aria-selected="${f === filtre}">${esc(ui(f))}</button>`).join('')}
+        ${['tous', 'monde', 'viet', 'papier'].map((f) => `<button role="tab" data-filtre="${f}" aria-selected="${f === filtre}">${esc(ui(f))}</button>`).join('')}
       </div>
       <section class="etagere">
         ${liste.map((c) => `
@@ -132,7 +133,7 @@
               <div class="couv-titre"><span class="emoji">${c.emoji}</span><h2>${esc(t(c.titre))}</h2></div>
             </div>
             <div class="carte-texte">
-              <p class="groupe">${esc(ui(c.groupe))} · ${c.scenes.length} ${esc(ui('scenes'))}</p>
+              <p class="groupe">${esc(ui(c.groupe))} · ${c.scenes.length} ${esc(ui('scenes'))}${c.style === 'papier' ? ` · ✂ ${esc(ui('papier'))}` : ''}</p>
               <p>${esc(t(c.resume))}</p>
               <span class="ouvrir">${esc(ui('ouvrir'))} →</span>
             </div>
@@ -150,7 +151,7 @@
     const sc = conte.scenes[i];
     const n = conte.scenes.length;
     const ciel = ART.CIELS[sc.decor?.ciel || 'jour'];
-    const z = ART.scene(sc, L, conte.persos || {});
+    const z = ART.scene(sc, L, conte.persos || {}, conte.style);
     const phr = VOIX.phrases(t(sc.recit));
     const derniere = i === n - 1;
     const autres = CONTES.filter((c) => c !== conte).sort((a, b) => (a.groupe === conte.groupe) - (b.groupe === conte.groupe)).slice(0, 3);
@@ -198,7 +199,7 @@
               <div class="pivot" id="pivot">
                 <div class="calque c-ciel">${ART.svg(z.ciel)}</div>
                 <div class="calque c-fond">${ART.svg(z.fond)}</div>
-                <div class="calque c-sol">${ART.svg(ART.argile(livre()) + z.sol)}</div>
+                <div class="calque c-sol">${ART.svg(ART.argile(livre(), conte.style) + z.sol)}</div>
                 <div class="calque c-milieu">${ART.svg(z.milieu)}</div>
                 <div class="calque c-avant">${ART.svg(z.avant)}</div>
                 <div class="feuille" id="feuille"></div>

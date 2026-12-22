@@ -17,11 +17,15 @@
   const ST = (c) => `stroke="${dk(c, 0.45)}" stroke-opacity=".4" stroke-width="1.5" stroke-linejoin="round"`;
   let uid = 0;
 
+  // Deuxième style : le papier découpé (contes avec style: 'papier'). Quand PAPIER est vrai, les mêmes dessins
+  // sont rendus en aplats, avec un bord de coupe clair et une ombre sous chaque morceau (voir art-papier.js).
+  let PAPIER = false;
+
   // Pâte à modeler : chaque couleur devient un dégradé radial (reflet en haut à gauche, ombre en bas à droite),
   // ce qui donne à chaque morceau le volume d'une boule d'argile. Les dégradés sont écrits dans les <defs>.
   const PATES = new Map();
   function pate(c) {
-    if (typeof c !== 'string' || !/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if (typeof c !== 'string' || !/^#[0-9a-f]{6}$/i.test(c) || PAPIER) return c;
     const id = 'pate-' + c.slice(1).toLowerCase();
     if (!PATES.has(id))
       PATES.set(id, `<radialGradient id="${id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${dk(c, -0.42)}"/><stop offset=".22" stop-color="${dk(c, -0.14)}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${dk(c, 0.32)}"/></radialGradient>`);
@@ -40,7 +44,7 @@
     const bas = p.bas || dk(hab, 0.35);
     const B = (c) => `fill="${pate(c)}" stroke="${dk(c, 0.45)}" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round"`;
     // La tête est dessinée dans un repère « tête » (centre 0,-88, rayon 14) puis grossie : elle devient ronde et mignonne.
-    const TETE = 'translate(0,-84) scale(1.4) translate(0,88)';
+    const TETE = `translate(0,-84) scale(${PAPIER ? 1.28 : 1.4}) translate(0,88)`;
     let s = '';
     if (!p.queue) s += `<ellipse cx="0" cy="1" rx="22" ry="4.5" fill="#1d1a14" opacity=".2"/>`;
     // derrière le corps : ailes de fée, cape, cheveux longs
@@ -62,9 +66,11 @@
       const c = p.chaussures || '#4a3426';
       s += `<ellipse cx="-8" cy="-2" rx="8.5" ry="4.8" ${B(c)}/><ellipse cx="8" cy="-2" rx="8.5" ry="4.8" ${B(c)}/>`;
     }
+    if (PAPIER && p.robe && !p.queue) s += [-17, -6, 6, 17].map((x) => `<path d="M${x},-13 l3.2,-4.5 3.2,4.5 -3.2,4.5z" transform="translate(-3.2,0)" fill="${dk(p.robe2 || hab, -0.55)}" data-plat="1"/>`).join('');
     // buste en forme de poire
     if (!p.robe || p.queue) s += `<path d="M-14,-64 Q0,-70 14,-64 Q21,-44 16,-28 Q0,-22 -16,-28 Q-21,-44 -14,-64Z" ${B(hab)}/>`;
     else s += `<path d="M-13,-64 Q0,-70 13,-64 Q17,-50 14,-40 Q0,-36 -14,-40 Q-17,-50 -13,-64Z" ${B(hab)}/>`;
+    if (PAPIER) s += `<path d="M-6,-66 L0,-54 L6,-66 Q0,-69 -6,-66Z" fill="${dk(hab, -0.6)}" data-plat="1"/>`;
     if (p.ceinture) s += `<path d="M-17,-36 Q0,-31 17,-36 L17,-31 Q0,-26 -17,-31Z" fill="${pate(p.ceinture)}"/>`;
     // bras boudinés : un boudin foncé et un reflet plus clair par-dessus
     const bh = p.bras === 'haut';
@@ -73,7 +79,7 @@
     const m = p.manches || hab;
     for (const [sx, [hx, hy]] of [[-12, mg], [12, md]]) {
       s += `<path d="M${sx},-60 L${hx},${hy}" stroke="${dk(m, 0.18)}" stroke-width="10" stroke-linecap="round"/>`;
-      s += `<path d="M${sx - 1.5},-61 L${hx - 1.5},${hy - 1}" stroke="${dk(m, -0.28)}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>`;
+      if (!PAPIER) s += `<path d="M${sx - 1.5},-61 L${hx - 1.5},${hy - 1}" stroke="${dk(m, -0.28)}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>`;
       s += `<circle cx="${hx}" cy="${hy}" r="5.2" ${B(peau)}/>`;
     }
     // objet tenu dans la main droite
@@ -86,6 +92,7 @@
         panier: `<path d="M-9,-2 L9,-2 L7,11 Q0,13 -7,11Z" fill="${pate('#c99a4a')}"/><path d="M-6,-2 Q0,-10 6,-2" stroke="#8a6427" stroke-width="2" fill="none"/>`,
         baton: `<path d="M0,40 L4,-40" stroke="#5a5f66" stroke-width="6" stroke-linecap="round"/><path d="M-1,40 L3,-40" stroke="#9aa0a8" stroke-width="2" stroke-linecap="round" opacity=".6"/>`,
         epee: `<path d="M0,0 L0,-34" stroke="#cfd6de" stroke-width="3.5" stroke-linecap="round"/><path d="M-6,-2 L6,-2" stroke="#b08a2c" stroke-width="3.5" stroke-linecap="round"/>`,
+        flute: `<path d="M4,5 L-27,-15" stroke="#8a5a2b" stroke-width="4.5" stroke-linecap="round"/><path d="M-3,0 L-20,-11" stroke="#f4e3b5" stroke-width="1.6" stroke-dasharray="1.5 3.5"/>`,
         canne: `<path d="M0,0 L2,44" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>`,
       }[p.tient] || '';
       s += `<g transform="translate(${md[0]},${md[1]})">${o}</g>`;
@@ -97,6 +104,7 @@
     t += `<circle cx="-14" cy="-87" r="3.4" ${B(visage)}/><circle cx="14" cy="-87" r="3.4" ${B(visage)}/>`;
     t += `<circle cx="0" cy="-88" r="14" ${B(visage)}/>`;
     if (p.yeuxFermes) t += `<path d="M-8,-88 q3,2.4 6,0 M2,-88 q3,2.4 6,0" stroke="#2b1d16" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    else if (PAPIER) t += [-5, 5].map((x) => `<ellipse cx="${x}" cy="-88.6" rx="1.9" ry="2.5" fill="#22160f" data-plat="1"/><circle cx="${x + 0.7}" cy="-89.6" r=".7" fill="#fff"/>`).join('');
     else
       t += [-5, 5].map((x) => `<ellipse cx="${x}" cy="-89" rx="3.3" ry="3.9" fill="#fffdf8"/><circle cx="${x + 0.3}" cy="-88.6" r="2.2" fill="#22160f"/><circle cx="${x + 1}" cy="-89.6" r=".8" fill="#fff"/>`).join('');
     t += `<path d="M-8,-94.5 q2.5,-1.6 5,0 M3,-94.5 q2.5,-1.6 5,0" stroke="${p.bete ? '#3a2416' : dk(ch, 0.1)}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>`;
@@ -112,8 +120,9 @@
       if (p.coiffure === 'touffe') t += `<path d="M-4,-103 q4,-11 8,0" fill="${pate(ch)}"/>`;
     }
     const h = p.chapeau;
-    if (h === 'couronne') t += `<path d="M-11,-100 L-11,-112 L-5,-105 L0,-115 L5,-105 L11,-112 L11,-100Z" fill="${pate('#f4c542')}"/><circle cx="0" cy="-104" r="1.6" fill="#d6283a"/>`;
+    if (h === 'couronne') t += `<path d="M-11,-100 L-11,-112 L-5,-105 L0,-115 L5,-105 L11,-112 L11,-100Z" fill="${pate(p.couronne || '#f4c542')}"/><circle cx="0" cy="-104" r="1.6" fill="${p.couronne ? '#5b8fd6' : '#d6283a'}"/>`;
     if (h === 'tiare') t += `<path d="M-10,-101 Q0,-112 10,-101" stroke="#f4c542" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-108" r="2.6" fill="${pate('#7fd3ff')}"/>`;
+    if (h === 'feutre') t += `<path d="M-22,-97 Q0,-88 24,-99 Q12,-103 10,-114 Q0,-121 -10,-112 Q-12,-102 -22,-97Z" ${B(p.feutre || '#c0392b')}/><path d="M8,-106 Q20,-126 32,-122 Q24,-110 8,-103Z" fill="${pate('#f6c445')}"/>`;
     if (h === 'nonla') t += `<path d="M-30,-96 L0,-120 L30,-96 Q0,-89 -30,-96Z" ${B('#f0dca0')}/><path d="M-20,-99 L0,-115 M0,-115 L20,-99" stroke="#c9ad6a" stroke-width=".8" opacity=".7"/>`;
     if (h === 'khan') t += `<path d="M-15,-98 Q0,-109 15,-98 L15,-93 Q0,-101 -15,-93Z" fill="${pate(p.khan || '#c0392b')}"/>`;
     if (h === 'mu-vua') t += `<path d="M-14,-98 L-12,-114 Q0,-120 12,-114 L14,-98Z" ${B('#e7b928')}/><path d="M-21,-108 L-12,-108 M12,-108 L21,-108" stroke="#a37c12" stroke-width="3" stroke-linecap="round"/>`;
@@ -128,10 +137,10 @@
   };
 
   // Un œil rond et brillant, comme une perle collée dans la pâte.
-  const oeil = (x, y, r = 3) => `<circle cx="${x}" cy="${y}" r="${r * 1.25}" fill="#fffdf8"/><circle cx="${x - r * 0.15}" cy="${y + r * 0.1}" r="${r * 0.8}" fill="#1d140e"/><circle cx="${x - r * 0.45}" cy="${y - r * 0.35}" r="${r * 0.3}" fill="#fff"/>`;
+  const oeil = (x, y, r = 3) => PAPIER ? `<circle cx="${x}" cy="${y}" r="${r * 0.95}" fill="#1d140e" data-plat="1"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.3}" fill="#fff"/>` : `<circle cx="${x}" cy="${y}" r="${r * 1.25}" fill="#fffdf8"/><circle cx="${x - r * 0.15}" cy="${y + r * 0.1}" r="${r * 0.8}" fill="#1d140e"/><circle cx="${x - r * 0.45}" cy="${y - r * 0.35}" r="${r * 0.3}" fill="#fff"/>`;
   const P = (c) => `fill="${pate(c)}" stroke="${dk(c, 0.45)}" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round"`;
   // Boudin de pâte (membre, crinière, trompe) : trait foncé + reflet clair.
-  const boudin = (d, c, w) => `<path d="${d}" stroke="${dk(c, 0.15)}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${dk(c, -0.3)}" stroke-width="${w * 0.32}" stroke-linecap="round" fill="none" opacity=".5" transform="translate(-1,-1.5)"/>`;
+  const boudin = (d, c, w) => PAPIER ? `<path d="${d}" stroke="${dk(c, 0.1)}" stroke-width="${w}" stroke-linecap="round" fill="none"/>` : `<path d="${d}" stroke="${dk(c, 0.15)}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${dk(c, -0.3)}" stroke-width="${w * 0.32}" stroke-linecap="round" fill="none" opacity=".5" transform="translate(-1,-1.5)"/>`;
 
   // Génie (fumée bleue)
   D.genie = (p) => {
@@ -144,7 +153,7 @@
       <path d="M-6,-136 q6,5 12,0" stroke="#13233d" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M-4,-163 q4,-11 8,0" fill="${pate('#13233d')}"/><path d="M-10,-131 Q0,-124 10,-131 L0,-117Z" fill="${pate('#1f3a66')}"/>`;
   };
-  D.halo = (p) => `<circle cx="0" cy="${p.y || -60}" r="${p.r || 70}" fill="url(#halo)"/>`;
+  D.halo = (p) => `<circle cx="0" cy="${p.y == null ? -60 : 0}" r="${p.r || 70}" fill="url(#halo)"/>`;
 
   // ------------------------------------------------------------------ animaux en pâte à modeler
   D.oiseau = (p) => {
@@ -659,18 +668,30 @@
     const p = e.p ? { ...(persos[e.p] || {}), ...e } : e;
     const fn = D[p.t];
     if (!fn) return '';
-    const tr = `translate(${p.x || 0},${p.y ?? 330}) scale(${(p.f ? -1 : 1) * (p.s || 1)},${p.s || 1})${p.r ? ` rotate(${p.r})` : ''}`;
+    const tr = `translate(${p.x || 0},${p.y ?? 330}) scale(${(p.f ? -1 : 1) * (p.s || 1)},${p.s || 1})${p.r && p.t !== 'halo' && p.t !== 'lune' && p.t !== 'pomme' ? ` rotate(${p.r})` : ''}`;
     const fx = p.fx ? ` fx-${p.fx}` : '';
     const anim = p.anim || (p.t === 'perso' || p.t === 'bete' ? 'respire' : p.t === 'oiseau' || p.t === 'moineau' ? 'plane' : p.t === 'poisson' ? 'nage' : '');
     const d = `--d:${p.d || 0}s;--i:${(uid++ % 7)}`;
     const cl = p.id ? ` data-id="${esc(p.id)}"` : '';
     // Tout devient pâte à modeler, sauf les bulles de texte (qui doivent rester lisibles).
     const brut = fn(p, L);
-    const dessin = p.t === 'bulle' || p.t === 'halo' ? brut : `<g filter="url(#grain)">${PATE_GRAIN.has(p.t) ? brut : argile(brut)}</g>`;
+    const dessin = p.t === 'bulle' || p.t === 'halo' ? brut : PAPIER ? `<g filter="url(#papier)">${window.PAPIER.decoupe(brut)}</g>` : `<g filter="url(#grain)">${PATE_GRAIN.has(p.t) ? brut : argile(brut)}</g>`;
+    // En papier découpé, l'effet est appliqué avant l'échelle et le miroir : un animal retourné avance dans le bon sens.
+    if (PAPIER) return `<g transform="translate(${p.x || 0},${p.y ?? 330})"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g transform="${tr.replace(/^translate\([^)]*\) /, '')}"><g class="idle ${anim}">${dessin}</g></g></g></g>`;
     return `<g transform="${tr}"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g class="idle ${anim}">${dessin}</g></g></g>`;
   }
 
   const DEFS = `<defs>
+    <filter id="papier" x="-14%" y="-14%" width="128%" height="134%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceAlpha" result="net"><feFuncA type="linear" slope="5" intercept="-4"/></feComponentTransfer>
+      <feMorphology in="net" operator="dilate" radius="1" result="large"/>
+      <feFlood flood-color="#fffaf0"/><feComposite in2="large" operator="in" result="bord"/>
+      <feOffset in="large" dx="2.5" dy="4.5"/><feGaussianBlur stdDeviation="2.2" result="flou"/>
+      <feFlood flood-color="#1a1430" flood-opacity=".34"/><feComposite in2="flou" operator="in" result="ombre"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="5" result="bruit"/>
+      <feColorMatrix in="bruit" type="matrix" values="0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .2  0 0 0 -.5 .27"/><feComposite in2="net" operator="in" result="fibres"/>
+      <feMerge><feMergeNode in="ombre"/><feMergeNode in="bord"/><feMergeNode in="SourceGraphic"/><feMergeNode in="fibres"/></feMerge>
+    </filter>
     <radialGradient id="halo"><stop offset="0" stop-color="#fff7c2" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></radialGradient>
     <filter id="grain" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="bosses"/>
@@ -685,11 +706,16 @@
 
   // Rend une scène en calques (pour la profondeur du livre pop-up).
   // Remplace chaque aplat de couleur par son dégradé « pâte à modeler ».
-  function argile(svg) {
+  function argile(svg, style) {
+    if (style === 'papier') return window.PAPIER.decoupe(svg);
     return svg.replace(/fill="(#[0-9a-fA-F]{6})"/g, (m, c) => `fill="${pate(c)}"`);
   }
 
-  function scene(sc, L, persos) {
+  function scene(sc, L, persos, style) {
+    if (style === 'papier') {
+      PAPIER = true;
+      try { return window.PAPIER.scene(sc, (e) => element(e, L, persos)); } finally { PAPIER = false; }
+    }
     const de = sc.decor || {};
     const z = { ciel: '', fond: '', sol: '', milieu: '', avant: '' };
     z.ciel = argile(ciel(de.ciel || 'jour'));
@@ -704,5 +730,5 @@
     return `<svg class="${cls}" viewBox="30 110 740 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DEFS}<defs>${[...PATES.values()].join('')}</defs>${contenu}</svg>`;
   }
 
-  window.ART = { scene, svg, CIELS, dk, argile };
+  window.ART = { scene, svg, CIELS, SOLS, FONDS, D, dk, argile, outils: { P, ST, oeil, boudin, ciel } };
 })();

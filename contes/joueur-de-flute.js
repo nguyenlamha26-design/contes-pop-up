@@ -1,0 +1,205 @@
+// Le Joueur de flûte de Hamelin — The Pied Piper of Hamelin — Người thổi sáo thành Hamelin (légende, Grimm 1816) — style papier découpé
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'joueur-de-flute',
+    groupe: 'monde',
+    style: 'papier',
+    emoji: '🪈',
+    couleur: '#7a3f8a',
+    titre: T('Le Joueur de flûte de Hamelin', 'The Pied Piper of Hamelin', 'Người thổi sáo thành Hamelin'),
+    resume: T(
+      'Un musicien débarrasse la ville de ses rats grâce à sa flûte. Mais le maire refuse de le payer… et la flûte se remet à jouer.',
+      'A musician rids the town of its rats with his pipe. But the mayor refuses to pay him… and the pipe begins to play again.',
+      'Một nhạc sĩ dùng tiếng sáo đuổi hết chuột khỏi thành phố. Nhưng thị trưởng không chịu trả tiền… và tiếng sáo lại cất lên.',
+    ),
+    source: T('D’après la légende allemande recueillie par les frères Grimm (1816).', 'Adapted from the German legend collected by the Brothers Grimm (1816).', 'Phỏng theo truyền thuyết Đức do anh em Grimm sưu tầm (1816).'),
+    morale: T(
+      'Une promesse est une promesse. Celui qui ne tient pas parole peut perdre bien plus que quelques pièces d’or.',
+      'A promise is a promise. Those who break their word may lose far more than a few gold coins.',
+      'Đã hứa thì phải giữ lời. Kẻ thất hứa có thể mất nhiều hơn vài đồng vàng.',
+    ),
+    persos: {
+      flutiste: { t: 'perso', habit: '#d23b3b', bas: '#e2b13c', manches: '#e2b13c', coiffure: 'court', cheveux: '#5b3a1e', chapeau: 'feutre', feutre: '#7a3f8a', cape: '#7a3f8a', tient: 'flute', bras: 'tendu' },
+      maire: { t: 'perso', habit: '#7a2f2f', bas: '#3a2222', coiffure: 'court', cheveux: '#b9b0a4', chapeau: 'turban', turban: '#3a2a3a', barbe: '#b9b0a4', ceinture: '#e2b13c' },
+      dame: { t: 'perso', robe: true, habit: '#4f7fa8', robe2: '#dfe9f2', coiffure: 'chignon', cheveux: '#6b4226', bouche: 'o' },
+      enfant1: { t: 'perso', habit: '#4f9a6a', bas: '#6b4226', coiffure: 'touffe', cheveux: '#c98a3a' },
+      enfant2: { t: 'perso', robe: true, habit: '#f2a03c', robe2: '#fff0d0', coiffure: 'tresse', cheveux: '#6b4226' },
+      enfant3: { t: 'perso', robe: true, habit: '#e58aa6', robe2: '#ffeef4', coiffure: 'long', cheveux: '#3b2a20' },
+      boiteux: { t: 'perso', habit: '#5b8fd6', bas: '#3a4a6a', coiffure: 'court', cheveux: '#d9a54a', tient: 'canne', bouche: 'triste' },
+    },
+    scenes: [
+      {
+        id: 'les-rats',
+        lieu: T('Les rues de Hamelin', 'The streets of Hamelin', 'Phố phường Hamelin'),
+        titre: T('Des rats partout !', 'Rats everywhere!', 'Chuột khắp nơi!'),
+        texte: T(
+          'Les rats envahissent la ville : ils mangent le pain, le fromage et même les chapeaux !',
+          'Rats overrun the town: they eat the bread, the cheese and even the hats!',
+          'Chuột tràn ngập thành phố: chúng ăn bánh mì, phô mai và cả mũ nữa!',
+        ),
+        recit: T(
+          'Il y a très longtemps, la jolie ville de Hamelin fut envahie par les rats. Il y en avait dans les greniers, dans les berceaux et jusque dans les soupes ! Ils mangeaient le pain, le fromage et même les chapeaux du dimanche. Les chats, épouvantés, s’étaient enfuis. Les habitants allèrent crier devant la maison du maire : « Faites quelque chose ! » Le maire, bien embarrassé, promit mille pièces d’or à celui qui chasserait les rats.',
+          'Long, long ago, the pretty town of Hamelin was overrun by rats. There were rats in the attics, in the cradles and even in the soup! They ate the bread, the cheese and even the Sunday hats. The terrified cats had run away. The townspeople went to shout outside the mayor’s house: “Do something!” The mayor, quite at a loss, promised a thousand gold coins to whoever would drive out the rats.',
+          'Ngày xửa ngày xưa, thành phố Hamelin xinh đẹp bị chuột tràn vào. Chuột trên gác xép, chuột trong nôi, chuột cả trong nồi xúp! Chúng ăn bánh mì, phô mai và cả những chiếc mũ ngày Chủ nhật. Lũ mèo khiếp sợ bỏ chạy hết. Dân chúng kéo đến trước nhà thị trưởng la lên: “Ông làm gì đi chứ!” Thị trưởng bối rối, hứa thưởng một nghìn đồng vàng cho ai đuổi được lũ chuột.',
+        ),
+        pistes: T(
+          ['Que mangent les rats ?', 'Que promet le maire ?'],
+          ['What do the rats eat?', 'What does the mayor promise?'],
+          ['Lũ chuột ăn những gì?', 'Thị trưởng hứa điều gì?'],
+        ),
+        action: {
+          label: T('Au secours, des rats !', 'Help, rats!', 'Cứu với, chuột!'),
+          aide: T('Il en sort de partout !', 'They’re coming from everywhere!', 'Chuột chui ra từ khắp nơi!'),
+        },
+        decor: { ciel: 'jour', fond: ['ville-euro'], sol: 'pierre', cadre: 'aucun' },
+        elements: [
+          { t: 'table', x: 250, y: 396, s: 1.05 },
+          { t: 'rat', x: 240, y: 346, s: 0.8, fx: 'saute' },
+          { p: 'dame', x: 390, y: 402, s: 0.92, bras: 'haut', fx: 'tremble' },
+          { p: 'maire', x: 520, y: 402, s: 0.95, bouche: 'o' },
+          { t: 'rat', x: 620, y: 408, s: 1, c: '#6a6570', fx: 'arrive-d', d: 0.1 },
+          { t: 'rat', x: 450, y: 416, s: 0.9, fx: 'arrive-d', d: 0.3 },
+          { t: 'rat', x: 330, y: 414, s: 0.8, c: '#a89a8a', f: 1, fx: 'arrive-g', d: 0.2 },
+          { t: 'rat', x: 160, y: 412, s: 0.9, c: '#6a6570', f: 1, fx: 'arrive-g', d: 0.5 },
+        ],
+      },
+      {
+        id: 'la-flute',
+        lieu: T('Le bord du fleuve', 'The riverbank', 'Bờ sông'),
+        titre: T('La musique des rats', 'Music for rats', 'Khúc nhạc gọi chuột'),
+        texte: T(
+          'Un étranger en habit rouge et jaune joue de la flûte. Tous les rats le suivent jusqu’au fleuve.',
+          'A stranger dressed in red and yellow plays his pipe. All the rats follow him to the river.',
+          'Một người lạ mặc áo đỏ vàng thổi sáo. Cả đàn chuột đi theo anh ra tận bờ sông.',
+        ),
+        recit: T(
+          'Un matin, un étranger arriva, vêtu d’un habit rouge et jaune, une plume au chapeau. « Je chasserai vos rats », dit-il. Il porta sa flûte à ses lèvres et joua un air étrange. Aussitôt, on entendit un murmure, puis un grondement : de toutes les maisons sortaient des rats, des gros, des petits, des gris, des bruns ! Ils suivirent le joueur de flûte de rue en rue, jusqu’au fleuve. Il entra dans l’eau, et les rats, enchantés par la musique, y sautèrent tous. Le courant les emporta, et la ville fut délivrée.',
+          'One morning, a stranger arrived, dressed in red and yellow, with a feather in his hat. “I will drive out your rats,” he said. He put his pipe to his lips and played a strange tune. At once there was a murmur, then a rumble: out of every house came rats, big ones, small ones, grey ones, brown ones! They followed the piper from street to street, down to the river. He stepped into the water, and the rats, enchanted by the music, all jumped in. The current carried them away, and the town was free.',
+          'Một buổi sáng, có một người lạ đến, mặc áo đỏ vàng, mũ cài lông chim. “Tôi sẽ đuổi chuột cho các vị,” anh nói. Anh đưa sáo lên môi, thổi một điệu nhạc kỳ lạ. Lập tức, có tiếng rì rào, rồi tiếng ầm ầm: từ mọi ngôi nhà, chuột ùa ra, con to con nhỏ, con xám con nâu! Chúng theo người thổi sáo hết phố này sang phố khác, ra đến bờ sông. Anh bước xuống nước, và lũ chuột mê tiếng nhạc, nhảy cả xuống theo. Dòng nước cuốn chúng đi, thành phố được giải thoát.',
+        ),
+        pistes: T(
+          ['Comment est habillé l’étranger ?', 'Pourquoi les rats le suivent-ils ?'],
+          ['How is the stranger dressed?', 'Why do the rats follow him?'],
+          ['Người lạ ăn mặc thế nào?', 'Vì sao lũ chuột đi theo anh?'],
+        ),
+        action: {
+          label: T('Jouer de la flûte', 'Play the pipe', 'Thổi sáo'),
+          aide: T('Les rats marchent en rang !', 'The rats march in line!', 'Đàn chuột đi thành hàng!'),
+        },
+        decor: { ciel: 'aube', fond: ['ville-euro', 'collines'], sol: 'riviere' },
+        elements: [
+          { p: 'flutiste', x: 420, y: 400, s: 1, fx: 'marche-d' },
+          { t: 'notes', x: 510, y: 280, s: 1.3, c: '#d23b3b', fx: 'apparait' },
+          { t: 'rat', x: 330, y: 406, s: 0.85, f: 1, fx: 'marche-d', d: 0.15 },
+          { t: 'rat', x: 262, y: 412, s: 0.8, c: '#6a6570', f: 1, fx: 'marche-d', d: 0.3 },
+          { t: 'rat', x: 206, y: 404, s: 0.75, c: '#a89a8a', f: 1, fx: 'marche-d', d: 0.45 },
+          { t: 'rat', x: 146, y: 410, s: 0.7, f: 1, fx: 'marche-d', d: 0.6 },
+        ],
+      },
+      {
+        id: 'la-promesse',
+        lieu: T('L’hôtel de ville', 'The town hall', 'Tòa thị chính'),
+        titre: T('La promesse brisée', 'The broken promise', 'Lời hứa bị phá vỡ'),
+        texte: T(
+          'Le maire refuse de payer : « Mille pièces pour un petit air de flûte ? En voici cinquante ! »',
+          'The mayor refuses to pay: “A thousand coins for a little tune? Here, take fifty!”',
+          'Thị trưởng không chịu trả: “Một nghìn đồng cho một điệu sáo ư? Này, năm mươi đồng thôi!”',
+        ),
+        recit: T(
+          'Les cloches sonnèrent de joie. Le joueur de flûte vint réclamer ses mille pièces d’or. Mais maintenant que les rats étaient partis, le maire trouvait la somme bien grosse. « Mille pièces pour un petit air de flûte ? Tu plaisantes ! En voici cinquante, et bon vent ! » Les conseillers éclatèrent de rire. Le joueur de flûte ne rit pas. « Je ne marchande pas, dit-il d’une voix calme. Vous m’avez donné votre parole. Ceux qui me trompent entendent un autre air. » Et il sortit sans se retourner.',
+          'The bells rang for joy. The piper came to claim his thousand gold coins. But now that the rats were gone, the mayor found the sum rather large. “A thousand coins for a little tune? You must be joking! Here are fifty, and good day to you!” The councillors burst out laughing. The piper did not laugh. “I do not bargain,” he said calmly. “You gave me your word. Those who cheat me hear a different tune.” And he left without looking back.',
+          'Chuông đổ vang mừng rỡ. Người thổi sáo đến nhận một nghìn đồng vàng. Nhưng giờ chuột đã hết, thị trưởng lại thấy số tiền to quá. “Một nghìn đồng cho một điệu sáo cỏn con ư? Anh đùa chắc! Này, năm mươi đồng, rồi đi cho khuất mắt!” Các quan phá lên cười. Người thổi sáo không cười. “Tôi không mặc cả,” anh bình thản nói. “Các ông đã hứa với tôi. Kẻ nào lừa tôi sẽ được nghe một điệu nhạc khác.” Rồi anh bước ra, không ngoái lại.',
+        ),
+        pistes: T(
+          ['Pourquoi le maire change-t-il d’avis ?', 'Que ferais-tu à la place du joueur de flûte ?'],
+          ['Why does the mayor change his mind?', 'What would you do in the piper’s place?'],
+          ['Vì sao thị trưởng đổi ý?', 'Nếu là người thổi sáo, em sẽ làm gì?'],
+        ),
+        action: {
+          label: T('Réclamer l’or', 'Claim the gold', 'Đòi vàng'),
+          aide: T('Une promesse, c’est sacré !', 'A promise is a promise!', 'Đã hứa là phải giữ!'),
+        },
+        decor: { ciel: 'palais', fond: [{ t: 'interieur', c: '#d8c6a8' }], sol: 'marbre' },
+        elements: [
+          { t: 'trone', x: 560, y: 390, s: 1, c: '#7a3f8a' },
+          { p: 'maire', x: 520, y: 404, s: 1.05, fx: 'tremble' },
+          { t: 'or', x: 640, y: 412, s: 1.2, fx: 'brille' },
+          { t: 'coffre', x: 420, y: 410, s: 0.9 },
+          { p: 'flutiste', x: 280, y: 404, s: 1.05, bouche: 'triste' },
+          { t: 'bulle', x: 520, y: 236, txt: T('Cinquante, pas plus !', 'Fifty, no more!', 'Năm mươi thôi!'), fx: 'apparait', d: 0.3 },
+        ],
+      },
+      {
+        id: 'les-enfants',
+        lieu: T('Le chemin de la montagne', 'The mountain path', 'Đường lên núi'),
+        titre: T('Un autre air de flûte', 'A different tune', 'Một điệu sáo khác'),
+        texte: T(
+          'Cette fois, ce sont les enfants qui suivent la flûte. Dans la montagne, une porte s’ouvre.',
+          'This time, it is the children who follow the pipe. In the mountain, a door opens.',
+          'Lần này, chính bọn trẻ đi theo tiếng sáo. Trong lòng núi, một cánh cửa mở ra.',
+        ),
+        recit: T(
+          'Le lendemain, pendant que les grands étaient à l’église, la flûte retentit de nouveau. Mais c’était un air si doux, si joyeux, que toutes les portes s’ouvrirent. Cent trente enfants sortirent en riant et en dansant. Ils suivirent le joueur de flûte hors de la ville, jusqu’à la montagne. Une grande porte s’ouvrit dans la roche. Le joueur entra, les enfants aussi, et la porte se referma. Un seul petit garçon, qui boitait, arriva trop tard. « Il nous promettait un pays où les fleurs sont plus belles et où personne n’a mal », raconta-t-il en pleurant.',
+          'The next day, while the grown-ups were at church, the pipe sounded again. But this tune was so sweet and so merry that every door flew open. A hundred and thirty children came out laughing and dancing. They followed the piper out of town, up to the mountain. A great door opened in the rock. The piper went in, the children too, and the door closed. Only one little boy, who limped, came too late. “He promised us a land where the flowers are lovelier and no one is in pain,” he said, weeping.',
+          'Hôm sau, khi người lớn đang ở nhà thờ, tiếng sáo lại vang lên. Nhưng lần này điệu nhạc dịu dàng, vui tươi đến nỗi mọi cánh cửa đều bật mở. Một trăm ba mươi đứa trẻ chạy ra, vừa cười vừa nhảy múa. Chúng theo người thổi sáo ra khỏi thành phố, lên tận núi. Một cánh cửa lớn mở ra trong vách đá. Người thổi sáo bước vào, bọn trẻ cũng vào theo, rồi cửa khép lại. Chỉ một cậu bé chân đi khập khiễng là đến muộn. “Chú ấy hứa đưa chúng cháu đến xứ sở hoa đẹp hơn và không ai bị đau,” cậu vừa khóc vừa kể.',
+        ),
+        pistes: T(
+          ['En quoi cet air est-il différent du premier ?', 'Pourquoi un seul enfant revient-il ?'],
+          ['How is this tune different from the first?', 'Why does only one child come back?'],
+          ['Điệu nhạc này khác điệu trước thế nào?', 'Vì sao chỉ có một em bé trở về?'],
+        ),
+        action: {
+          label: T('Suivre la musique', 'Follow the music', 'Theo tiếng sáo'),
+          aide: T('La montagne s’ouvre…', 'The mountain opens…', 'Ngọn núi mở ra…'),
+        },
+        decor: { ciel: 'soir', fond: ['montagnes', 'collines'], sol: 'herbe' },
+        elements: [
+          { t: 'montagne', x: 630, y: 384, l: 120, h: 200, c: '#6a5a8a' },
+          { t: 'porteroche', x: 630, y: 386, s: 1.05, fx: 'apparait' },
+          { p: 'flutiste', x: 400, y: 402, s: 0.92, fx: 'marche-d', d: 0.4 },
+          { t: 'notes', x: 480, y: 260, s: 1.1, c: '#d23b3b', fx: 'apparait', d: 0.2 },
+          { p: 'enfant1', x: 325, y: 406, s: 0.64, bras: 'haut', fx: 'marche-d', d: 0.5 },
+          { p: 'enfant2', x: 270, y: 408, s: 0.62, bras: 'haut', fx: 'marche-d', d: 0.6 },
+          { p: 'enfant3', x: 216, y: 406, s: 0.6, bras: 'haut', fx: 'marche-d', d: 0.7 },
+          { p: 'boiteux', x: 145, y: 408, s: 0.64 },
+        ],
+      },
+      {
+        id: 'le-pardon',
+        lieu: T('La place de Hamelin', 'Hamelin square', 'Quảng trường Hamelin'),
+        titre: T('La parole tenue', 'A word kept', 'Giữ trọn lời hứa'),
+        texte: T(
+          'Le maire comprend sa faute et apporte tout l’or. La montagne s’ouvre et les enfants reviennent !',
+          'The mayor sees his mistake and brings all the gold. The mountain opens and the children come back!',
+          'Thị trưởng hiểu ra lỗi lầm, mang trả đủ số vàng. Ngọn núi mở ra và bọn trẻ trở về!',
+        ),
+        recit: T(
+          'Dans la vieille légende, les enfants ne revinrent jamais, et l’on dit qu’aucune musique ne résonna plus dans leur rue. Mais on raconte aussi une autre fin, plus douce. Le petit garçon conduisit le maire au pied de la montagne. Le maire y déposa les mille pièces d’or et dit : « J’ai manqué à ma parole. Pardon. » On entendit alors une flûte au loin. La roche s’ouvrit, et les cent trente enfants sortirent en courant dans les bras de leurs parents. Depuis ce jour, à Hamelin, une promesse est une promesse.',
+          'In the old legend, the children never came back, and they say no music was ever played again in their street. But another, gentler ending is told as well. The little boy led the mayor to the foot of the mountain. The mayor laid down the thousand gold coins and said: “I broke my word. Forgive me.” Then a pipe was heard far away. The rock opened, and the hundred and thirty children ran out into their parents’ arms. Ever since that day, in Hamelin, a promise is a promise.',
+          'Trong truyền thuyết cổ, bọn trẻ không bao giờ trở lại, và người ta nói rằng từ đó không còn tiếng nhạc nào vang lên trên con phố ấy. Nhưng người ta cũng kể một kết thúc khác, dịu dàng hơn. Cậu bé dẫn thị trưởng đến chân núi. Ông đặt xuống một nghìn đồng vàng và nói: “Tôi đã thất hứa. Xin tha lỗi cho tôi.” Từ xa vọng lại tiếng sáo. Vách đá mở ra, một trăm ba mươi đứa trẻ chạy ùa vào vòng tay cha mẹ. Từ ngày ấy, ở Hamelin, đã hứa là phải giữ lời.',
+        ),
+        pistes: T(
+          ['Quelle fin préfères-tu ? Pourquoi ?', 'As-tu déjà fait une promesse difficile à tenir ?'],
+          ['Which ending do you prefer? Why?', 'Have you ever made a promise that was hard to keep?'],
+          ['Em thích kết thúc nào hơn? Vì sao?', 'Em đã từng hứa điều gì khó giữ chưa?'],
+        ),
+        action: {
+          label: T('Tenir sa promesse', 'Keep the promise', 'Giữ lời hứa'),
+          aide: T('Les enfants reviennent !', 'The children are back!', 'Bọn trẻ đã về!'),
+        },
+        decor: { ciel: 'jour', fond: ['ville-euro', 'collines'], sol: 'pierre', cadre: 'feuilles' },
+        elements: [
+          { p: 'maire', x: 210, y: 402, s: 0.95, bras: 'tendu' },
+          { t: 'or', x: 290, y: 414, s: 1.1, fx: 'brille' },
+          { p: 'flutiste', x: 370, y: 402, s: 0.95 },
+          { t: 'notes', x: 440, y: 270, s: 1.2, c: '#d23b3b', fx: 'apparait' },
+          { p: 'enfant1', x: 470, y: 406, s: 0.66, bras: 'haut', fx: 'arrive-d', d: 0.2 },
+          { p: 'enfant2', x: 530, y: 408, s: 0.64, bras: 'haut', fx: 'arrive-d', d: 0.4 },
+          { p: 'enfant3', x: 590, y: 406, s: 0.62, bras: 'haut', fx: 'arrive-d', d: 0.6 },
+          { p: 'dame', x: 660, y: 402, s: 0.86, bras: 'haut', bouche: 'sourire' },
+        ],
+      },
+    ],
+  });
+})();

@@ -1,0 +1,206 @@
+// Chử Đồng Tử và Tiên Dung — Le pêcheur et la princesse — The Fisherman and the Princess — style papier découpé
+(() => {
+  const T = (fr, en, vi) => ({ fr, en, vi });
+  (window.CONTES ||= []).push({
+    id: 'chu-dong-tu',
+    groupe: 'viet',
+    style: 'papier',
+    emoji: '⛵',
+    couleur: '#2f7f8a',
+    titre: T('Le pêcheur et la princesse', 'The Fisherman and the Princess', 'Chử Đồng Tử và Tiên Dung'),
+    resume: T(
+      'Un pêcheur si pauvre qu’il se cache dans le sable rencontre une princesse qui aime voyager. Un bâton et un chapeau vont changer leur vie.',
+      'A fisherman so poor that he hides in the sand meets a princess who loves to travel. A staff and a hat will change their lives.',
+      'Chàng đánh cá nghèo phải vùi mình trong cát gặp nàng công chúa thích ngao du. Một cây gậy và một chiếc nón sẽ đổi thay đời họ.',
+    ),
+    source: T('D’après la légende vietnamienne de Chử Đồng Tử, tirée du « Lĩnh Nam chích quái » (XVe siècle).', 'Adapted from the Vietnamese legend of Chử Đồng Tử, from the “Lĩnh Nam chích quái” (15th century).', 'Phỏng theo truyền thuyết Chử Đồng Tử trong “Lĩnh Nam chích quái” (thế kỷ XV).'),
+    morale: T(
+      'La vraie noblesse est dans le cœur, pas dans les habits. Et le savoir est un trésor qui grandit quand on le partage.',
+      'True nobility lies in the heart, not in fine clothes. And knowledge is a treasure that grows when it is shared.',
+      'Sự cao quý nằm ở tấm lòng chứ không ở áo quần. Và tri thức là kho báu càng chia sẻ càng lớn lên.',
+    ),
+    persos: {
+      dongTu: { t: 'perso', habit: '#d9a878', manches: '#f2c9a3', bas: '#8a5a33', coiffure: 'chignon', cheveux: '#1d1a14' },
+      dongTuDep: { t: 'perso', habit: '#2f7f8a', bas: '#1f4a5a', coiffure: 'chignon', cheveux: '#1d1a14', chapeau: 'khan', khan: '#e2b13c', ceinture: '#e2b13c' },
+      tienDung: { t: 'perso', robe: true, habit: '#e2574f', robe2: '#ffd98a', coiffure: 'chignon', cheveux: '#1d1a14', chapeau: 'tiare' },
+      cha: { t: 'perso', habit: '#8a7a6a', bas: '#5b4a3a', coiffure: 'chignon', cheveux: '#d9d4cc', barbe: '#d9d4cc' },
+      hau: { t: 'perso', robe: true, habit: '#7fae6a', robe2: '#e6f2d9', coiffure: 'chignon', cheveux: '#1d1a14' },
+      sư: { t: 'perso', robe: true, habit: '#e2933c', robe2: '#f6c878', coiffure: 'chauve', cheveux: '#ffffff', barbe: '#ffffff', tient: 'canne' },
+      vua: { t: 'perso', habit: '#e7b928', bas: '#a37c12', coiffure: 'chignon', chapeau: 'mu-vua', barbe: '#3a3028', cheveux: '#3a3028', ceinture: '#c0392b' },
+    },
+    scenes: [
+      {
+        id: 'nha-ngheo',
+        lieu: T('Au bord du fleuve Rouge', 'On the banks of the Red River', 'Bên bờ sông Hồng'),
+        titre: T('Un seul vêtement pour deux', 'One garment for two', 'Hai cha con một chiếc khố'),
+        texte: T(
+          'Chử Đồng Tử et son père sont si pauvres qu’ils partagent un seul vêtement. À la mort du père, le fils le lui laisse.',
+          'Chử Đồng Tử and his father are so poor that they share a single garment. When his father dies, the son leaves it to him.',
+          'Chử Đồng Tử và cha nghèo đến nỗi chỉ có chung một chiếc khố. Khi cha mất, chàng nhường lại cho cha.',
+        ),
+        recit: T(
+          'Au temps des rois Hùng, au bord du fleuve Rouge, vivaient un pêcheur et son fils, Chử Đồng Tử. Un incendie avait brûlé leur maison, et il ne leur restait qu’un seul vêtement pour deux : celui qui sortait le portait. Un jour, le père tomba malade. « Garde le vêtement, mon fils, les vivants en ont besoin. » Mais Chử Đồng Tử ne put se résoudre à laisser partir son père sans rien. Il l’enterra avec le vêtement. Depuis, il pêchait la nuit, et le jour, il vendait ses poissons en restant dans l’eau jusqu’à la taille.',
+          'In the days of the Hùng kings, on the banks of the Red River, lived a fisherman and his son, Chử Đồng Tử. A fire had burned down their house, and they had only one garment left between them: whoever went out wore it. One day, the father fell ill. “Keep the garment, my son, the living need it.” But Chử Đồng Tử could not bear to let his father go with nothing. He buried him in it. From then on, he fished at night, and by day he sold his fish standing waist-deep in the water.',
+          'Đời Hùng Vương, bên bờ sông Hồng, có hai cha con người đánh cá, con tên là Chử Đồng Tử. Một trận hỏa hoạn thiêu rụi ngôi nhà, hai cha con chỉ còn chung một chiếc khố, ai ra ngoài thì mặc. Một hôm, người cha lâm bệnh. “Con giữ lấy khố mà mặc, người sống cần hơn.” Nhưng Chử Đồng Tử không nỡ để cha ra đi tay trắng. Chàng chôn cha cùng chiếc khố. Từ đó, đêm chàng câu cá, ngày thì đứng ngâm mình dưới nước mà bán cá.',
+        ),
+        pistes: T(
+          ['Pourquoi le fils laisse-t-il le vêtement à son père ?', 'Comment gagne-t-il sa vie ensuite ?'],
+          ['Why does the son leave the garment to his father?', 'How does he earn his living afterwards?'],
+          ['Vì sao người con để lại chiếc khố cho cha?', 'Sau đó chàng kiếm sống ra sao?'],
+        ),
+        action: {
+          label: T('Pêcher avec son père', 'Fish with father', 'Đánh cá cùng cha'),
+          aide: T('Les poissons sautent dans le filet !', 'The fish leap into the net!', 'Cá nhảy vào lưới!'),
+        },
+        decor: { ciel: 'soir', fond: ['montagnes', 'rizieres'], sol: 'riviere' },
+        elements: [
+          { t: 'cabane', x: 190, y: 372, s: 0.86 },
+          { p: 'cha', x: 320, y: 402, s: 0.92 },
+          { p: 'dongTu', x: 410, y: 404, s: 0.92, bras: 'tendu' },
+          { t: 'filet', x: 500, y: 410, s: 0.95 },
+          { t: 'poisson', x: 490, y: 384, s: 0.8, fx: 'saute' },
+          { t: 'poisson', x: 520, y: 370, s: 0.7, c: '#e2574f', fx: 'saute', d: 0.2 },
+          { t: 'arbre', k: 'palmier', x: 650, y: 392, s: 0.95 },
+        ],
+      },
+      {
+        id: 'thuyen-cong-chua',
+        lieu: T('La plage de sable', 'The sandy beach', 'Bãi cát'),
+        titre: T('Le bateau de la princesse', 'The princess’s boat', 'Thuyền của công chúa'),
+        texte: T(
+          'La princesse Tiên Dung arrive en grand bateau. Effrayé, Chử Đồng Tử se cache dans le sable.',
+          'Princess Tiên Dung arrives in a grand boat. Frightened, Chử Đồng Tử hides in the sand.',
+          'Công chúa Tiên Dung đến trên chiếc thuyền lớn. Chử Đồng Tử hoảng sợ, vùi mình trong cát.',
+        ),
+        recit: T(
+          'Le roi Hùng avait une fille, Tiên Dung, belle et libre comme le vent. Elle ne voulait pas se marier : elle aimait voyager en bateau et découvrir le pays. Un jour, au son des gongs et des flûtes, son grand bateau s’approcha de la plage. Chử Đồng Tử n’avait jamais rien vu de tel. Honteux de n’avoir rien pour se couvrir, il courut vers les roseaux, creusa le sable et s’y enfouit. Mais la princesse trouva l’endroit si beau qu’elle voulut s’y arrêter.',
+          'King Hùng had a daughter, Tiên Dung, beautiful and free as the wind. She did not wish to marry: she loved travelling by boat and discovering the country. One day, to the sound of gongs and flutes, her grand boat drew near the beach. Chử Đồng Tử had never seen anything like it. Ashamed to have nothing to cover himself, he ran to the reeds, dug into the sand and buried himself. But the princess found the place so lovely that she wished to stop there.',
+          'Vua Hùng có cô con gái tên Tiên Dung, xinh đẹp và phóng khoáng như gió. Nàng không muốn lấy chồng, chỉ thích đi thuyền ngao du ngắm cảnh đất nước. Một hôm, trong tiếng chiêng tiếng sáo, thuyền rồng của nàng cập vào bãi cát. Chử Đồng Tử chưa từng thấy cảnh ấy bao giờ. Xấu hổ vì không có gì che thân, chàng chạy vào bụi lau, bới cát vùi mình xuống. Nhưng công chúa thấy nơi này đẹp quá nên muốn dừng chân.',
+        ),
+        pistes: T(
+          ['Qu’est-ce que la princesse aime faire ?', 'Pourquoi le pêcheur se cache-t-il ?'],
+          ['What does the princess love to do?', 'Why does the fisherman hide?'],
+          ['Công chúa thích làm gì?', 'Vì sao chàng đánh cá phải trốn?'],
+        ),
+        action: {
+          label: T('Le bateau arrive', 'The boat arrives', 'Thuyền rồng cập bến'),
+          aide: T('Vite, cache-toi !', 'Quick, hide!', 'Mau trốn đi!'),
+        },
+        decor: { ciel: 'jour', fond: ['mer'], sol: 'sable', cadre: 'feuilles' },
+        elements: [
+          { p: 'tienDung', x: 520, y: 318, s: 0.62, fx: 'arrive-d' },
+          { p: 'hau', x: 572, y: 318, s: 0.54, fx: 'arrive-d' },
+          { t: 'thuyenrong', x: 530, y: 356, s: 1, fx: 'arrive-d' },
+          { p: 'dongTu', x: 230, y: 400, s: 0.86, bouche: 'o', fx: 'tombe', d: 1 },
+          { t: 'tache', x: 230, y: 414, s: 2, c: '#d6b670' },
+          { t: 'herbe', x: 180, y: 406, s: 1.1 },
+          { t: 'herbe', x: 290, y: 410, s: 1 },
+        ],
+      },
+      {
+        id: 'gap-nhau',
+        lieu: T('La tente de soie', 'The silk tent', 'Màn lụa trên bãi cát'),
+        titre: T('Le hasard ou le destin ?', 'Chance or destiny?', 'Duyên trời'),
+        texte: T(
+          'L’eau du bain creuse le sable et découvre le jeune homme. « C’est le ciel qui nous réunit », dit la princesse.',
+          'The bathwater washes the sand away and uncovers the young man. “Heaven has brought us together,” says the princess.',
+          'Nước tắm làm trôi lớp cát, chàng trai hiện ra. “Đây là duyên trời,” công chúa nói.',
+        ),
+        recit: T(
+          'La princesse fit tendre des rideaux de soie autour des roseaux pour se rafraîchir. Mais juste à cet endroit se cachait le jeune homme ! L’eau versée emporta le sable, et Chử Đồng Tử apparut, rouge de honte. La princesse fut très surprise. Elle lui demanda qui il était, et il raconta son histoire. Émue par l’amour qu’il avait eu pour son père, elle lui donna de beaux habits. « Je ne voulais pas me marier, dit-elle, mais c’est sûrement le ciel qui nous réunit. » Et ils se marièrent sur le bateau, le soir même.',
+          'The princess had silk curtains hung around the reeds so that she could refresh herself. But that was the very spot where the young man was hiding! The water she poured washed the sand away, and Chử Đồng Tử appeared, red with shame. The princess was very surprised. She asked him who he was, and he told his story. Moved by the love he had shown his father, she gave him fine clothes. “I did not wish to marry,” she said, “but surely heaven has brought us together.” And they were married on the boat that very evening.',
+          'Công chúa sai quây màn lụa quanh bụi lau để tắm mát. Nào ngờ, đó đúng là chỗ chàng trai đang trốn! Nước dội xuống làm trôi lớp cát, Chử Đồng Tử hiện ra, đỏ mặt vì xấu hổ. Công chúa vô cùng ngạc nhiên. Nàng hỏi chàng là ai, và chàng kể lại chuyện đời mình. Cảm động trước lòng hiếu thảo của chàng, nàng tặng chàng quần áo đẹp. “Ta vốn không muốn lấy chồng, nàng nói, nhưng đây hẳn là duyên trời.” Và ngay tối hôm ấy, họ làm lễ cưới trên thuyền.',
+        ),
+        pistes: T(
+          ['Qu’est-ce qui touche le cœur de la princesse ?', 'Crois-tu au hasard ou au destin ?'],
+          ['What touches the princess’s heart?', 'Do you believe in chance or in destiny?'],
+          ['Điều gì làm công chúa cảm động?', 'Em tin vào sự tình cờ hay duyên số?'],
+        ),
+        action: {
+          label: T('Offrir de beaux habits', 'Give fine clothes', 'Tặng quần áo đẹp'),
+          aide: T('Le pêcheur est transformé !', 'The fisherman is transformed!', 'Chàng đánh cá thay đổi hẳn!'),
+        },
+        decor: { ciel: 'soir', fond: ['mer'], sol: 'sable' },
+        elements: [
+          { t: 'thuyenrong', x: 590, y: 340, s: 0.72 },
+          { p: 'dongTu', x: 310, y: 404, s: 1, fx: 'disparait', d: 0.2 },
+          { p: 'dongTuDep', x: 310, y: 404, s: 1, fx: 'apparait', d: 0.7, id: 'dongTuDep' },
+          { p: 'tienDung', x: 420, y: 404, s: 1 },
+          { t: 'etincelles', x: 310, y: 330, s: 1.6, fx: 'apparait', d: 0.6 },
+          { t: 'coeur', x: 366, y: 272, s: 1, c: '#e2475f', fx: 'apparait', d: 1.3 },
+          { t: 'lanterne', x: 190, y: 330, s: 1.3 },
+          { t: 'herbe', x: 200, y: 410, s: 1.1 },
+        ],
+      },
+      {
+        id: 'gay-non',
+        lieu: T('L’île du sage', 'The wise man’s island', 'Hòn đảo của vị sư'),
+        titre: T('Le bâton et le chapeau', 'The staff and the hat', 'Cây gậy và chiếc nón'),
+        texte: T(
+          'Un vieux sage enseigne son savoir à Chử Đồng Tử et lui offre un bâton et un chapeau magiques.',
+          'An old sage teaches Chử Đồng Tử his knowledge and gives him a magic staff and hat.',
+          'Một vị sư già truyền dạy cho Chử Đồng Tử và tặng chàng cây gậy cùng chiếc nón thần.',
+        ),
+        recit: T(
+          'Le roi, furieux de ce mariage, refusa de les revoir. Alors les époux restèrent parmi les gens du village et firent du commerce. Un jour, en voyage sur la mer, Chử Đồng Tử rencontra un vieux sage qui vivait sur une île. Il resta auprès de lui pour apprendre. Avant son départ, le sage lui donna un bâton et un chapeau de feuilles : « Ils ont l’air simples, mais ils contiennent de grands pouvoirs. » De retour chez lui, Chử Đồng Tử enseigna à sa femme tout ce qu’il avait appris. Ensemble, ils allèrent de village en village soigner les malades.',
+          'The king, furious at this marriage, refused to see them again. So the couple stayed among the villagers and became traders. One day, travelling by sea, Chử Đồng Tử met an old sage who lived on an island. He stayed with him to learn. Before he left, the sage gave him a staff and a leaf hat: “They look plain, but they hold great powers.” Back home, Chử Đồng Tử taught his wife everything he had learned. Together they went from village to village healing the sick.',
+          'Nhà vua nổi giận vì cuộc hôn nhân ấy, không cho hai người về cung. Hai vợ chồng bèn ở lại với dân làng, mở chợ buôn bán. Một lần đi biển, Chử Đồng Tử gặp một vị sư già sống trên đảo. Chàng ở lại học đạo. Lúc chia tay, sư tặng chàng một cây gậy và một chiếc nón lá: “Trông thì đơn sơ, nhưng chúng chứa nhiều phép lạ.” Về nhà, Chử Đồng Tử dạy lại cho vợ tất cả những gì mình đã học. Hai người cùng nhau đi khắp làng này sang làng khác chữa bệnh cho dân.',
+        ),
+        pistes: T(
+          ['Quels cadeaux le sage offre-t-il ?', 'Que font les époux de leur savoir ?'],
+          ['What gifts does the sage give?', 'What do the couple do with their knowledge?'],
+          ['Vị sư tặng chàng những gì?', 'Hai vợ chồng dùng hiểu biết của mình để làm gì?'],
+        ),
+        action: {
+          label: T('Recevoir les cadeaux', 'Receive the gifts', 'Nhận gậy và nón'),
+          aide: T('Un bâton, un chapeau… de la magie !', 'A staff, a hat… and magic!', 'Cây gậy, chiếc nón… phép màu!'),
+        },
+        decor: { ciel: 'aube', fond: ['mer'], sol: 'mer' },
+        elements: [
+          { t: 'ile', x: 340, y: 404, s: 1.7 },
+          { t: 'arbre', k: 'palmier', x: 210, y: 352, s: 0.86 },
+          { p: 'sư', x: 290, y: 352, s: 0.88, bras: 'tendu' },
+          { t: 'non', x: 366, y: 346, s: 0.8, fx: 'brille' },
+          { t: 'etincelles', x: 366, y: 300, s: 1.1, fx: 'apparait' },
+          { p: 'dongTuDep', x: 440, y: 350, s: 0.86, bras: 'haut' },
+          { t: 'thuyen', x: 640, y: 402, s: 0.8, voile: true, fx: 'arrive-d' },
+        ],
+      },
+      {
+        id: 'lau-dai',
+        lieu: T('Le marais d’Une Nuit', 'One-Night Marsh', 'Đầm Nhất Dạ'),
+        titre: T('Le palais d’une seule nuit', 'The palace of a single night', 'Lâu đài một đêm'),
+        texte: T(
+          'Le bâton planté, un palais surgit ! Puis, en une nuit, il s’envole au ciel avec eux.',
+          'They plant the staff, and a palace rises! Then, in a single night, it flies up to heaven with them.',
+          'Cắm gậy xuống, một lâu đài hiện ra! Rồi chỉ trong một đêm, lâu đài bay lên trời cùng hai người.',
+        ),
+        recit: T(
+          'Un soir, sur la route, loin de tout abri, ils plantèrent le bâton dans la terre et posèrent le chapeau dessus. À minuit, un palais magnifique surgit, avec ses jardins, ses gardes et ses lanternes. Le roi crut à une révolte et envoya son armée. « Nous ne nous battrons pas contre mon père », dit Tiên Dung. Cette nuit-là, un grand vent se leva, et le palais tout entier s’envola vers le ciel avec les deux époux. Au matin, il ne restait qu’un étang : on l’appela Đầm Nhất Dạ, le marais d’Une Nuit. Au Vietnam, Chử Đồng Tử est l’un des quatre Immortels.',
+          'One evening on the road, far from any shelter, they planted the staff in the ground and set the hat on top. At midnight, a magnificent palace rose up, with its gardens, guards and lanterns. The king thought it was a revolt and sent his army. “We will not fight my father,” said Tiên Dung. That night a great wind arose, and the whole palace flew up to heaven with the couple. In the morning, only a pond was left: it was named Đầm Nhất Dạ, One-Night Marsh. In Vietnam, Chử Đồng Tử is one of the four Immortals.',
+          'Một chiều nọ, trên đường xa không nơi trú ẩn, họ cắm cây gậy xuống đất rồi úp chiếc nón lên. Nửa đêm, một tòa lâu đài lộng lẫy hiện ra, có vườn hoa, lính gác và đèn lồng. Nhà vua tưởng họ làm phản, liền sai quân đến đánh. “Chúng ta không chống lại cha,” Tiên Dung nói. Đêm ấy, gió lớn nổi lên, cả tòa lâu đài bay về trời cùng hai vợ chồng. Sáng ra, chỉ còn lại một cái đầm, người ta gọi là Đầm Nhất Dạ, nghĩa là “đầm một đêm”. Chử Đồng Tử được tôn là một trong Tứ Bất Tử của Việt Nam.',
+        ),
+        pistes: T(
+          ['Pourquoi Tiên Dung refuse-t-elle de se battre ?', 'D’où vient le nom du marais ?'],
+          ['Why does Tiên Dung refuse to fight?', 'Where does the marsh get its name?'],
+          ['Vì sao Tiên Dung không chống lại?', 'Tên Đầm Nhất Dạ từ đâu mà có?'],
+        ),
+        action: {
+          label: T('Planter le bâton', 'Plant the staff', 'Cắm gậy úp nón'),
+          aide: T('Un palais sort de terre !', 'A palace rises from the ground!', 'Lâu đài mọc lên từ mặt đất!'),
+        },
+        decor: { ciel: 'nuit', fond: ['montagnes', 'collines'], sol: 'riviere' },
+        elements: [
+          { t: 'dinh', x: 440, y: 376, s: 1.3, toit: '#f2c230', mur: '#c0392b', fx: 'emerge', d: 0.3 },
+          { t: 'nuage', x: 344, y: 402, s: 1.2, fx: 'apparait', d: 1.4 },
+          { t: 'nuage', x: 540, y: 402, s: 1.2, fx: 'apparait', d: 1.6 },
+          { t: 'non', x: 270, y: 408, s: 0.95, fx: 'brille' },
+          { p: 'dongTuDep', x: 170, y: 404, s: 0.9 },
+          { p: 'tienDung', x: 226, y: 406, s: 0.84 },
+          { t: 'etincelles', x: 440, y: 280, s: 2, fx: 'apparait', d: 0.8 },
+          { t: 'nenuphar', x: 630, y: 402, s: 0.7 },
+        ],
+      },
+    ],
+  });
+})();
