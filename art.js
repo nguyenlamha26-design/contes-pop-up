@@ -485,7 +485,7 @@
     }
     return s + `<g class="eclat"><path d="M18,-34 l2,-8 2,8 8,2 -8,2 -2,8 -2,-8 -8,-2z" fill="#fff6c4"/><path d="M-24,-26 l1.5,-6 1.5,6 6,1.5 -6,1.5 -1.5,6 -1.5,-6 -6,-1.5z" fill="#fff6c4"/></g>`;
   };
-  D.coffre = () => `<rect x="-30" y="-34" width="60" height="34" fill="#8a5a2b" stroke="#5b3a1e" stroke-width="2"/><path d="M-30,-34 Q0,-56 30,-34Z" fill="#a06a35" stroke="#5b3a1e" stroke-width="2"/><rect x="-5" y="-30" width="10" height="12" fill="#e8b93b"/>${D.or({ n: 5 }).replace(/cy="(-?\d+)"/g, (m, v) => `cy="${+v - 34}"`)}`;
+  D.coffre = () => `<rect x="-30" y="-34" width="60" height="34" fill="#8a5a2b" stroke="#5b3a1e" stroke-width="2"/><path d="M-30,-34 Q0,-56 30,-34Z" fill="#a06a35" stroke="#5b3a1e" stroke-width="2"/><rect x="-5" y="-30" width="10" height="12" fill="#e8b93b"/><g transform="translate(0,-40) scale(.72)">${D.or({ n: 5 })}</g>`;
   D.sac = (p) => {
     const w = p.l || 22;
     return `<path d="M${-w},0 Q${-w - 6},${-w * 1.4} ${-w / 3},${-w * 1.7} L${w / 3},${-w * 1.7} Q${w + 6},${-w * 1.4} ${w},0Z" fill="${p.c || '#c9a26a'}" stroke="#8a6a3a" stroke-width="2"/><path d="M${-w / 3},${-w * 1.7} l-4,-8 M${w / 3},${-w * 1.7} l4,-8" stroke="#8a6a3a" stroke-width="3"/>`;
@@ -641,7 +641,7 @@
     if (c.astre === 'soleil') s += `<g class="astre"><circle cx="680" cy="170" r="30" fill="#ffd95a"/><circle cx="680" cy="170" r="44" fill="#ffd95a" opacity=".25"/></g>`;
     if (c.astre === 'soleil-bas') s += `<g class="astre"><circle cx="660" cy="230" r="36" fill="#ffb54a"/><circle cx="660" cy="230" r="52" fill="#ffb54a" opacity=".25"/></g>`;
     if (c.astre === 'lune') {
-      s += `<g class="astre"><circle cx="660" cy="170" r="26" fill="#fff4c2"/><circle cx="671" cy="163" r="22" fill="${c.haut}"/></g>`;
+      s += `<g class="astre"><path d="M660,144 A26,26 0 1 0 685,177 A22,22 0 0 1 660,144Z" fill="#fff4c2"/></g>`;
       for (let i = 0; i < 26; i++) s += `<circle class="etoile" style="--i:${i % 7}" cx="${(i * 97) % 780 + 10}" cy="${(i * 53) % 170 + 120}" r="${1 + (i % 3) * 0.6}" fill="#fff"/>`;
     }
     if (type === 'jour' || type === 'aube' || type === 'soir')
@@ -663,6 +663,37 @@
   // Les personnages et les animaux reçoivent le grain de la pâte à modeler.
   const PATE_GRAIN = new Set(['canard', 'ours', 'crapaud', 'ong', 'serpent', 'poule', 'boeuf', 'sodua', 'loup', 'tigre', 'cochon', 'chat', 'tortue', 'rong', 'perso', 'bete', 'genie', 'oiseau', 'moineau', 'poisson', 'cheval', 'elephant', 'coq']);
 
+  // Images d'argile rendues dans Blender (argile.js, produit par outils/blender) : chaque dessin est retrouvé par
+  // l'empreinte de son SVG. Un dessin qui n'a pas encore d'image garde simplement sa version vectorielle.
+  function cle(s) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (b >>> 0).toString(36) + (a >>> 0).toString(36);
+  }
+  function modele(svg) {
+    const M = window.ARGILE, id = M && svg ? cle(svg) : '', m = id && M[id];
+    if (!m) return null;
+    return m.map((c, i) => {
+      if (typeof c === 'string') return c;
+      const [x, y, w, h, cl, st] = c;
+      const im = `<image href="argile/${id}-${i}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+      return cl ? `<g class="${cl}"${st ? ` style="${st}"` : ''}>${im}</g>` : im;
+    }).join('');
+  }
+
+  // Ombre douce sous un objet d'argile posé au sol (les personnages ont déjà la leur ; rien sous ce qui vole ou nage).
+  const SANS_OMBRE = new Set(['nuage', 'lune', 'eclair', 'coeur', 'poisson', 'algue', 'montagne', 'eau', 'vague', 'oiseau', 'moineau', 'notes', 'tapis', 'fenetre', 'tache', 'lanterne', 'tresse', 'ile', 'ong', 'cloche', 'digue', 'genie', 'vigne', 'thuyen', 'rong', 'guom']);
+  function ombre(p, brut) {
+    if (SANS_OMBRE.has(p.t) || p.r || brut.includes('#1d1a14')) return '';
+    const im = (window.ARGILE[cle(brut)] || []).filter((c) => typeof c !== 'string');
+    const g = Math.min(...im.map((c) => c[0])), d = Math.max(...im.map((c) => c[0] + c[2])), b = Math.max(...im.map((c) => c[1] + c[3]));
+    if (!im.length || b < -3 || b > 14) return '';
+    const l = d - g;
+    return `<ellipse cx="${(g + d) / 2}" cy="${b - 2}" rx="${l * 0.54}" ry="${Math.min(9, 2.5 + l * 0.045)}" fill="url(#ombre-sol)" opacity=".6"/>`;
+  }
+
   // Dessine un élément : { t: 'perso', x, y, s, f (miroir), z, fx, anim, d (délai), id, ...paramètres }
   function element(e, L, persos) {
     const p = e.p ? { ...(persos[e.p] || {}), ...e } : e;
@@ -675,7 +706,8 @@
     const cl = p.id ? ` data-id="${esc(p.id)}"` : '';
     // Tout devient pâte à modeler, sauf les bulles de texte (qui doivent rester lisibles).
     const brut = fn(p, L);
-    const dessin = p.t === 'bulle' || p.t === 'halo' ? brut : PAPIER ? `<g filter="url(#papier)">${window.PAPIER.decoupe(brut)}</g>` : `<g filter="url(#grain)">${PATE_GRAIN.has(p.t) ? brut : argile(brut)}</g>`;
+    const argileuse = PAPIER || p.t === 'bulle' || p.t === 'halo' ? null : modele(brut);
+    const dessin = argileuse ? ombre(p, brut) + argileuse : p.t === 'bulle' || p.t === 'halo' ? brut : PAPIER ? `<g filter="url(#papier)">${window.PAPIER.decoupe(brut)}</g>` : `<g filter="url(#grain)">${PATE_GRAIN.has(p.t) ? brut : argile(brut)}</g>`;
     // En papier découpé, l'effet est appliqué avant l'échelle et le miroir : un animal retourné avance dans le bon sens.
     if (PAPIER) return `<g transform="translate(${p.x || 0},${p.y ?? 330})"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g transform="${tr.replace(/^translate\([^)]*\) /, '')}"><g class="idle ${anim}">${dessin}</g></g></g></g>`;
     return `<g transform="${tr}"${cl} class="el${p.fx ? ' cliquable' : ''}"><g class="fx${fx}" style="${d}"><g class="idle ${anim}">${dessin}</g></g></g>`;
@@ -692,6 +724,7 @@
       <feColorMatrix in="bruit" type="matrix" values="0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .2  0 0 0 -.5 .27"/><feComposite in2="net" operator="in" result="fibres"/>
       <feMerge><feMergeNode in="ombre"/><feMergeNode in="bord"/><feMergeNode in="SourceGraphic"/><feMergeNode in="fibres"/></feMerge>
     </filter>
+    <radialGradient id="ombre-sol"><stop offset="0" stop-color="#1d1a14" stop-opacity=".75"/><stop offset=".55" stop-color="#1d1a14" stop-opacity=".45"/><stop offset="1" stop-color="#1d1a14" stop-opacity="0"/></radialGradient>
     <radialGradient id="halo"><stop offset="0" stop-color="#fff7c2" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></radialGradient>
     <filter id="grain" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="bosses"/>
@@ -718,11 +751,13 @@
     }
     const de = sc.decor || {};
     const z = { ciel: '', fond: '', sol: '', milieu: '', avant: '' };
-    z.ciel = argile(ciel(de.ciel || 'jour'));
+    const c = ciel(de.ciel || 'jour');
+    z.ciel = modele(c) || argile(c);
     // Le fond reçoit le volume de la pâte mais pas le grain : ses bulles et algues bougent sans cesse,
     // et un filtre sur tout le calque ralentirait l'animation.
-    z.fond = argile((de.fond || []).map((f) => (typeof f === 'string' ? FONDS[f]?.() : FONDS[f.t]?.(f.c)) || '').join(''));
-    z.sol = `<g filter="url(#grain)">${argile(sol(de.sol || 'herbe'))}</g>`;
+    z.fond = (de.fond || []).map((f) => (typeof f === 'string' ? FONDS[f]?.() : FONDS[f.t]?.(f.c)) || '').map((f) => modele(f) || argile(f)).join('');
+    const s = sol(de.sol || 'herbe');
+    z.sol = modele(s) || `<g filter="url(#grain)">${argile(s)}</g>`;
     for (const e of sc.elements || []) z[e.z || 'milieu'] += element(e, L, persos);
     return z;
   }
@@ -730,5 +765,5 @@
     return `<svg class="${cls}" viewBox="30 110 740 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DEFS}<defs>${[...PATES.values()].join('')}</defs>${contenu}</svg>`;
   }
 
-  window.ART = { scene, svg, CIELS, SOLS, FONDS, D, dk, argile, outils: { P, ST, oeil, boudin, ciel } };
+  window.ART = { scene, svg, CIELS, SOLS, FONDS, D, dk, argile, outils: { P, ST, oeil, boudin, ciel, sol, cle } };
 })();

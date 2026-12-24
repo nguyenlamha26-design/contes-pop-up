@@ -104,6 +104,7 @@
 
   // ------------------------------------------------------------------ couverture miniature
   function couverture(c) {
+    if (window.COUVERTURES?.includes(c.id)) return `<img src="argile/couverture-${c.id}.webp" width="740" height="352" loading="lazy" alt="">`;
     const z = ART.scene(c.couverture || c.scenes[0], L, c.persos || {}, c.style);
     return ART.svg(z.ciel + z.fond + z.sol + z.milieu + z.avant, 'mini');
   }
@@ -227,6 +228,7 @@
     majBarre();
     brancherLecteur(conte, i, phr);
     tournerPage(sens, !premier);
+    precharger(conte, conte.scenes[i + 1]);
     if (premier) window.scrollTo({ top: 0 });
     const onglet = document.querySelector('.onglets [aria-current]');
     if (onglet) onglet.parentElement.scrollLeft = onglet.offsetLeft - onglet.parentElement.clientWidth / 2 + onglet.clientWidth / 2;
@@ -245,6 +247,13 @@
       ${[0, 1, 2].map((k) => `<path d="M${30 - k * 6},${330 + k * 40} Q210,${314 + k * 40} 396,${334 + k * 40}" stroke="#e8dcbc" stroke-width="1.5" fill="none"/><path d="M${770 + k * 6},${330 + k * 40} Q590,${314 + k * 40} 404,${334 + k * 40}" stroke="#e8dcbc" stroke-width="1.5" fill="none"/>`).join('')}
       <path d="M400,322 L400,452" stroke="#c9b68a" stroke-width="3"/>
     </g>`;
+  }
+
+  // Charge d'avance les images de la scène suivante, pour qu'elle s'ouvre sans attendre.
+  function precharger(conte, sc) {
+    if (!sc) return;
+    const z = ART.scene(sc, L, conte.persos || {}, conte.style);
+    for (const [, src] of Object.values(z).join('').matchAll(/<image href="([^"]+)"/g)) new Image().src = src;
   }
 
   function tournerPage(sens, animerFeuille) {

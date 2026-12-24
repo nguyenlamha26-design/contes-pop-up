@@ -57,3 +57,16 @@ et celles des téléphones. Si une langue n'a pas de voix sur l'appareil, le sit
    `z: 'avant'` (au premier plan), `fx` (effet quand on touche : `apparait`, `disparait`, `grandit`, `eleve`, `saute`,
    `tourne`, `tremble`, `brille`, `vole-d`, `arrive-g`, `marche-d`, `monte`, `tombe`, `couche`, `releve`…) et `d` (délai en secondes).
 4. Pour le style papier découpé, ajouter `style: 'papier'` au conte. `decor.cadre` choisit le premier plan : `feuilles`, `glace`, `vagues` ou `aucun`.
+
+## Images d'argile (Blender)
+
+Les 30 contes en argile affichent des images rendues dans Blender, tirées des dessins de `art.js` : mêmes personnages, vrai volume, vraies ombres. Chaque dessin est retrouvé par l'empreinte de son SVG (`argile.js` → `argile/<empreinte>-n.webp`). Un dessin nouveau ou modifié garde sa version vectorielle tant qu'il n'a pas été rendu. Les contes en papier découpé ne sont pas concernés.
+
+Après avoir ajouté ou modifié un conte en argile (`T` = un dossier de travail, à garder : seuls les dessins manquants sont rendus) :
+
+    node outils/blender/exporter.js T
+    blender -b --factory-startup -P outils/blender/argile.py -- T argile        # 1/2 et 2/2 en plus pour partager en deux
+    node outils/blender/index-images.js T
+    node outils/blender/couvertures.js T
+    blender -b --factory-startup -P outils/blender/png-webp.py -- T/png argile
+    node outils/blender/index-images.js T

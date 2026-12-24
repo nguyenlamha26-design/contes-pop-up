@@ -84,7 +84,7 @@ main { padding: 0 clamp(14px, 3vw, 32px) 40px; max-width: 1320px; margin: 0 auto
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.15) 60%, rgba(0, 0, 0, 0.2));
 }
 .couv-image { border-radius: 10px 10px 0 0; overflow: hidden; background: linear-gradient(#cfeaff, #f6fbff); aspect-ratio: 740 / 352; }
-.couv-image svg { width: 100%; height: 100%; display: block; }
+.couv-image svg, .couv-image img { width: 100%; height: 100%; display: block; }
 .couv-titre { display: flex; gap: 10px; align-items: center; padding: 12px 0 14px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .couv-titre h2 { margin: 0; font-size: 1.25rem; }
 .couv-titre .emoji { font-size: 1.5rem; }
